@@ -1,0 +1,1468 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=Navy,citecolor=Navy,urlcolor=Accent]{hyperref}
+
+\definecolor{Navy}{HTML}{16324F}
+\definecolor{Accent}{HTML}{1E6091}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Abar}{\overline{\mathbb{Q}}}
+\newcommand{\Gm}{\mathbb{G}_{\mathrm{m}}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\Tcal}{\mathcal{T}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\Ptime}{\mathsf{P}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\coNP}{\mathsf{coNP}}
+\newcommand{\RE}{\mathrm{r.e.}}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\trank}{rank_{\mathrm{tr}}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\relint}{relint}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\supp}{supp}
+
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\setlength{\emergencystretch}{2em}
+
+\title{\bfseries Positivity, Skolem, Two-Power Quantifier Alternation,\\and the Multi-Base B\"uchi Dichotomy}
+\author{Jason Gray\thanks{Assisted by OpenAI Astra and Anthropic Claude.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish nine sharp decidability, definability, and complexity theorems governing exponential predicates, linear recurrence sequences, and matrix reachability, cleanly partitioned into five unconditional classical theorems (\textbf{Part~I}, Theorems~\ref{thm:A}--\ref{thm:E}) and four conditional theorems resting on explicit 2026 Diophantine-geometry preprints (\textbf{Part~II}, Theorems~\ref{thm:F}--\ref{thm:I}).
+
+In \textbf{Part~I}, using only classical Diophantine approximation, real analysis, $p$-adic analysis, and computability theory, we prove: (A) for every multiplicatively independent pair $a,b>1$, the $\exists^*\forall^*$ theory of $(\N,0,1,+,<,a^\N,b^\N)$ (and of $a^\N\cup b^\N$) is recursively enumerable complete already at $\exists^4\forall^9$ and $\exists x\,\forall y_1,\dots,y_{13}\le x$, settling the two-block quantifier alternation question of Karimov, Luca, Nieuwveld, Ouaknine, and Worrell, with the same bounded hardness for the single sequence $\{a^n+b^n\}$ at $\exists^4\forall^{18}$ and $\exists^1\forall^{26}$; (B) for every finite base set $\Bcal\subset\Z_{\ge 2}$, primitive positive truth in $(\N,0,1,+,(V_b)_{b\in\Bcal})$ is recursively enumerable complete with boundedly many variables whenever two multiplicatively independent bases share a prime, ordinary multiplication has no existential definition whenever $\gcd(\Bcal)>1$ (via a quantitative local-grid theorem giving an $\Omega(\log\log X)$ formula-length lower bound), and ordinary multiplication is primitive positively definable whenever $\gcd(\Bcal)=1$ and an independent pair shares a prime; (C) for an irreducible nondegenerate integral matrix $M$ of order $d\ge 2$ and a prime $p$, addition with $V_p$ and the orbit $\{M^n:n\ge n_*\}$ defines multiplication existentially (equivalently, every recursively enumerable relation primitive positively) if and only if at least one characteristic root is a $p$-adic unit; (D) Positivity and Strict Positivity are $\coNP$-hard for simple nondegenerate integer recurrences at every fixed order $d\ge 6$ (and for $s\ge 7$-state rapidly mixing doubly stochastic chains), whereas every nonnegative real analytic function of translation rank at most five has locally affine zero locus, yielding a deterministic polynomial-time algorithm for degree-$\le 4$ box feasibility at rank $\le 5$ versus $\NP$-completeness at rank $6$; and (E) adding a single square-zero nilpotent layer to commuting doubly stochastic rational matrices makes exact hyperplane reachability recursively enumerable complete.
+
+In \textbf{Part~II}, we prove: (F) conditional on OpenAI's Schanuel theorem and effective Subspace theorem, existential arithmetic with ordered addition and any finite list of pairwise coprime B\"uchi predicates (and extra coprime power predicates) is uniformly decidable, completing the full existential and multiplication-definability dichotomy for every finite collection of integer bases; (G--H) conditional on OpenAI's effective Zilber--Pink comparison theorem (Theorem~7.6(i)--(ii) in setting~U), the Skolem problem and commuting semisimple algebraic incidence lie in $\Ptime$ at each fixed order and dimension, binary sign evaluation lies in $\Ptime$ for arbitrary multiplicities, and Positivity exhibits a sharp complexity jump from $\Ptime$ at order $\le 5$ (and arbitrary fixed order with at most one simple nonreal conjugate pair, or $\le 6$-state Markov chains) to $\coNP$-complete at every fixed order $d\ge 6$ (and $\ge 7$-state Markov chains); and (I) conditional on OpenAI's Schanuel theorem and effective Zilber--Pink comparison theorem (Theorem~7.6(ii) in setting~U), unbounded-time semialgebraic reachability for a diagonalizable real algebraic continuous flow $e^{tA}$ is decidable via an effectively computable limiting target $L\subset\T^d$, with recurrent hits occurring if and only if $\dim L\ge d-1$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Positivity problem, Skolem problem, linear recurrence sequences, Presburger arithmetic with powers, B\"uchi arithmetic, quantifier alternation, $p$-adic analysis, translation rank, matrix reachability, effective Zilber--Pink, Schanuel's conjecture.
+
+\smallskip
+\noindent\textbf{MSC 2020:} 03B25, 03D05, 11B37, 11U05, 68Q17, 68Q25.
+
+\tableofcontents
+
+% ==============================================================================
+\section{Introduction}\label{sec:intro}
+% ==============================================================================
+
+\subsection{Prior Art and Main Results}\label{sec:intro-results}
+
+Decision problems for exponential predicates over integer addition and for linear recurrence sequences sit at a classical crossroads of mathematical logic, Diophantine approximation, and theoretical computer science. Before stating our results, we credit the foundational work on which this paper builds.
+
+For linear recurrence sequences, the Skolem--Mahler--Lech theorem~\cite{Skolem1934,Mahler1935,Lech1953} establishes that the zero set $\{n\in\N:u_n=0\}$ of any rational linear recurrence is the union of a finite set and finitely many arithmetic progressions, yet its $p$-adic proof is non-constructive. Effective decidability of the Skolem problem has remained open beyond order four~\cite{MignotteShoreyTijdeman1984,Vereshchagin1985}, with recent low-order complexity and simultaneous-orbit analyses due to Bacik, Ouaknine, and Worrell~\cite{BacikOuaknineWorrell2025} and Bacik and Varonka~\cite{BacikVaronka2026}. For the Positivity problem ($\forall n\in\N,\,u_n\ge 0$) and Ultimate Positivity, Ouaknine and Worrell proved decidability and a counting-hierarchy bound through order five for general integer recurrences~\cite{OuaknineWorrell2014SODA}, decidability and a counting-hierarchy bound for simple recurrences through order nine~\cite{OuaknineWorrell2014Positivity}, and decidability of Ultimate Positivity for all simple recurrences~\cite{OuaknineWorrell2014Ultimate}; Bilu, Luca, Nieuwveld, Ouaknine, and Worrell~\cite{BLNOW2023} further investigated Diophantine hardness obstructions at higher orders, while Vahanwala~\cite{Vahanwala2023} lifted Skolem and Positivity hardness to ergodic Markov chains at one state higher, and Bell~\cite{Bell2019} studied cutpoint problems for commutative probabilistic automata. In continuous time, Chonev, Ouaknine, and Worrell~\cite{ChonevOuaknineWorrell2015} established bounded-time and two-frequency decidability for the continuous Skolem problem. On the hardness side, Manders and Adleman~\cite{MandersAdleman1978} proved $\NP$-completeness of binary quadratic Diophantine equations $ax^2+by=c$ over $\N$ (see also Lagarias~\cite{Lagarias2006}), while Davis, Putnam, Robinson, and Matiyasevich (DPRM)~\cite{Matiyasevich1970} and Minsky~\cite{Minsky1961} established Diophantine and two-counter representations of recursively enumerable sets.
+
+In automatic arithmetic and expansions of Presburger arithmetic, B\"uchi~\cite{Buchi1960} proved that $(\N,0,1,+,V_b)$ has a decidable full first-order theory for every single base $b\ge 2$ (where $V_b(x,y)$ asserts that $y$ is the largest power of $b$ dividing $x$), Cobham~\cite{Cobham1969} classified sets recognizable in two multiplicatively independent bases, and Semenov~\cite{Semenov1984} proved full first-order decidability of Presburger arithmetic expanded with a single unary power predicate $a^\N$. For two multiplicatively independent bases, Villemaire~\cite{Villemaire1992} proved full first-order undecidability of $(\N,0,1,+,V_a,V_b)$, and Hieronymi and Schulz~\cite{HieronymiSchulz2022} proved full first-order undecidability already for the bare power predicates $(\N,0,1,+,<,a^\N,b^\N)$. Recently, Karimov, Luca, Nieuwveld, Ouaknine, and Worrell~\cite{KLNOW2024} (henceforth KLNOW) proved that the existential theory of $(\N,0,1,+,<,a^\N,b^\N)$ is decidable and that three alternating quantifier blocks suffice for undecidability, explicitly leaving open whether two alternating blocks ($\exists^*\forall^*$) already yield undecidability. For B\"uchi valuation predicates, Nieuwveld~\cite{Nieuwveld2026} proved existential decidability of $(\Z,0,1,+,<,V_a,V_b)$ when $\gcd(a,b)=1$, identifying both higher numbers of coprime bases and overlapping prime supports as the remaining frontier.
+
+Classical Diophantine and algorithmic tools used unconditionally throughout Part~I include Baker--W\"ustholz linear forms in logarithms~\cite{Baker1975,BakerWustholz1993}, the Gelfond--Schneider theorem, Erd\H{o}s--Tur\'an discrepancy, Kronecker's approximation theorem, cylindrical algebraic decomposition and real quantifier elimination~\cite{Renegar1992,BasuPollackRoy2006}, and Lenstra--Lenstra--Lov\'asz lattice reduction and fixed-dimensional integer programming~\cite{LLL1982,Lenstra1983}. Part~II additionally makes explicit, isolated use of OpenAI's December~2026 preprints on Schanuel's conjecture~\cite{OpenAISchanuel2026}, the effective Subspace theorem~\cite{OpenAISubspace2026}, and the effective Zilber--Pink finite-precision comparison theorem~\cite{OpenAIZP2026}.
+
+We lead with our five \textbf{unconditional} headline theorems.
+
+\begin{mainthm}[Two-Block Quantifier Alternation for Power Predicates; Section~\ref{sec:power-threshold}]\label{thm:A}
+Let $a,b\in\Z$ be multiplicatively independent integers with $a,b>1$, and set $\Pcal_{a,b}=(\N,0,1,+,<,a^\N,b^\N)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The $\exists^*\forall^*$ theory of $\Pcal_{a,b}$ is recursively enumerable complete. Hardness holds already for each of the two prefixes
+\[
+  \exists^4\forall^9 \qquad\text{and}\qquad \exists x\,\forall y_1,\dots,y_{13}\le x
+\]
+(with $x\ge 0$ and $0\le y_i\le x$). Consequently, the $\forall^*\exists^*$ theory is co-recursively enumerable complete. The exact same assertions hold over $\Z$ and for the single unary predicate $a^\N\cup b^\N$.
+\item For the single strictly increasing order-two sequence $S=\{a^n+b^n:n\in\N\}$, the bounded $\exists^*\forall^*$ theory of $(\N,0,1,+,<,S)$ is recursively enumerable complete, already for $\exists^4\forall^{18}$ and for $\exists^1\forall^{26}$, with all universal variables bounded by a fixed multiple of the first existential variable.
+\end{enumerate}
+\end{mainthm}
+
+The reductions in both parts of Theorem~\ref{thm:A} are entirely classical; the unrestricted $\RE$ upper bound in part~(i) follows directly from existential decidability~\cite[Theorem~1]{KLNOW2024}, while the bounded $\RE$ upper bound in part~(ii) follows by direct finite search.
+
+\begin{mainthm}[Multi-Base B\"uchi Undecidability, Local Grids, and Multiplication; Section~\ref{sec:buchi-uncond}]\label{thm:B}
+Let $\Bcal\subset\Z_{\ge 2}$ be a finite nonempty set of integer bases, and write $\mathcal{A}_\Bcal=(\N,0,1,+,(V_b)_{b\in\Bcal})$, where for $x\ne 0$, $V_b(x,y)$ asserts that $y$ is the largest power of $b$ dividing $x$ (either convention at zero is permitted, and all assertions hold identically with order named and over $(\Z,0,1,+,<)$).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textup{(Primitive positive undecidability.)} If there exist multiplicatively independent $a,b\in\Bcal$ with $\gcd(a,b)>1$, then truth of primitive positive sentences in $\mathcal{A}_\Bcal$ is recursively enumerable complete under computable many-one reductions, already with a fixed finite bound on the number of variables.
+\item \textup{(Local grid obstruction and formula-length lower bound.)} Suppose a prime $p$ divides every $b\in\Bcal$, and allow in addition arbitrary finite-arity relations whose coordinate projections $S$ satisfy $\#(S\bmod p^h)=p^{o(h)}$ as $h\to\infty$. Let $P=(P_1,\dots,P_d):\Z^r\to\Z^d$ be an integer polynomial map with $1,P_1,\dots,P_d$ linearly independent over $\Q$. Then for every existentially definable set $E\subseteq\Z^d$ (with arbitrary integer parameters) there exists $\eta>0$ such that outside $O(X^{r-\eta})$ parameters $t\in[-2X,2X]^r\cap\Z^r$, whenever $P(t)\in E$ there exists a positive integer $D\le X^{1/2}$ with
+\[
+  P(t)+Du\in E \qquad \text{for all } u\in\Z^d \text{ with } \|u\|_\infty\le X^\eta.
+\]
+In particular, if $\gcd_{b\in\Bcal}b>1$, no existential partial function agrees with $x\mapsto x^2$ on a set of positive upper density, ordinary multiplication $xy=z$ has no existential definition, and if the additional predicates satisfy $\#(S\bmod p^h)\ll (h+1)^C$ then any existential formula defining $y=x^2$ on $[X,2X]$ (or $xy=z$ on $[X,2X]^2$) has length $\Omega(\log\log X)$, even with unit cost for arbitrary integer constants.
+\item \textup{(Ordinary multiplication.)} If $\gcd_{b\in\Bcal}b=1$ and there exist multiplicatively independent $a,b\in\Bcal$ with $\gcd(a,b)>1$, then the graph of ordinary multiplication $xy=z$ on $\N$ has an effective primitive positive definition in $\mathcal{A}_\Bcal$.
+\item \textup{(Unconditional two-cluster dichotomy.)} If partitioning $\Bcal$ by multiplicative dependence yields at most two distinct primitive bases and they are pairwise coprime, then the existential theory of $\mathcal{A}_\Bcal$ is decidable (by B\"uchi's theorem~\cite{Buchi1960} and Nieuwveld's two-base coprime theorem~\cite[Theorem~2]{Nieuwveld2026}) and multiplication is not existentially definable.
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[The $p$-Adic Unit-Root Dichotomy for Matrix Orbits; Section~\ref{sec:unit-orbits}]\label{thm:C}
+Fix a prime $p$ and an integral matrix $M\in\Z^{d\times d}$ whose characteristic polynomial $\chi_M(X)\in\Z[X]$ is irreducible over $\Q$ of degree $d\ge 2$ and has no pair of distinct roots whose ratio is a root of unity. Let $\Ocal$ be the relation of tuples of entries of $M^n$ on any fixed tail $n\ge n_*$ (with signed integers represented by differences of natural numbers). Then the following are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The graph of ordinary multiplication on $\N$ is existentially definable in $(\N,0,1,+,V_p,\Ocal)$.
+\item Every recursively enumerable relation on $\N$ of positive finite arity has a primitive positive definition in $(\N,0,1,+,V_p,\Ocal)$.
+\item At least one root of $\chi_M(X)$ has $p$-adic valuation $0$ in $\overline{\Q}_p$ (equivalently, $\chi_M(X)\not\equiv X^d\pmod p$).
+\end{enumerate}
+Both the criterion and the positive construction are effective, and the same equivalences hold with order named and on $\N$ over $(\Z,0,1,+,<)$.
+\end{mainthm}
+
+\begin{mainthm}[Order-Six $\coNP$-Hardness of Positivity and Rank-Five Affine Zero Sets; Section~\ref{sec:positivity-uncond}]\label{thm:D}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textup{(Order-six $\coNP$-hardness.)} For every fixed order $d\ge 6$, both Positivity ($\forall n\in\N,\,u_n\ge 0$) and Strict Positivity ($\forall n\in\N,\,u_n>0$) are $\coNP$-hard under deterministic polynomial-time many-one reductions, already on nondegenerate simple integer linear recurrences of order $d$ with all characteristic roots in $\Q(i)$, a unique positive dominant root with positive coefficient, and no zero terms. Moreover, for every fixed $s\ge 7$ and rational $\eps>0$, deciding $\forall n\in\N,\,(P^n)_{11}\ge 1/s$ (or $>1/s$) is $\coNP$-hard for rational $s\times s$ doubly stochastic matrices $P$ with simple spectrum and all entries within $\eps$ of $1/s$.
+\item \textup{(Rank-five geometric and algorithmic dichotomy.)} For real analytic $f:\R^d\to\R$, define its translation rank $\trank f=\dim_\R\Span_\R\{f(\cdot+a):a\in\R^d\}$. If $\trank f\le 5$ and $f\ge 0$ on an open set $\Omega\subseteq\R^d$, then at every zero of $f$ in $\Omega$ the zero locus $\{x\in\Omega:f(x)=0\}$ is locally an affine subspace. In fixed dimension $d$, deciding whether a rational polynomial $f$ of degree at most $4$ and $\trank f\le 5$ takes a negative value on an axis-parallel bounded rational box $Q\cap\Z^d$ lies in deterministic polynomial time $\Ptime$; allowing $\trank f\le 6$ makes this problem $\NP$-complete already in dimension $d=2$.
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[Undecidability at the First Nilpotent Layer; Section~\ref{sec:nilpotent-layer}]\label{thm:E}
+There exist a fixed dimension $2d$, a fixed number of generators $s$, fixed pairwise commuting invertible rational doubly stochastic $2d\times 2d$ matrices $P_1,\dots,P_s$, a fixed subset $F$ of states, and a fixed rational affine segment $p(z)$ ($0\le z\le 1$) of probability distributions such that deciding, given a dyadic input $z=2^{-m}$ ($m\in\N$), whether there exists $n\in\N^s$ with
+\[
+  \1_F^\top P_1^{n_1}\cdots P_s^{n_s} p(z)=\tfrac12
+\]
+is recursively enumerable complete. In a common rational basis each $P_i$ is a direct sum of scalar blocks and $2\times 2$ blocks $\lambda_i(I+a_i E_{12})$ with positive eigenvalues $\lambda_i>0$; for any prescribed tolerance $\delta>0$, every entry of every $P_i$ and $p(z)$ lies within relative tolerance $\delta$ of the uniform value $1/(2d)$, and the matrices $P_i$ may be chosen as time-one maps of commuting irreducible continuous-time Markov generators with strictly positive off-diagonal entries.
+\end{mainthm}
+
+We now state our four \textbf{conditional} headline theorems, naming every non-classical external input explicitly.
+
+\begin{mainthm}[Uniform Coprime B\"uchi Decidability and Complete Dichotomy; Section~\ref{sec:coprime-buchi}]\label{thm:F}
+Assume OpenAI's Schanuel theorem~\cite[Theorem~1.1]{OpenAISchanuel2026} (yielding $\Q$-linear independence of $\{1/\log b:b\in\Bcal\}$ for pairwise coprime bases) and effective Subspace theorem~\cite{OpenAISubspace2026} (in the explicit single-bound hyperplane form stated in Section~\ref{sec:coprime-buchi}).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Uniformly over all finite sets $\Bcal$ of pairwise coprime integers $b\ge 2$ and all finite lists of additional integers $a\ge 2$ coprime to every $b\in\Bcal$ (not necessarily pairwise coprime), truth of existential sentences in $(\Z,0,1,+,<,(V_b)_{b\in\Bcal},(a^\N))$ is decidable (and likewise on $\N$ and with rational affine transforms of $a^\N$).
+\item Combined with Theorem~\ref{thm:B}, for every finite nonempty $\Bcal\subset\Z_{\ge 2}$, the existential theory of $(\N,0,1,+,(V_b)_{b\in\Bcal})$ is decidable if and only if
+\[
+  \forall a,b\in\Bcal,\qquad \gcd(a,b)>1 \implies \exists h,k\ge 1,\; a^h=b^k,
+\]
+and otherwise its primitive positive theory is recursively enumerable complete with boundedly many variables. Furthermore, ordinary multiplication on $\N$ is existentially definable (equivalently, primitive positively definable) if and only if $\gcd_{b\in\Bcal}b=1$ and some multiplicatively independent pair in $\Bcal$ shares a prime.
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[Polynomial-Time Skolem and Commuting Semisimple Incidence; Section~\ref{sec:skolem-positivity}]\label{thm:G}
+Assume OpenAI's effective Zilber--Pink finite-precision comparison theorem~\cite[Theorem~7.6(i)--(ii)]{OpenAIZP2026} in setting~U.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textup{(Skolem in $\Ptime$ at fixed order.)} For each fixed order $D$, the complete zero set $\{n\in\N:u_n=0\}$ of a rational linear recurrence of order at most $D$ is computable in deterministic polynomial bit time as a finite list of individual indices in binary and arithmetic progressions. When nonzero characteristic roots are simple, every non-periodic zero occurs at an index bounded by a polynomial in the input bit length.
+\item \textup{(Semisimple commuting incidence in $\Ptime$.)} For each fixed dimension $d$ and generator count $s$, given pairwise commuting semisimple rational $d\times d$ matrices $A_1,\dots,A_s$, a rational vector $v\in\Q^d$, a Boolean combination of polynomial equations over $\Q$ in the entries of $A_1^{n_1}\cdots A_s^{n_s}v$, and arbitrary simultaneous rational linear inequalities on $n\in\N^s$, feasibility is decidable in deterministic polynomial bit time.
+\end{enumerate}
+\end{mainthm}
+
+Contrast Theorem~\ref{thm:G}(ii) directly with Theorem~\ref{thm:E}: exact algebraic incidence for commuting matrices is in $\Ptime$ when the matrices are semisimple, yet becomes recursively enumerable complete the instant a single square-zero nilpotent layer is added.
+
+\begin{mainthm}[Sharp Complexity Threshold for Positivity: $\Ptime$ at Order $\le 5$ vs.\ $\coNP$-Complete at Order $\ge 6$; Section~\ref{sec:skolem-positivity}]\label{thm:H}
+Assume OpenAI's effective Zilber--Pink finite-precision comparison theorem~\cite[Theorem~7.6(i)--(ii)]{OpenAIZP2026} in setting~U. Fix an order bound and an algebraic degree bound for real algebraic linear recurrence sequences encoded in binary.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textup{(Binary sign evaluation.)} Allowing arbitrary characteristic-root multiplicities, the sign of $u_n$ is computable deterministically in time polynomial in $B+\log(2+n)$, where $B$ is the recurrence bit length.
+\item \textup{(Polynomial-time threshold through order five and one simple complex pair.)} Both Positivity ($\forall n\in\N,\,u_n\ge 0$) and Strict Positivity ($\forall n\in\N,\,u_n>0$) are decidable in deterministic polynomial time for every real algebraic recurrence of order at most $5$ (allowing arbitrary root multiplicities), and more generally at any fixed order when all nonreal characteristic roots consist of at most one simple conjugate pair. In particular, for any rational column-stochastic matrix $P$ on at most $6$ states and stationary vector $\pi$, deciding $\forall n\in\N,\,(P^n)_{ij}\ge\pi_i$ (or $> \pi_i$) lies in $\Ptime$.
+\item \textup{($\coNP$-completeness from order six onward.)} For every fixed order $d\ge 6$, both Positivity and Strict Positivity are $\coNP$-complete on simple recurrences of order at most $d$, and likewise for stationary return probabilities $(P^n)_{11}\ge 1/s$ (and $>1/s$) of $s\times s$ doubly stochastic matrices with simple spectrum for every fixed $s\ge 7$.
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[Codimension Criterion for Unbounded-Time Continuous Linear Reachability; Section~\ref{sec:continuous-flow}]\label{thm:I}
+Let $A$ be a real algebraic matrix diagonalizable over $\C$, and let $Y\subset\T^d\times\R_{>0}^m$ be an algebraic-data semialgebraic target in the phase coordinates $z(t)=(e^{i\omega_1 t},\dots,e^{i\omega_d t})$ (with $\omega_1,\dots,\omega_d$ real algebraic and $\Q$-linearly independent) and radial coordinates $r(t)=(e^{\rho_1 t},\dots,e^{\rho_m t})$, writing $Y_t=\{z\in\T^d:(z,r(t))\in Y\}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textup{(Unconditional geometric half.)} The limiting target $L=\bigcap_{T>0}\overline{\bigcup_{t>T}Y_t}\subset\T^d$ is effectively semialgebraic over $\Abar\cap\R$. If $L=\varnothing$, then $Y_t$ is eventually empty after a computable time; if $L\ne\varnothing$, there exist computable rational $a,T>0$ such that $\dist(z,L)<e^{-at}$ for all $z\in Y_t$ and $t>T$. Whenever $\dim L\ge d-1$, hits $z(t)\in Y_t$ occur at arbitrarily late times with bounded gaps between consecutive hits.
+\item \textup{(Conditional codimension-two exclusion and decidability.)} Assume OpenAI's Schanuel theorem~\cite[Theorem~1.1]{OpenAISchanuel2026} and effective Zilber--Pink comparison theorem~\cite[Theorem~7.6(ii)]{OpenAIZP2026} in setting~U. Then for every nonempty semialgebraic $Z\subset\T^d$ over $\Abar\cap\R$ with $\dim Z\le d-2$, there exists an integer $C\ge 1$ such that
+\[
+  \dist(z(t),Z)>\exp\big(-(2+\log t)^C\big)\qquad (t\ge 1).
+\]
+Consequently, $z(t)\in Y_t$ holds for arbitrarily large $t$ if and only if $L\ne\varnothing$ and $\dim L\ge d-1$, so unbounded-time semialgebraic reachability for $e^{tA}$ is decidable.
+\end{enumerate}
+\end{mainthm}
+
+\subsection{Dependency Table and Explicit Scope}\label{sec:intro-deps}
+
+Table~\ref{tab:deps} records the exact logical status of all nine headline theorems. Every theorem in Part~I is completely unconditional and self-contained over classical published mathematics. Every theorem in Part~II isolates its exact non-classical input; in particular, Theorems~\ref{thm:G}--\ref{thm:I} use \emph{only} setting~U (ordinary ultrapower existence of uniform exponents) of~\cite{OpenAIZP2026}, avoiding model-wise setting~R proof search completely.
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+\textbf{Theorem} & \textbf{Status} & \textbf{External Inputs Used} \\
+\midrule
+Theorem~\ref{thm:A} & Unconditional & Classical: Minsky~\cite{Minsky1961}, Baker--W\"ustholz~\cite{BakerWustholz1993}, Erd\H{o}s--Tur\'an, KLNOW~\cite[Thm.~1]{KLNOW2024} (upper bound of (i)). \\
+Theorem~\ref{thm:B} & Unconditional & Classical: DPRM~\cite{Matiyasevich1970}, Gelfond--Schneider, CRT, Hensel/binomial lifting; B\"uchi~\cite{Buchi1960} and Nieuwveld~\cite[Thm.~2]{Nieuwveld2026} for (iv). \\
+Theorem~\ref{thm:C} & Unconditional & Classical: DPRM~\cite{Matiyasevich1970}, Baker~\cite{Baker1975}, Gelfond--Schneider, Kronecker, Hensel/$p$-adic analysis. \\
+Theorem~\ref{thm:D} & Unconditional & Classical: Manders--Adleman~\cite{MandersAdleman1978}, Vahanwala~\cite{Vahanwala2023}, CAD/QE~\cite{BasuPollackRoy2006}, LLL~\cite{LLL1982}. \\
+Theorem~\ref{thm:E} & Unconditional & Classical: DPRM~\cite{Matiyasevich1970} and elementary Mersenne divisibility. \\
+\midrule
+Theorem~\ref{thm:F} & Conditional & OpenAI Schanuel~\cite[Thm.~1.1]{OpenAISchanuel2026} ($\Q$-independence of $1/\log b$) and Effective Subspace~\cite{OpenAISubspace2026}; classical Weyl/Kronecker. \\
+Theorem~\ref{thm:G} & Conditional & OpenAI Effective Zilber--Pink~\cite[Thm.~7.6(i)--(ii), setting~U]{OpenAIZP2026}; classical Masser, Renegar~\cite{Renegar1992}, Lenstra~\cite{Lenstra1983}. \\
+Theorem~\ref{thm:H} & Conditional & OpenAI Effective Zilber--Pink~\cite[Thm.~7.6(i)--(ii), setting~U]{OpenAIZP2026}; Theorem~\ref{thm:D}, Renegar~\cite{Renegar1992}, Basu--Pollack--Roy~\cite{BasuPollackRoy2006}, LLL~\cite{LLL1982}. \\
+Theorem~\ref{thm:I} & Conditional & Part (i) unconditional (Tarski--Seidenberg, $\R_{\mathrm{an},\exp}$ o-minimality). Part (ii): OpenAI Schanuel~\cite[Thm.~1.1]{OpenAISchanuel2026} and Effective Zilber--Pink~\cite[Thm.~7.6(ii), setting~U]{OpenAIZP2026}. \\
+\bottomrule
+\end{tabularx}
+\caption{Exact dependency architecture separating unconditional classical theorems (Part~I) from conditional theorems (Part~II).}\label{tab:deps}
+\end{table}
+
+\begin{remark}[Excluded setting-R results]\label{rem:scope}
+Deciding \emph{bounded-plus-unbounded} existential continuous reachability (requiring a \emph{computable} exponent $C$ in Theorem~\ref{thm:I}(ii)) and deciding arbitrary mixed real-and-integer semisimple exponential reachability over exponential-algebraic fields require model-wise setting~R proof search~\cite[Lemma~7.1 and \S\S7.2--7.3]{OpenAIZP2026} over an explicit finite axiom extension incorporating Schanuel's theorem, as well as separate semi-Pfaffian separation machinery. Because extracting and verifying that finite axiom list is outside our present scope, we intentionally restrict Theorem~\ref{thm:I} to the setting-U unbounded-time dichotomy, where every hypothesis is checked directly. Similarly, the complexity bounds in Theorems~\ref{thm:G}--\ref{thm:H} assert the existence of deterministic polynomial-time machines for each fixed order and degree format, without explicit numerical exponents.
+\end{remark}
+
+\subsection{Overview of Proof Ideas and Architecture}\label{sec:intro-ideas}
+
+A single structural theme runs through all nine theorems: \emph{how multiplicative or exponential relations over $\Z$, $\Q_p$, or $\C^\times$ transmit or block second-order (quadratic or multiplicative) arithmetic information.}
+
+\paragraph{Part~I (Unconditional).}
+In \textbf{Theorem~\ref{thm:A}}, the key obstacle in KLNOW's three-block coding~\cite{KLNOW2024} was testing that no selected power intervenes between two consecutive steps of a counter machine, which costs a third quantifier block. We eliminate that test entirely by making each selected power $Y=b^n$ \emph{point backward} to its own predecessor $Q=[W(Y)]_b<Y$ through the scaled fractional-part reading $W(Y)=M(Y-[Y]_a)=b^n f(n\tau)$, where $\tau=\log_a b$ is irrational and $M$ carries a prime $p\nmid ab$. A universal quantifier over nine variables checks that every selected pair decodes cleanly into a predecessor $Q$, two counters, and a state, and matches the transition from $Q$; because $Q<Y$, tracing back from the halting power $F$ must terminate at the initial anchor $b^2A$, proving soundness regardless of spurious selected sites. To plant a real computation without accidental hits, Baker--W\"ustholz linear forms in logarithms combined with the $p$-adic obstruction at $p\mid M$ separate $f(u\tau)$ from every $b^{-q}$ by $\exp(-C(\log(2+|u|))^2)$, while Erd\H{o}s--Tur\'an discrepancy eliminates all intermediate sites in a nested sequence of shrinking circle arcs. For $S=\{a^n+b^n\}$ ($a>b\ge 2$), the ratio inequality $((a+b)/2)^2>a$ makes $u<v<au$ characterize consecutive terms $(U_n,U_{n+1})$ exactly, recovering $a^n$ and $b^n$ by linear equations.
+
+In \textbf{Theorem~\ref{thm:B}}, the multi-base B\"uchi boundary hinges on two completely distinct obstructions. First, whenever two multiplicatively independent bases $a,b$ share a prime, primitive positive formulas synchronize valuations prime by prime via $\nu_\ell(X)\ge\nu_\ell(Y)\iff\gcd(\ell X,Y)\mid X$. Four exhaustive prime-support geometries arise: (a) two shared primes with distinct ratios plus a private prime (e.g., $12,30$), where synchronized powers $T^P=(T')^Q$ modulo $b_1^K$ feed a monomial-curve interpolation $f^P=g^Q$ certifying squares at a common unknown scale; (b) nested supports with a single ratio (e.g., $2,6$), where an arbitrarily close archimedean pair $|A^n-B^m|<B^{m-j}$ converts offsets into displacements and binomial inequalities force exact exponent doubling; (c) incomparable supports with a single ratio (e.g., $6,10$), where $\lcm(S^x,A^y)=S^x P^y$ supplies a weighted average $ux+(1-u)y\le z$ that forces accurate centering and yields exact doubling via $(u+v)^d$; and (d) equal prime supports (e.g., $6,12$), where $\gcd(A^x,B^y)=R^y A_0^x$ yields short digit windows and a low-order Chinese-remainder correction $J$ supplies the deep $A_0$-divisibility without disturbing high-order quadratic cross-terms. Second, when $\gcd(\Bcal)>1$, a common prime $p$ forces every frozen valuation power to occupy $O(h+1)$ residues modulo $p^h$; selecting a gap $(X^a,X^{La}]$ empty of lattice spacings freezes large spacings modulo $p^h$ while moving small spacings by $D_0 B_*$, producing a full-dimensional arithmetic grid around almost every point of any affinely spanning polynomial image and ruling out existential multiplication (while $\gcd(\Bcal)=1$ removes the scale obstruction via a third coprime modulus or a local $q$-adic second derivative).
+
+In \textbf{Theorem~\ref{thm:C}}, if all characteristic roots of $M$ have positive $p$-adic valuation, then $M^n\equiv 0\pmod{p^k}$ for $n\ge dk$, so the Local Grid Theorem rules out existential multiplication. Conversely, when $r\ge 1$ roots are $p$-adic units, Hensel factorization splits $\Z_p^d$ into unit and vanishing summands with projector $P$: for $r=1$, the vanishing trace reads $A^n$, the unit trace reads $p^{v(n)}$, a refined projector trace reads $A^n p^{v(n)}$, and comparing with the real spectral radius $\rho(N)$ through three indices breaks the translation into exact exponent doubling; for $r\ge 2$, the matrix exponential $Y(s)=\exp(sL)Y_0$ on an invertible $r\times r$ minor gives a $p$-adic chart whose unknown center $s$ is eliminated algebraically by taking third derivatives ($B_1=F''(F')^{-1}=\omega L+cI$, $B_2=F'''(F')^{-1}-B_1^2=c\omega L+c'I$) and evaluated via forward differences.
+
+In \textbf{Theorem~\ref{thm:D}}, order-six $\coNP$-hardness encodes the Manders--Adleman equation $ax^2+by=c$ directly inside $v_n=((\alpha-c)\rho^n-\alpha\cos(n\theta))^2-1/4$: the slow drift $\rho=1+b/(P(\alpha-c))$ reads the quotient $y=\lfloor n/P\rceil$, while the quadratic curvature $\alpha(1-\cos(2\pi x/P))\approx ax^2$ reads the remainder $x=n-Py$, expanding into six simple nondegenerate roots $\{1,\zeta^{\pm 2},\rho\zeta^{\pm 1},\rho^2\}\subset\Q(i)$. Remarkably, six modes are sharp: for any nonnegative real analytic function $f$ with $\trank f\le 5$, a non-quadratic direction $u\in\ker\mathrm{Hess}\,f(0)$ forces $D^4f(0)=K>0$, making $f,Df,\dots,D^4f$ a basis of $V(f)$, and testing $f(tu+st^2v)\ge 0$ yields $K(\frac{1}{24}+\frac{cs}{2}+\frac{c^2s^2}{2})\ge 0$, which at $s=-1/(2c)$ gives $-K/12<0$ unless $c=0$! Thus $f(x)=e^{a(x)}h(b(x))$ has locally affine zero locus, preventing thin curved negative basins and enabling a compactness-plus-LLL-plus-CAD recursive lattice algorithm in $\Ptime$.
+
+In \textbf{Theorem~\ref{thm:E}}, the elementary Mersenne divisibility identity $(2^t-1)\mid(2^w-1)\iff t\mid w$ together with $\sum_{j=0}^{k-1}2^{tj}\equiv k\pmod{2^t-1}$ encodes integer multiplication using only terms $(b_j+c_j\cdot n)2^{d_j\cdot n}$, which are exact entries of commuting $2\times 2$ square-zero nilpotent blocks $2^{d_i}(I+c_i E_{12})$ embedded inside strictly positive doubly stochastic matrices.
+
+\paragraph{Part~II (Conditional).}
+In \textbf{Theorem~\ref{thm:F}}, uniform decidability for pairwise coprime B\"uchi bases transforms any existential formula into a rational polyhedron in powers $P_j=b_j^{n_j}$ and multiples $Y_i=P_{\rho(i)}z_i$. Projecting modulo the orthant-intersection subspace and introducing dual annihilator flags bounds $\|Y\|\le C P_1$; if no initial segment of the recession cone has full dimension, OpenAI's effective Subspace theorem separates short sums of coprime-base multiples and forces a dimension reduction; if an initial segment $C_f$ is full-dimensional, unit lower-triangular coordinates decouple the levels, Weyl's equidistribution criterion with smooth cutoffs lifts interior points across levels, OpenAI's Schanuel theorem supplies simultaneous Kronecker scaling to remove real homotheties, and replacing the high segment by ordinary integers with periodic congruence constraints strictly reduces the number of powers.
+
+In \textbf{Sections~\ref{sec:zp-core}--\ref{sec:skolem-positivity}}, we fold the full setting-U proofs of polylogarithmic division-point separation and polynomial-size Mordell--Lang witnesses on semiabelian varieties from OpenAI's finite-precision comparison theorem~\cite[Theorem~7.6(i)--(ii)]{OpenAIZP2026}. Freezing the polynomial coefficient at time $n$ immediately bounds non-periodic zeros of any fixed-order recurrence by $B^C$, giving deterministic polynomial-time Skolem and commuting semisimple incidence (Theorem~\ref{thm:G}). Combined with Fej\'er-kernel torus return bounds and Renegar's real quantifier elimination, this places binary sign evaluation in $\Ptime$ and bounds the first negative term of any simple recurrence by $\exp(B^C)$ (yielding $\coNP$-completeness for $d\ge 6$). At order $\le 5$ (or arbitrary order with at most one simple nonreal pair), lifting each conjugate pair by one angular integer coordinate $k_j$ produces an exponential polynomial of translation rank $\le 5$ with bounded frequencies on dyadic time intervals, where the unconditional lattice algorithm of Theorem~\ref{thm:D}(ii) decides Positivity in $\Ptime$ (Theorem~\ref{thm:H}).
+
+Finally, in \textbf{Theorem~\ref{thm:I}}, real quantifier elimination computes the limiting target $L\subset\T^d$ of a continuous flow $e^{tA}$ and an exponential approach bound $\dist(Y_t,L)<e^{-at}$. When $\dim L\ge d-1$, $\R_{\mathrm{an},\exp}$ cell decomposition yields a continuous cross-section that every sufficiently late visit of the dense irrational flow must intersect by the intermediate value theorem; when $\dim L\le d-2$, embedding $L$ in a complex algebraic variety $W\subset(\C^*)^d$ of dimension $\le d-2$ and applying setting-U finite-precision comparison on the fourth-power Kummer graph with free time coordinate $t$ yields a polylogarithmic lower bound $\dist(z(t),L)>\exp(-(2+\log t)^C)$, ruling out all late hits and making unbounded-time reachability decidable.
+
+% ==============================================================================
+\part*{Part I: Unconditional Theorems}
+\addcontentsline{toc}{part}{Part I: Unconditional Theorems}
+% ==============================================================================
+
+% ==============================================================================
+\section{Two-Power Quantifier Alternation and Single-Sequence Hardness}\label{sec:power-threshold}
+% ==============================================================================
+
+This section proves Theorem~\ref{thm:A} unconditionally. Fix multiplicatively independent integers $a,b>1$, and write $\Pcal_{a,b}=(\N,0,1,+,<,a^\N,b^\N)$. Note that the single union predicate $P=a^\N\cup b^\N$ immediately defines $a^\N$ by $P(x)\land P(ax)$: if $x=b^j$ and $ab^j=b^k$ then $k>j$ and $a=b^{k-j}$, contradicting multiplicative independence, whereas if $x=b^j$ and $ab^j=a^i$ then $i\ge 1$ and $x=a^{i-1}$. Exchanging $a$ and $b$ defines $b^\N$. Over $\Z$, restricting variables to $v\ge 0$ recovers the structure on $\N$.
+
+\subsection{Universal Verification of a Two-Counter Computation}\label{sec:power-machine}
+
+By Minsky's theorem~\cite{Minsky1961}, fix a deterministic two-counter machine whose halting problem on inputs $(r,0)$ (with $r\in\N$ effectively encoded from the input) is recursively enumerable complete. Arrange that the initial state is never re-entered and that every halting run executes at least one step before entering a unique halting state. Each transition is either an increment of one counter or a zero test with conditional decrement. For the finitely many pairs $\sigma$ consisting of a machine state and one ordering bit (specifying which counter is at least as large as the other, allowing either bit on equality), fix pairwise disjoint open intervals $I_\sigma\subset(1,3/2)$ with rational endpoints.
+
+Fix a positive integer $M$ divisible by some prime $p\nmid ab$. For every integer $Y\ge 1$, define
+\[
+  [Y]_a=\max\{a^j:a^j\le Y\},\qquad [Y]_b=\max\{b^j:b^j\le Y\},\qquad W(Y)=M(Y-[Y]_a).
+\]
+No function symbol is added to $\Pcal_{a,b}$: to refer to $[Y]_a$ inside a universal formula, first impose $Y\ge 1$ under the preceding guards alone, and then quantify universally over $Z$ under the floor guard
+\begin{equation}\label{eq:floor-guard}
+  Z\in a^\N,\qquad Z\le Y<aZ,
+\end{equation}
+which holds for a unique $Z=[Y]_a$, and similarly for $[Y]_b$. All fixed rational comparisons and signed linear combinations are cleared of denominators and moved to opposite sides, using only fixed integer multiples (repeated addition).
+
+Introduce four existential parameters $K,A,P,F\in b^\N$ satisfying
+\begin{equation}\label{eq:four-bounds}
+  K<A,\qquad b^2 A<P\le F.
+\end{equation}
+For $Y,Q\in b^\N$, call $(Y,Q)$ \emph{selected} if
+\begin{equation}\label{eq:selected}
+  P\le Y\le F,\qquad b^2 A\le Q<Y,\qquad K\le D:=W(Y)-Q<A.
+\end{equation}
+Since $0<D<A\le b^{-2}Q<Q$, we have $Q\le W(Y)<2Q\le bQ$, so necessarily $Q=[W(Y)]_b$. Hence demanding that a given $Y\in b^\N$ with $P\le Y\le F$ be selected is expressed by
+\begin{equation}\label{eq:req-sel}
+  b^2 A\le W(Y)<Y,\qquad K\le W(Y)-[W(Y)]_b<A,
+\end{equation}
+where the first inequality is imposed prior to introducing the floor guard for $[W(Y)]_b$ so that failure cannot produce vacuous truth.
+
+We impose that $F$ is selected, and at every selected pair $(Y,Q)$ we enforce the following three universal rules:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Putting $B=[D]_b$, require $B\ge b^2 K$ and $E:=D-B\ge K$. Putting $C=[E]_b$, require $b^2 C\le B$ and $E/C\in I_\sigma$ for some label $\sigma$. The two counter values $(c_{\max},c_{\min})$ in nonincreasing order are encoded as
+\[
+  B/b^2=Kb^{c_{\max}},\qquad C=Kb^{c_{\min}},
+\]
+and the bit in $\sigma$ restores the ordered pair of registers.
+\item If $\sigma$ carries the initial state, require $Q=b^2A$ and that the ordered counter encodings equal $(Kb^r,K)$ (where $b^r$ is the fixed constant computed from the input $r$). For every non-initial state, require $P\le Q$ and that $Q$ be selected via~\eqref{eq:req-sel}.
+\item For every non-initial state, require that the decoded configuration at $Y$ be the deterministic successor of the decoded configuration at $Q$: testing whether a counter is zero compares its encoding with $K$, and incrementing or decrementing multiplies or divides the encoding by $b$. At $Y=F$, require the halting state.
+\end{enumerate}
+
+\begin{lemma}[Soundness and variable counts]\label{lem:power-sound}
+If existential parameters $K,A,P,F\in b^\N$ satisfy~\eqref{eq:four-bounds} and the universal rules \textup{(1)--(3)}, then the two-counter machine halts on input $(r,0)$. The sentence can be written in $\exists^4\forall^9$, or equivalently in $\exists x\,\forall y_1,\dots,y_{13}\le x$.
+\end{lemma}
+\begin{proof}
+Since $F$ is selected, rule~(3) places $F$ in the halting state. At any selected $Y$ in a non-initial state, rule~(2) supplies a selected predecessor $Q=[W(Y)]_b$ with $P\le Q<Y$ whose configuration transitions in one step to that of $Y$. Because $Q<Y$ strictly decreases in $\N$, iterating the predecessor map from $F$ must terminate in finitely many steps, and by rule~(2) it can terminate only at a selected $Y_0$ with $Q=b^2 A$ in the prescribed initial configuration $(r,0)$. Thus a valid halting computation exists regardless of any other selected pairs.
+
+The complete simultaneous universal variable tuple required by a transition check is
+\[
+  Y,\quad [Y]_a,\quad Q,\quad B,\quad C,\quad [Q]_a,\quad Q',\quad B',\quad C',
+\]
+where $Q'=[W(Q)]_b$ and $B',C'$ decode the configuration at $Q$. All other clauses (selection of $F$, selection of $Q$, initial state, halting state) use subsets of these nine variables. Before introducing each floor guard~\eqref{eq:floor-guard}, we impose the positivity lower bound on its argument under the preceding guards alone. Every variable in the tuple is bounded by $F$ (requiring $W(Q)<Q$ before introducing $[W(Q)]_b$). Conjoining the clauses yields a single $\exists^4\forall^9$ sentence.
+
+To collapse the four existential variables into one, set $x=F+P+A+K$. For any powers $K<A<P<F$ of $b\ge 2$, we have $P+A+K\le F(b^{-1}+b^{-2}+b^{-3})<F$, so $F\le x<bF$, and inductively $F,P,A,K$ are the unique successive $b$-floors of $x,x-F,x-F-P,x-F-P-A$, with zero final remainder. Introducing four universal variables for $F,P,A,K$ under these successive floor guards (with positivity checked before each floor) and imposing~\eqref{eq:four-bounds} and rules~(1)--(3) uses $4+9=13$ universal variables, all bounded by $x$.
+\end{proof}
+
+\subsection{Diophantine Separation and Discrepancy}\label{sec:power-sep}
+
+Set
+\[
+  \tau=\frac{\log b}{\log a}\notin\Q,\qquad f(t)=M\big(1-a^{-\fr{t}}\big),\qquad W(b^n)=b^n f(n\tau).
+\]
+The function $f$ is $1$-periodic, has a jump discontinuity at each integer, approaches $0$ from the right of each integer, and satisfies $0<c_0\le f'(t)\le C_0$ on $(0,1)$.
+
+\begin{lemma}[Baker--W\"ustholz and $p$-adic separation]\label{lem:power-separate}
+There exists a constant $C>0$ depending only on $a,b,M$ such that for all integers $u\ne 0$ and $q\ge 1$,
+\begin{equation}\label{eq:power-gap}
+  \min\!\Big(\|u\tau\|_{\R/\Z},\;\big|f(u\tau)-b^{-q}\big|\Big)\ge\exp\!\big(-C(\log(2+|u|))^2\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Baker's lower bound for linear forms in the two fixed logarithms $\log a,\log b$ gives $\|u\tau\|_{\R/\Z}\gg (2+|u|)^{-C_1}$ for a constant $C_1>0$. Since $f(t)\ge c_0\fr{t}$, we also have $f(u\tau)\gg (2+|u|)^{-C_1}$. Hence when $q>C_2\log(2+|u|)$ for a sufficiently large constant $C_2$, we have $b^{-q}<\tfrac12 f(u\tau)$ and~\eqref{eq:power-gap} holds.
+
+Assume now that $1\le q\le C_2\log(2+|u|)$. We first verify that
+\[
+  M\big(1-a^{\fl{u\tau}}b^{-u}\big)\ne b^{-q}.
+\]
+Indeed, let $p$ be the fixed prime dividing $M$ with $p\nmid ab$. Regardless of the sign of $u$, both $a^{\fl{u\tau}}b^{-u}$ and $b^{-q}$ are $p$-adic units, so $1-a^{\fl{u\tau}}b^{-u}\in\Z_{(p)}$ and therefore the left-hand side has $\nu_p\ge\nu_p(M)\ge 1$, whereas $\nu_p(b^{-q})=0$. Thus the linear form
+\[
+  \Lambda=\fl{u\tau}\log a-u\log b-\log\!\big(1-b^{-q}/M\big)
+\]
+is nonzero (note $1-b^{-q}/M\in[\tfrac34,1)$ since $M\ge 2$ and $b\ge 2$). Its integer coefficients have size $O(1+|u|)$, while $a,b$ are fixed and $1-b^{-q}/M$ is a rational number of logarithmic height $O(1+q)$. By the Baker--W\"ustholz theorem~\cite{BakerWustholz1993},
+\[
+  |\Lambda|\ge\exp\!\big(-C_3(1+q)\log(2+|u|)\big)\ge\exp\!\big(-C_4(\log(2+|u|))^2\big).
+\]
+Since $f(u\tau)-b^{-q}=M(1-b^{-q}/M)(1-e^{\Lambda})$ and $|\Lambda|$ is bounded above on the range where $|f(u\tau)-b^{-q}|<1$, exponentiating preserves this lower bound up to a constant factor, yielding~\eqref{eq:power-gap}.
+\end{proof}
+
+We also record the standard discrepancy bound for $\{-s\tau\}$ on dyadic blocks $s\in[X,2X]$. For every nonzero integer $l$, Baker's bound gives $\|l\tau\|_{\R/\Z}\gg |l|^{-C_1}$, so the geometric sum satisfies $\big|\frac{1}{X}\sum_{X\le s\le 2X}e^{-2\pi i l s\tau}\big|\le C|l|^{C_1}/X$. Applying the Erd\H{o}s--Tur\'an inequality up to frequency $H=\lfloor X^{1/(2C_1+2)}\rfloor$ gives discrepancy $O(X^{-\delta})$ on all intervals of $\R/\Z$ for a constant $\delta>0$ depending only on $a,b$.
+
+\subsection{Nested-Arc Placement of a Halting Computation}\label{sec:power-place}
+
+Suppose the two-counter machine halts on input $(r,0)$ in $T+1$ configurations ($T\ge 1$). Fix an integer $L$ exceeding every counter value in the run by at least $4$. We will choose $k\in\N$ and strictly increasing offsets $L+2<s_0<s_1<\cdots<s_T$, setting
+\begin{equation}\label{eq:power-place}
+  K=b^k,\qquad A=Kb^L,\qquad Y_t=Kb^{s_t}\ (0\le t\le T),\qquad P=Y_0,\qquad F=Y_T.
+\end{equation}
+Dividing all powers by $K$ and treating $z=\fr{k\tau}\in\R/\Z$ as a free circle parameter, the normalized reading at relative index $h\ge L+2$ is $w_h(z)=b^h f(z+h\tau)$.
+
+For step $t\in\{0,\dots,T\}$ with ordered counters $c\ge d$ and label $\sigma$, fix an interior point $\gamma_\sigma\in I_\sigma$ and define the intended normalized target
+\begin{equation}\label{eq:power-target}
+  y_t=b^{l_t}+b^{c+2}+\gamma_\sigma b^d,\qquad l_t=\begin{cases}L+2,&t=0,\\ s_{t-1},&t\ge 1.\end{cases}
+\end{equation}
+Since $1<\gamma_\sigma<3/2\le b$, we have $b^d<\gamma_\sigma b^d<b^{d+1}$, and because $c+2\ge d+2$ and $c+3<L$, we have $b^{c+2}<b^{c+2}+\gamma_\sigma b^d<b^{c+3}\le b^L<b^{l_t}$. Hence any reading $w_s(z)$ sufficiently close to $y_t$ decodes uniquely to predecessor $b^{l_t}$, counters $(c,d)$, and label $\sigma$.
+
+For a fixed target $y=y_t$ and any sufficiently large candidate $s=s_t$, since $f$ jumps from $0$ at integers with derivative in $[c_0,C_0]$, there exists a unique $z_s$ at distance $\asymp_y b^{-s}$ strictly to the right of $-s\tau\pmod 1$ with $w_s(z_s)=y$. An open arc around $z_s$ of radius $b^{-2s}$ remains on this smooth branch and preserves exact decoding of step $t$.
+
+At any other relative index $h\ne s$ ($h\ge L+2$), an unwanted selection requires some $1\le q\le h$ (indeed $Q=Kb^{h-q}\ge b^2A$) with
+\begin{equation}\label{eq:power-bad}
+  \big|f(z+h\tau)-b^{-q}\big|\le b^{L-h}.
+\end{equation}
+Throughout the arc of radius $b^{-2s}$ about $z_s$, no unwanted selection occurs for any $h\ne s$ in the range
+\[
+  (\log(2+s))^3\le h\le s^2.
+\]
+Indeed, setting $u=h-s\ne 0$, Lemma~\ref{lem:power-separate} yields $\min(\|u\tau\|_{\R/\Z},|f(u\tau)-b^{-q}|)\ge\exp(-C(\log(2+s^2))^2)$, which strictly dominates both the displacement $|z-(-s\tau)|=O_y(b^{-s})$ and the tolerance $b^{L-h}\le b^L\exp(-(\log(2+s))^3\log b)$ for all sufficiently large $s$. The first component keeps $z+h\tau$ away from every integer jump, so the derivative bound $f'\le C_0$ transfers the second component to $f(z+h\tau)$.
+
+We construct nested open arcs $O_0\supset O_1\supset\cdots\supset O_T$ inductively. Choose $s_0$ sufficiently large so that its arc $O_0$ protects all $h\in[s_0,D_0]\setminus\{s_0\}$ with $D_0=s_0^2$ and satisfies
+\begin{equation}\label{eq:power-room}
+  C_L b^{-D_t/2}<|O_t|/10,
+\end{equation}
+where $C_L$ is the constant from the discrepancy estimate below. Given $(s_t,O_t,D_t)$ with $D_t=s_t^2$ satisfying~\eqref{eq:power-room}, take $X$ arbitrarily large and consider candidates $s\in[X,2X]$ with $-s\tau$ in the middle half of $O_t$. Exclude all $s$ such that for some $h$ with $D_t<h\le(\log(2+2X))^3$ and some $1\le q\le h$,
+\begin{equation}\label{eq:power-early}
+  \|(h-s)\tau\|_{\R/\Z}\le b^{L-h} \qquad\text{or}\qquad \big|f((h-s)\tau)-b^{-q}\big|\le 2b^{L-h}.
+\end{equation}
+By the lower bound $f'\ge c_0$, each forbidden event for fixed $(h,q)$ is a bounded union of intervals in $-s\tau\in\R/\Z$ of total length $O(b^{L-h})$. The total number of forbidden intervals is $O((\log(2+2X))^6)$, so by the Erd\H{o}s--Tur\'an discrepancy bound $O(X^{-\delta})$, the excluded fraction of $s\in[X,2X]$ is at most
+\[
+  C'b^L\sum_{h>D_t}(h+1)b^{-h}+O\big((\log X)^6 X^{-\delta}\big)\le C_L b^{-D_t/2}+o(1).
+\]
+By~\eqref{eq:power-room}, for all large $X$ there exists an admissible $s_{t+1}\in[X,2X]$ with $-s_{t+1}\tau$ in the middle half of $O_t$ avoiding~\eqref{eq:power-early}. Since the shift from $-s_{t+1}\tau$ to the new arc $O_{t+1}$ around $z_{s_{t+1}}$ is $O_{y_{t+1}}(b^{-s_{t+1}})\ll b^{L-h}$ for all $h\le(\log(2+2X))^3$, $O_{t+1}\subset O_t$ avoids~\eqref{eq:power-bad} throughout $(D_t,(\log(2+2X))^3]$, while Lemma~\ref{lem:power-separate} avoids~\eqref{eq:power-bad} on $[(\log(2+s_{t+1}))^3,s_{t+1}^2]\setminus\{s_{t+1}\}$. Putting $D_{t+1}=s_{t+1}^2$ restores~\eqref{eq:power-room} for sufficiently large $X$ (noting $|O_{t+1}|=2b^{-2s_{t+1}}\gg b^{-s_{t+1}^2/2}$).
+
+After placing $s_T$, density of $\{k\tau\}$ yields arbitrarily large $k\in\N$ with $\fr{k\tau}\in O_T$. By~\eqref{eq:power-place}, the unique selected powers in $[P,F]$ are $Y_0,\dots,Y_T$, and they satisfy every universal test. For the $\RE$ upper bound in Theorem~\ref{thm:A}(i), enumerate existential tuples and apply~\cite[Theorem~1]{KLNOW2024} to decide whether a violating universal tuple exists. This proves Theorem~\ref{thm:A}(i).
+
+\subsection{The Single Increasing Sequence \texorpdfstring{$S=\{a^n+b^n\}$}{S = \{a\^{}n + b\^{}n\}}}\label{sec:power-single}
+
+Assume by symmetry that $a>b\ge 2$, and set $U_n=a^n+b^n$. For every $n\ge 0$,
+\[
+  \frac{U_{n+1}}{U_n}-\frac{a+b}{2}=\frac{(a-b)(a^n-b^n)}{2(a^n+b^n)}\ge 0,\qquad
+  U_{n+1}=a^{n+1}+b^{n+1}<a(a^n+b^n)=aU_n,
+\]
+and since $a\ge 3$ and $b\ge 2$, we have $(a+b)^2-4a=a(a+2b-4)+b^2>0$, so
+\[
+  aU_n=a\cdot a^n+a\cdot b^n<a^2 a^n+b^2 b^n=U_{n+2}.
+\]
+Because $(U_n)$ is strictly increasing, two elements $u,v\in S$ satisfy
+\begin{equation}\label{eq:single-pair}
+  u<v<au
+\end{equation}
+if and only if $(u,v)=(U_n,U_{n+1})$ for some $n\in\N$. From such a consecutive pair, linear elimination yields
+\[
+  (a-b)a^n=v-bu,\qquad (a-b)b^n=au-v.
+\]
+Hence every universal variable representing an $a$-power or $b$-power in Section~\ref{sec:power-machine} is replaced by a pair $(u,v)$ guarded by $u,v\in S$ and~\eqref{eq:single-pair}, and all inequalities and floor tests remain linear after clearing the fixed denominator $a-b$.
+
+For the four existential parameters, supply $F_*=a^f$ (where $F=b^f$ was the halting power) together with $P,A,K\in b^\N$. Guard $F_*$ by positivity and equality to its own $a$-floor (one universal pair), compare $a^n$ with $F_*$ to test $Y=b^n\le F$ or $Y=F$, and verify that $P,A,K$ are positive $b$-powers bounded by $b^f$ (extracted from the pair with $a^n=F_*$). Every universal implication uses at most $9$ pairs, giving $\exists^4\forall^{18}$. For one existential variable, set $x=a^f+P+A+K$: extract $F_*=a^f$ as the $a$-floor of $x$, require $x-F_*\le b^f$ via the pair for $F_*$, and extract $P,A,K$ as successive $b$-floors of $x-F_*$ (which works because $P+A+K<b^f<a^f$ for large $f$). This adds $4$ universal pairs, yielding $\exists^1\forall^{26}$. Every pair $(u,v)$ tested has $u\le a^f+b^f<2F_*$ and $v<au<2aF_*$ (or bounded by $2ax$), so all universal variables are bounded by a fixed multiple of the first existential variable. Because $S$ is strictly increasing and computable, direct finite search over bounded universal witnesses yields recursive enumerability, completing the proof of Theorem~\ref{thm:A}(ii). \qed
+
+% ==============================================================================
+\section{Multi-Base B\"uchi Undecidability, Local Grids, and Multiplication}\label{sec:buchi-uncond}
+% ==============================================================================
+
+This section proves Theorem~\ref{thm:B} completely unconditionally, folding all four prime-support hardness cases, the Local Grid Theorem, and the ordinary-multiplication construction.
+
+\subsection{Primitive Positive Calculus and Prime Synchronization}\label{sec:buchi-calc}
+
+Throughout this section, a primitive positive (pp) formula uses only existential quantifiers and conjunctions of atomic equalities, additions, constants $0,1$, and valuation atoms $V_b(x,y)$. On $\N$, $u<v$ is $\exists t\,(u+1+t=v)$, fixed multipliers are repeated additions, and signed linear equalities move negative terms to the opposite side. Over $(\Z,0,1,+,<)$, restricting variables to $\N$ transfers all constructions.
+
+For any base $b\ge 2$, a positive $b$-power $X=b^m$ is recognized by $X>0\land V_b(X,X)$. For $u\ge 0$, divisibility $X\mid u$ is pp-defined by
+\[
+  D_b(X,u)\iff \exists Z\,\big(V_b(u+X,Z)\land X\le Z\big).
+\]
+Indeed, $X\mid u$ iff $X\mid u+X$, which holds iff the largest $b$-power $Z$ dividing $u+X$ satisfies $X\le Z$. Congruence $u\equiv v\pmod X$ is pp-defined by $u+P=v+Q$ with $X\mid P,Q$. For fixed $l\ge 1$, the condition $l\mid m$ on $X=b^m$ is equivalent to $b^l-1\mid X-1$ (since writing $m=lq+r$ with $0\le r<l$ gives $b^m-1\equiv b^r-1\pmod{b^l-1}$ and $0\le b^r-1<b^l-1$); hence $V_{b^l}(u,Y)$ on $u>0$ is pp-definable from $V_b$ by taking $V_b(u,T)$, $V_b(Y,Y)$, $Y>0$, $Y\equiv 1\pmod{b^l-1}$, and $Y\le T<b^l Y$. Divisibility of $w$ by $\gcd(c_1X_1,\dots,c_kX_k)$ for fixed positive integers $c_i$ and powers $X_i$ is pp-definable via B\'ezout's identity $w=\sum c_i P_i$ with $X_i\mid P_i$ (splitting positive and negative terms).
+
+\begin{lemma}[Single-prime valuation comparison]\label{lem:prime-sync}
+For every prime $\ell$ and positive integers $X,Y$ (each a power of some base in $\Bcal$),
+\[
+  \nu_\ell(X)\ge\nu_\ell(Y)\iff \gcd(\ell X,Y)\mid X,
+  \qquad
+  \nu_\ell(X)>\nu_\ell(Y)\iff \gcd(\ell X,\ell Y)\mid X.
+\]
+Hence weak, strict, and exact $\ell$-adic valuation comparisons between powers are primitive positive.
+\end{lemma}
+\begin{proof}
+At every prime $p\ne\ell$, $\nu_p(\gcd(\ell X,Y))=\min(\nu_p(X),\nu_p(Y))\le\nu_p(X)$. At $p=\ell$, $\nu_\ell(\gcd(\ell X,Y))=\min(\nu_\ell(X)+1,\nu_\ell(Y))\le\nu_\ell(X)$ if and only if $\nu_\ell(Y)\le\nu_\ell(X)$. Replacing $Y$ by $\ell Y$ gives the strict inequality.
+\end{proof}
+
+We also record the principal-unit binomial lifting lemma used across Sections~\ref{sec:buchi-uncond}--\ref{sec:coprime-buchi}.
+
+\begin{lemma}[Principal-unit surjectivity]\label{lem:principal-units}
+Let $a\ge 2$, $h\ge 1$, and let $\mathcal{P}$ be a finite nonempty set of primes not dividing $a$. Choose $L>0$ with $a^{hL}\equiv 1\pmod{\ell^2}$ for all $\ell\in\mathcal{P}$, and put $D=\prod_{\ell\in\mathcal{P}}\ell^{\nu_\ell(a^{hL}-1)}$. Then for every positive integer $M$ supported on $\mathcal{P}$ and every $x\in\N$, there exist arbitrarily large $j\in\N$ with $a^{hj}\equiv 1+Dx\pmod M$.
+\end{lemma}
+\begin{proof}
+For each $\ell\in\mathcal{P}$, write $l=\nu_\ell(a^{hL}-1)\ge 2$ and $a^{hL}=1+\ell^l t$ with $\ell\nmid t$. Expanding $(1+\ell^l t)^\ell$ by the binomial theorem shows every term with $2\le k<\ell$ is divisible by $\ell^{kl+1}$ (hence by $\ell^{l+2}$, since $kl+1\ge 2l+1>l+2$) and the $k=\ell$ term is divisible by $\ell^{\ell l}$ (hence by $\ell^{l+2}$, including $\ell=2$, since $2l\ge l+2$). Thus $\nu_\ell(a^{hL\ell^i}-1)=l+i$ for all $i\ge 0$. Modulo $\ell^k$, the powers of $a^{hL}$ therefore have order $\ell^{\max(0,k-l)}$, matching the cardinality of the subgroup $\{u\in(\Z/\ell^k\Z)^\times:u\equiv 1\pmod{\ell^{\min(k,l)}}\}$. Because the orders at distinct primes $\ell\in\mathcal{P}$ are pairwise coprime, the Chinese remainder theorem provides arbitrarily large $j\in L\N$ attaining $1+Dx\pmod M$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:B}(i): All Four Prime-Support Cases}\label{sec:buchi-hardness}
+
+To prove Theorem~\ref{thm:B}(i), fix a multiplicatively independent pair $a,b\in\Bcal$ with $\gcd(a,b)>1$. By the DPRM theorem~\cite{Matiyasevich1970}, fix a single Diophantine system representing an $\RE$-complete subset of $\N$ with one input parameter, decomposed into finitely many addition, constant, and multiplication gates $x_i x_j=x_k$. Because the number of variables and gates is independent of the input numeral, encoding this system by a pp-formula of fixed variable count yields $\RE$-completeness (with the upper bound by enumerating witnesses).
+
+The prime supports $\supp(a),\supp(b)$ fall into four exhaustive cases:
+\begin{enumerate}[label=\textbf{Case~\arabic*:},leftmargin=*,align=left]
+\item \emph{Distinct prime supports with two shared primes giving distinct valuation ratios}: for some shared primes $p,q$ we have $\nu_p(b)/\nu_p(a)\ne\nu_q(b)/\nu_q(a)$, and at least one prime divides exactly one base.
+\item \emph{Strictly nested prime supports with a single shared valuation ratio} ($\supp(a)\subsetneq\supp(b)$ up to swapping, and $\nu_p(b)/\nu_p(a)$ constant on $p\mid a$).
+\item \emph{Incomparable prime supports with a single shared valuation ratio} ($\supp(a)\not\subseteq\supp(b)$, $\supp(b)\not\subseteq\supp(a)$, and $\nu_p(b)/\nu_p(a)$ constant on $p\mid\gcd(a,b)$).
+\item \emph{Equal prime supports} ($\supp(a)=\supp(b)$).
+\end{enumerate}
+
+\subsubsection{Case~1: Two shared ratios and a private prime}\label{sec:buchi-case1}
+
+Swap $a,b$ if needed so $b$ has a private prime, and write $b=b_0 b_1$ with $\supp(b_0)\subseteq\supp(a)$ and $\gcd(b_1,a)=1$, so $b_0,b_1>1$. Set
+\[
+  r=\min_{\ell\mid b_0}\frac{\nu_\ell(b)}{\nu_\ell(a)} < s=\max_{\ell\mid b_0}\frac{\nu_\ell(b)}{\nu_\ell(a)},\qquad d=\frac{s}{r}=\frac{P}{Q}>1 \text{ in lowest terms},
+\]
+attained at primes $p,q\mid b_0$ respectively. Define the pp-relation $E(T,T')$ on $a$-powers $T=a^m,T'=a^{m'}$ by
+\[
+  \exists Y\in b^\N\,\big(\nu_p(T)=\nu_p(Y)\land\nu_q(T')=\nu_q(Y)\big).
+\]
+Then $m=rn$, $m'=sn$, so $T^P=(T')^Q$; conversely every $(m,m')=(Qhj,Phj)$ qualifies for a fixed $h>0$ making $Qh/r\in\Z$. Take variable powers $B=b^K,A=a^M,A'=a^{M'}$ with $K\ge 1$, $\nu_q(A)=\nu_q(B)$, and $E(A,A')$. Then $M=sK$, $M'=dsK$, $b_0^K\mid A,A'$, and all sufficiently divisible $K$ qualify.
+
+On $a$-powers, rounded exponent multiplication by $d=s/r$ and by $e=(\log_a b)/r$ (and their inverses) is pp-definable with $O(1)$ additive error via Lemma~\ref{lem:prime-sync} (e.g., $\nu_p(X)\le\nu_p(b^n)<\nu_p(aX)$ selects $X=a^{\fl{rn}}$, and $X\le b^n<aX$ selects $X=a^{\fl{n\log_a b}}$). Since $\log_a b$ is irrational by prime support, it is transcendental by Gelfond--Schneider, so $\log e/\log d\notin\Q$ and $d^\Z e^\Z$ is dense in $\R_{>0}$. Effectively pick a word $\lambda\in d^\Z e^\Z$ with
+\[
+  0<\lambda-1<\frac{\log_a b_1}{Pds}.
+\]
+Applying the corresponding rounded composition to $A,A'$ produces uniquely determined pp-bounds $F,F'$ satisfying $F/A,F'/A'\to\infty$ and $\max(F/A,F'/A')^P<b_1^K$ for all $K$ above an effective threshold (imposed by a lower bound on $B$).
+
+For variables $U=Au,W=A'w$ with $0\le U<F$ and $0\le W<F'$, test
+\begin{equation}\label{eq:mono-test}
+  E(T,T'),\qquad T\equiv U\pmod B,\qquad T'\equiv W\pmod B.
+\end{equation}
+Then $U^P\equiv W^Q\pmod{b_1^K}$; cancelling the $b_1$-unit $A^P=(A')^Q$ yields $u^P\equiv w^Q\pmod{b_1^K}$, hence $u^P=w^Q$ in $\Z$ by the size bound. Conversely, by Lemma~\ref{lem:principal-units} applied to $\mathcal{P}=\supp(b_1)$ with modulus $b_1^K$, there is a computable $D\ge 1$ such that every fixed $z=1+Dx$ ($x\in\N$) satisfies $a^{hj}\equiv z\pmod{b_1^K}$ for some $j\ge 0$; taking $T=Aa^{Qhj},T'=A'a^{Phj}$ realizes $U=Az^Q,W=A'z^P$ (since $b_0^K\mid A,A'$) for all large qualifying $K$.
+
+Now represent each $x\in\N$ by $y=A'x$ ($A'\mid y$). Apply~\eqref{eq:mono-test} to $PQ+1$ pairs $(U_i,W_i)$ ($i=0,\dots,PQ$), imposing via fixed cleared-denominator interpolation equalities that $U_i=Af(i)$ and $W_i=A'g(i)$ for polynomials $f,g\in\Q[X]$ of degrees $Q,P$ with leading coefficients $D^Q,D^P$. Then $f^P-g^Q$ has degree $\le PQ$ and $PQ+1$ roots, so $f^P=g^Q$. By unique factorization in $\Q[X]$ and $\gcd(P,Q)=1$, the monic factorizations force $f(X)=(DX+t)^Q$ and $g(X)=(DX+t)^P$ for a common $t\in\Q$. Imposing the two linear coefficient tests
+\[
+  [X^{P-1}](A'g)=PD^{P-1}(A'+Dy),\qquad [X^{P-2}](A'g)=\binom{P}{2}D^{P-2}S
+\]
+(noting $P\ge 2$) forces $t=1+Dx$ and $S=S(y)=A'(1+Dx)^2$. Polarization
+\begin{equation}\label{eq:polarize-scale}
+  S(y_i+y_j)-S(y_i)-S(y_j)+A'=2D^2 y_k
+\end{equation}
+then enforces $x_i x_j=x_k$, while addition and constants are linear at scale $A'$. Conversely, every genuine solution of the fixed Diophantine system uses finitely many values of $x$, all realized simultaneously at a single large qualifying $K$. This proves Case~1.
+
+\subsubsection{Cases~2 and~3: Single shared valuation ratio (nested and incomparable supports)}\label{sec:buchi-case23}
+
+Raising $a,b$ to fixed positive powers (clearing the common valuation ratio) and swapping if necessary produces bases
+\[
+  A=SP,\qquad B=SQ,\qquad S,Q>1,\quad P\ge 1,\quad S,P,Q\text{ pairwise coprime},\quad A<B,
+\]
+where Case~2 corresponds to $P=1$ (so $A=S$, $B=AQ$) and Case~3 corresponds to $P>1$. We present both cases in a single unified argument, noting the one simplification when $P=1$. Set
+\[
+  u=\log_A S\in(0,1],\qquad v=\log_A Q>0,\qquad \tau=\log_A B=u+v>1.
+\]
+Here $u=1$ in Case~2 ($P=1$) and $0<u<1$ in Case~3 ($P>1$). By Lemma~\ref{lem:prime-sync} at any prime dividing $S$, powers $A^x,B^x$ synchronize exactly, and $S^x\mid W$ is pp-definable as $\gcd(A^x,B^x)\mid W$.
+
+\begin{lemma}[Unordered displacement test]\label{lem:buchi-free}
+In both Cases~2 and~3, for arbitrary $x,y,z\in\N$, there is a primitive positive test on their powers for
+\begin{equation}\label{eq:free-H}
+  x+vy\le z.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Observe first that for $x\ge y$, $\lcm(A^x,B^y)=A^x Q^y$; thus existence of a positive common multiple $W\le A^z$ of $A^x$ and $B^y$ tests $x+vy\le z$ whenever $x\ge y$. To remove the order restriction $x\ge y$, we translate into a large coordinate system via an arbitrarily close pair of powers:
+\begin{itemize}
+\item \emph{Case~3 ($P>1$, so $0<u<1$).} For $x'\ge y'$, $\lcm(S^{x'},A^{y'})=S^{x'}P^{y'}$, so a positive common multiple $\le A^{z'}$ tests $ux'+(1-u)y'\le z'$. Take free powers $A^n,B^m$ with $n\ge y$ and a reading $A^{n-j}\le A^n$ satisfying $|A^n-B^m|<A^{n-j}$ (feasible for any fixed $j$ and arbitrarily large $n$ since $\log_B A\notin\Q$). For any displacement $A^{n+r}\ge A^n$, put $w=n+r+3$, $t_0=n-j$, and require for $k$ fixed steps $w\ge t_i\ge t_{i-1}$ and $uw+(1-u)t_{i-1}\le t_i$, with $t_k\le n$. Putting $\alpha=1-u\in(0,1)$ gives $n\ge (1-\alpha^k)w+\alpha^k(n-j)$; taking $k$ with $\alpha^k<1/2$ forces $j\ge(\alpha^{-k}-1)(r+3)\ge r+3$ (and conversely any sufficiently large $j$ succeeds by rounding up). Now let $W_r$ be the multiple of $B^m$ with $2|W_r-A^{n+r}|<B^m$. Because $|A^{n+r}-B^m A^r|<A^{n-j+r}\le A^{n-3}<B^m/2$, necessarily $W_r=B^m A^r$, and since $P>1$ is coprime to $B$, $V_A(W_r,A^r)$ recovers $A^r$ exactly from $A^{n+r}$. Reading $x,z$ at the same center $n\ge y$ and testing existence of a positive common multiple of $A^{n+x},B^y$ at most $A^{n+z}$ tests $A^{n+x}Q^y\le A^{n+z}$, i.e.,~\eqref{eq:free-H}.
+\item \emph{Case~2 ($P=1$, so $A=S$, $B=AQ$, $u=1$).} For $x'\ge y'$, a positive common multiple of $A^{x'},B^{y'}$ at most $B^{z'}$ tests $x'+vy'\le\tau z'$. Take free powers $A^n,B^m$ with $|A^n-B^m|<B^{m-j}$. For each displacement $B^{m+r}\ge B^m$, put $w=m+r+3$, $v_0=m-j$, and iterate $w\ge v_i\ge v_{i-1}$, $w+vv_{i-1}\le\tau v_i$ for $k$ fixed steps with $v_k\le m$; putting $\alpha=v/\tau\in(0,1)$ with $\alpha^k<1/2$ forces $j\ge r+3$. Taking the multiple $Y_r$ of $A^n$ with $2|B^{m+r}-Y_r|<A^n$ forces $Y_r=A^n B^r$ (since $B^{m-j+r}\le B^{m-3}<A^n/2$), and coprimality of $Q$ to $A$ gives $V_B(Y_r,B^r)$ and $V_A(Y_r,A^{n+r})$. Since $A^n>B^m/2\ge A^m/2$ and $A\ge 2$, we have $n\ge m$, so choosing $m\ge y$ ensures $n\ge y$. Testing existence of a positive common multiple of $A^{n+x},B^y$ at most $A^{n+z}$ again tests~\eqref{eq:free-H}. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Exact integer exponent multiplier]\label{lem:buchi-mult}
+In both Cases~2 and~3, for every fixed integer $d\ge 1$, there is a primitive positive test on $A^x,A^y$ for $y=dx$ valid for all $x,y\in\N$.
+\end{lemma}
+\begin{proof}
+For $d=1$ use equality. For $d\ge 2$, set
+\[
+  H_d=u^{d-1}v>0,\qquad R_d=u^d+\sum_{i=2}^d\binom{d}{i}u^{d-i}v^i=\tau^d-dH_d.
+\]
+Since $\tau=u+v$, the two linear inequalities
+\begin{equation}\label{eq:binom-exact}
+  R_d x+H_d y\le\tau^d x,\qquad \big(R_d+(d-1)H_d\big)y+dH_d x\le\tau^d y
+\end{equation}
+are equivalent to $H_d(y-dx)\le 0$ and $dH_d(dx-y)\le 0$, hence to $y=dx$. Both left-hand sides are positive integer combinations of monomials $u^a v^b x$ and $u^a v^b y$. In Case~2, $u=1$; in Case~3, setting $y'=0$ in $ux'+(1-u)y'\le z'$ provides lower bounds with multiplier $u$; and in both cases Lemma~\ref{lem:buchi-free} adds $vw$ to any current lower bound. Thus both left-hand sides admit pp upper estimates that are exact up to a computable fixed additive rounding error. On the right-hand sides, bracketing $B^t\le A^s<AB^t$ computes $s=\lceil\tau t\rceil$, so $d$-fold iteration rounds $\tau^d t$ upward by at most $1+\tau+\cdots+\tau^{d-1}$. Introducing a fixed integer slack $J$ exceeding the left-side rounding errors (by multiplying the right-hand power by $A^J$) makes all pairs with $y=dx$ pass, while every passing pair satisfies
+\[
+  |y-dx|\le\frac{J+1+\tau+\cdots+\tau^{d-1}}{H_d}.
+\]
+Choosing an integer $l>1$ exceeding this bound and enforcing $y\equiv dx\pmod l$ by requiring $(A^x,A^y)\equiv (A^i,A^{di})\pmod{A^l-1}$ for one of $0\le i<l$ (expressed in pp form via $l$ selectors in $\N$ summing to $1$ multiplying the constant residue pairs) forces $y=dx$ exactly, since $A$ has multiplicative order $l$ modulo $A^l-1$.
+\end{proof}
+
+We now complete Cases~2 and~3. Fix $h\ge 1$ with $4/h<v$, and let $K$ range over positive multiples of $h$. Using synchronization and Lemma~\ref{lem:buchi-mult} at $K/h$, $K$, and $(1+1/h)K$, read
+\[
+  M=B^K,\quad L=A^K,\quad L'=A^{2K},\quad F=A^{(1+1/h)K},\quad F'=A^{2(1+1/h)K},
+\]
+so $\max(F/L,F'/L')^2<Q^K$ and $\min(F/L,F'/L')\to\infty$. For $U=La_0$, $W=L'b_0$ with $U<F,W<F'$, test
+\begin{equation}\label{eq:sq-double}
+  A^t\equiv U\pmod M,\qquad A^{2t}\equiv W\pmod M
+\end{equation}
+using Lemma~\ref{lem:buchi-mult} with $d=2$. Then $U^2\equiv W\pmod{Q^K}$; cancelling the $Q$-unit $L^2=L'$ forces $a_0^2\equiv b_0\pmod{Q^K}$, hence $a_0^2=b_0$ in $\Z$. Conversely, by Lemma~\ref{lem:principal-units} at $\mathcal{P}=\supp(Q)$, there is a computable $D\ge 1$ such that for every fixed $a_0=1+Dx$, choosing $A^{em}\equiv a_0\pmod{Q^K}$ and $t=K+em$ satisfies~\eqref{eq:sq-double} (since $A^K\mid U,W$ handles $S^K$).
+
+Represent each $x\in\N$ by $y=L'x$ ($L'\mid y$). Apply~\eqref{eq:sq-double} twice at the same $K$ to $(U_0,W_0)$ and $(U_1,W_1)$ with
+\[
+  U_1=U_0+DL,\qquad W_1-W_0=2D(L'+Dy)+D^2L'.
+\]
+Then $b_i=a_i^2$ and $a_1=a_0+D$ force $2Da_0=2D(1+Dx)$, so $a_0=1+Dx$ and $T(y):=W_0=L'(1+Dx)^2$. Polarization $T(y_1+y_2)-T(y_1)-T(y_2)+L'=2D^2y_3$ encodes multiplication $x_1x_2=x_3$. Every finite solution works at a single large qualifying $K$, completing Cases~2 and~3.
+
+\subsubsection{Case~4: Equal prime supports}\label{sec:buchi-case4}
+
+Suppose $\supp(a)=\supp(b)$ and $a,b$ are multiplicatively independent. Raising $a,b$ to fixed positive powers (clearing the minimum valuation ratio) produces $A,B$ with
+\[
+  B=AU,\qquad U>1,\qquad S=\{q\mid A:q\text{ prime},\ q\nmid U\}\ne\varnothing.
+\]
+Factor $A=A_0 R$ where $R=\prod_{q\in S}q^{\nu_q(A)}$ and every prime of $A_0$ divides $U$, and set $\beta=\log_A A_0\in(0,1)$, $\alpha=1-\beta=\log_A R$. Passing to a further common power arranges $U\equiv 1\pmod{q^2}$ for every $q\in S$. Powers $A^n,B^n$ synchronize via any $q\in S$. Pick $p\mid A_0$ minimizing $\nu_p(B)/\nu_p(A)$ and write $d=\nu_p(B)/\nu_p(A)=P/Q>1$ in lowest terms; then $A^{dn}$ is read from $B^n$ via $\nu_p$ whenever $Q\mid n$.
+
+\begin{lemma}[Short exponent windows]\label{lem:two-windows}
+For any finite list of rational intervals $(u_i,v_i)\subset(0,\infty)$, there are primitive positive tests on $A^n,A^{n+L}$ and readings $A^{N+j_i}$ ($N=n$ or $N=dn$) such that every witness satisfies $u_i L<j_i<v_i L$, and conversely for every sufficiently large $L$, every choice of offsets in prescribed closed subintervals of $(u_i,v_i)$ (after dividing by $L$) is realized for arbitrarily large $n$ in any prescribed nonempty arithmetic progression with $Q\mid n$, with arbitrary fixed lower bounds on $L$ and $n/L$.
+\end{lemma}
+\begin{proof}
+For $0\le y\le x\le dy$, minimality of $p$ gives $\gcd(A^x,B^y)=R^y A_0^x$, so a positive multiple $\le A^z$ tests $z\ge\beta x+\alpha y$, with $x\le dy$ enforced by $\nu_p(A^x)\le\nu_p(B^y)$. Next, since $\tau=\log_B A\in(0,1)$ is irrational, take a free pair $A^n,B^m$ and $A^{n-j}\le A^n$ with $|A^n-B^m|<A^{n-j}$. For each planned offset $r$, iterating $y_i\ge\beta(n+r+3)+\alpha y_{i-1}$ from $y_0=n-j$ to $y_s\le n$ with $1-\alpha^s>1/2$ forces $j\ge(\alpha^{-s}-1)(r+3)\ge r+3$ (and a larger $s$ at $r=L$ enforces $n\ge j\ge CL$ for any fixed $C$). Taking the multiple $W_r$ of $B^m$ with $2|A^{n+r}-W_r|<B^m$ forces $W_r=B^m A^r$, hence $V_B(W_r,B^{m+\fl{\tau_0 r}})$ where $\tau_0=\min_{\ell\mid A}\nu_\ell(A)/\nu_\ell(B)<\tau$. Comparing $B^{m+\fl{\tau_0 r}}$ with $A^{n+t}$ up to a slack factor $B^3$ tests $r=(\tau/\tau_0)t+O(1)$ in both directions. Since $\tau/\tau_0>1$, iterating produces offsets $(\tau/\tau_0)^i L+O_i(1)$ for every fixed $i\in\Z$, and repeated $\beta x+\alpha y$ subdivision between $0$ and $t$ produces a dense set of rational fractions of $t$, enforcing every interval $(u_i,v_i)$ with strict inward margins. At $N=dn$, transfer the thresholds from $n$ via exact multiplication by $d$ on $Q$-multiples.
+\end{proof}
+
+Fix a rational $\xi$ with $\beta<\xi<\beta+(1-\beta)/P$, and require $Q\mid L$, $Q\mid n$, and $n\ge CL$ large enough that $A_0^L\mid U^n$ and $A_0^{dL}\mid U^{dn}$. For signed variables $A^n Z,A^{dn}W$ with $|Z|<A^{\xi L}$ and $|W|<A^{d\xi L}$ (enforced via Lemma~\ref{lem:two-windows}), test
+\begin{equation}\label{eq:two-crt}
+  A^n Z\equiv B^n\pmod{A^{n+L}},\qquad A^{dn}W\equiv B^{dn}\pmod{A^{d(n+L)}}.
+\end{equation}
+Cancelling $A^n,A^{dn}$ gives $Z\equiv U^n\pmod{A^L}$ and $W\equiv U^{dn}\pmod{A^{dL}}$, so $Z^P-W^Q$ is divisible by $R^L$ and both terms are divisible by $A_0^{PL}$. Because $R^L A_0^{PL}=A^{(1-\beta+P\beta)L}>2A^{P\xi L}$ for large $L$, every witness satisfies $Z^P=W^Q$ in $\Z$. Conversely, by Lemma~\ref{lem:principal-units} applied to $U$ at $\mathcal{P}=S$, there is a fixed $C_0$ supported on $S$ such that any integer $t$ satisfying $t\equiv 0\pmod{A_0^{L/Q}}$ and $t\equiv 1\pmod{C_0}$ yields $U^k\equiv t\pmod{R^{dL}}$ on an arithmetic progression of $k$ (putting $n=Qk$); then $Z=t^Q,W=t^P$ witness~\eqref{eq:two-crt} simultaneously with any window choices of Lemma~\ref{lem:two-windows}.
+
+Now pick rational $\theta,\eps>0$ with $\beta/Q+4\eps<\theta$ and $Q\theta+4\eps<\xi$, and a finite list of rational positions $\lambda_i\in(\eps,1.06\eps)$ with pair-sum set $\Dcal$ and designated subset $\Tcal\subseteq\Dcal$. Set $D=10(P+Q)^2$ and choose rational $0<\delta<\eps/(10D)$ so distinct members of $\Dcal$ differ by $>10D\delta$. Using Lemma~\ref{lem:two-windows}, take $A^{n+Qm}$ with $|m/L-\theta|<\delta$, transfer to $A^{dn+Pm}$, supply signed $z_i$ divisible by $A^{\fl{(Q\theta-\lambda_i-\delta)L}}$ and bounded by $A^{(Q\theta-\lambda_i+\delta)L}$, supply $z'$ in $(P\theta-1.07\eps,P\theta-0.99\eps)$, supply $Y_\rho,Y'_\rho$ in $(Q\theta-\rho\pm 4\delta)$ and $(P\theta-\rho\pm 4\delta)$ (with $Y_\rho=Y'_\rho=0$ for $\rho\in\Tcal$), and tails $|G|<A^{(Q\theta-2.5\eps)L}$, $|G'|<A^{(P\theta-2.5\eps)L}$. Set
+\[
+  Z=A^{Qm}+Q\sum_i z_i+\sum_{\rho\in\Dcal}Y_\rho+G,\qquad
+  W=A^{Pm}+Pz'+\sum_{\rho\in\Dcal}Y'_\rho+G'
+\]
+and apply~\eqref{eq:two-crt}. Expanding $Z^P-W^Q=0$, the first-order term $PQ(A^{(P-1)Qm}z-A^{(Q-1)Pm}z')$ (where $z=\sum_i z_i$) is divisible by $A^{\fl{(PQ\theta-1.2\eps)L}}$ while all remaining terms total $O(A^{(PQ\theta-1.8\eps)L})$, forcing $z'=A^{(P-Q)m}z$. The second-order terms grouped by $\rho\in\Dcal$ are
+\[
+  E_\rho=PA^{(P-1)Qm}Y_\rho-QA^{(Q-1)Pm}Y'_\rho+\frac{PQ(P-Q)}{2}A^{(P-2)Qm}Z_\rho,\qquad Z_\rho=\sum_{\lambda_i+\lambda_j=\rho}z_i z_j,
+\]
+each divisible by $A^{\fl{(PQ\theta-\rho-D\delta)L}}$ and bounded by $O(A^{(PQ\theta-\rho+D\delta)L})$, while all higher/tail terms total $O(A^{(PQ\theta-2.4\eps)L})$. Processing $\rho\in\Dcal$ in increasing order forces every $E_\rho=0$, hence $Z_\rho=0$ for every $\rho\in\Tcal$ since $P>Q$. Conversely, for any fixed integers $c_i$ with $\sum_{\lambda_i+\lambda_j=\rho}c_i c_j=0$ ($\rho\in\Tcal$), take $L$ clearing denominators, $m=\theta L$, and
+\[
+  t=A^m+\sum_i c_i A^{m-\lambda_i L}+J,
+\]
+where $0\le J<C_0 A_0^{L/Q}<A^{(\theta-3\eps)L}$ is chosen by the Chinese remainder theorem so $t\equiv 0\pmod{A_0^{L/Q}}$ and $t\equiv 1\pmod{C_0}$. Expanding $t^Q,t^P$ places $J$ and all cubic-and-higher terms strictly inside $G,G'$ and satisfies every test!
+
+Finally, encode the fixed DPRM system into designated pair sums $Z_\rho=0$: fix a prime $\ell\mid A$, substitute $x_i=1+Mu_i$ with $M=\ell^h$ large enough, split every product $x_i x_j=x_k$ to use a fresh output variable $x_k$ (converting $u_l=u_iu_j$ into $x_k-x_i-x_j+1=M(x_l-1)$), and split each linear equation into homogeneous ternary sums $s_{j-1}+b_j y_j-s_j=0$ with all three terms nonzero modulo $M$ and no nonempty proper subsum zero modulo $M$. Assign generic rational positions $\lambda_i\in(1.01,1.015)\eps$ for product outputs, $\lambda_i\in(1.02,1.03)\eps$ for other variables, $\lambda_i+\lambda_j-\lambda_k$ with target $\lambda_i+\lambda_j$ for each product, and $\mu_e-\lambda_i$ ($\mu_e\in(2.05,2.06)\eps$) with target $\mu_e$ for each ternary sum $e$. At each position $\lambda$, supply $A^{n+r}$ with $|r/L-(Q\theta-\lambda)|<\delta/2$ and $h\mid r,n$, putting $2x_i A^r$ (enforcing the prescribed residue modulo $M A^{n+r}$), $-2A^r$ (or $-A^r$ for $i=j$) at product helpers, and $b_i A^r$ at ternary helpers. Then $Z_\rho=0$ gives $x_i x_j A^{r_i+r_j}-x_k A^{r_k+r_{\mathrm{new}}}=0$ and $\sum b_i x_i A^{r_i+r_{e,i}}=0$. Since every exponent is a multiple of $h$ and no nonempty proper subsum vanishes modulo $\ell^h$, dividing by the smallest power of $A$ forces all exponents equal and cancels them, recovering an exact solution of the DPRM system. Conversely, any genuine solution works at large $L$ with $r=(Q\theta-\lambda)L$. This completes Case~4 and proves Theorem~\ref{thm:B}(i).
+
+\subsection{Proof of Theorem~\ref{thm:B}(ii): The Local Grid Theorem}\label{sec:buchi-local-grids}
+
+Let $p$ be a prime dividing every $b\in\Bcal$, and allow additional finite-arity predicates whose coordinate projections $S$ satisfy $\#(S\bmod p^h)=p^{o(h)}$ (or $\#(S\bmod p^h)\ll (h+1)^C$ for the uniform length bound). Let $P=(P_1,\dots,P_d):\Z^r\to\Z^d$ have $1,P_1,\dots,P_d$ linearly independent over $\Q$, with $k=\max_i\deg P_i\ge 1$. For a formula of length $m$ (with unit cost for integer constants and bit-length cost for variable multipliers), work in the regime $m\le c_0\log\log X$ for small $c_0>0$ (or fixed $m$ for the qualitative theorem).
+
+\paragraph{Step 1: Freezing readings into a lattice-polyhedron system.}
+At any $x\in E$, fix existential witnesses and the truth values of all atomic formulas. For an additional predicate on linear terms, if every coordinate lies in its projection, freeze each coordinate by equality to its current value; otherwise pick one coordinate outside its projection and require it to stay strictly between the same consecutive elements of the projection. For each valuation atom $V_b(L,Y)$ with $L\ne 0$, freeze the true maximal $b$-power $B=b^n$ dividing $L$ and impose $L=bZ+cB$ with $Z\in B\Z$ and $c\in\{1,\dots,b-1\}$ fixed, together with $Y=B$ (if true) or the strict inequality between $Y$ and $B$ (if false). Note that $b$-powers occupy $O(h+1)$ residues modulo $p^h$. Retaining all existential variables (including the new $Z$-variables), we obtain a linear system
+\begin{equation}\label{eq:grid-sys}
+  Ax+Wz+Uc+t_0\ge 0,\qquad z_j\in B_j\Z,
+\end{equation}
+where $B_j$ are $1$ or frozen powers, $c$ lists all frozen readings, and $t_0$ absorbs arbitrary constants. There are at most $\exp(O(m))$ choices of branch data $(A,W,U)$ and reading sources (each matrix having dimension $O(m)$ and entries bounded by $\exp(O(m))$), with $M=O(m)$ lattice spacings $B_j$.
+
+\paragraph{Step 2: Selecting an empty spacing gap.}
+Put $s=\#\Bcal$ and $\theta=\min_{b\in\Bcal}\frac{\nu_p(b)\log p}{\log b}>0$ (or $\theta=1$ if $\Bcal=\varnothing$). Fix an integer $L$ with
+\begin{equation}\label{eq:grid-ratio}
+  \theta L/k>2(s+5),\qquad L>2(s+2).
+\end{equation}
+Set $a_i=\tfrac12 L^{i-M-1}$ for $0\le i\le M$. By pigeonhole, one of the $M+1$ disjoint intervals $(X^{a_i},X^{La_i}]$ contains no spacing $B_j$. Fix that $a=a_i$ and set $h=\fl{\theta La\log_p X}$. Call $B_j\le X^a$ \emph{small}, and freeze all remaining ($>X^{La}$) lattice variables at their current values; every frozen lattice variable is divisible by $p^h$. Because each base $b\in\Bcal$ contributes at most its largest small power, the least common multiple $B_*$ of all small spacings satisfies $B_*\le X^{sa}$.
+
+Call a row of~\eqref{eq:grid-sys} \emph{tight} if its current slack is at most $X^{(s+2)a}$, and write $(A_0,W_0)$ for the tight-row coefficients on $(x,z_{\mathrm{small}})$. By rational linear algebra and determinant bounds on $O(m)$-sized matrices with entries $\exp(O(m))$, exactly one of two cases holds:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\ker_\R(A_0,W_0)$ projects onto all of $\R^d$. Then there is a rational matrix $V$ with $W_0V=-A_0$ and a common denominator $D_0$ such that $D_0$ and all entries of $D_0V$ are bounded by $\exp(O(m^2))$. For every $u\in\Z^d$ with $\|u\|_\infty\le X^a$, shifting $x\mapsto x+D_0B_*u$ and $z_{\mathrm{small}}\mapsto z_{\mathrm{small}}+D_0B_*Vu$ preserves all lattice conditions and tight rows, while changing every non-tight row by at most $\exp(O(m^2))X^{(s+1)a}<X^{(s+2)a}$ for large $X$ (choosing $c_0$ small enough that $a_0\log X\ge(\log X)^{1/2}$). Thus $x+Du\in E$ for $D=D_0B_*\le X^{1/2}$ and all $\|u\|_\infty\le X^{a_0}$.
+\item There is an integer row vector $\lambda$ with $\lambda W_0=0$, $\ell=\lambda A_0\ne 0$, and entries bounded by $\exp(O(m^2))$, chosen depending only on the branch and tight-row set. Applying $\lambda$ to the tight rows cancels $z_{\mathrm{small}}$, kills all frozen lattice variables modulo $p^h$, and bounds the slack sum by $X^{(s+3)a}$. Hence
+\begin{equation}\label{eq:grid-bad}
+  \ell x\bmod p^h\in C_h+\big([-X^{(s+3)a},X^{(s+3)a}]\cap\Z\big)\bmod p^h,
+\end{equation}
+where $\#C_h=p^{o(h)}$ for a fixed formula (and $\#C_h\le\exp(O(m\log(2+h)))$ under the polynomial-residue hypothesis).
+\end{enumerate}
+
+\paragraph{Step 3: Counting exceptional polynomial parameters.}
+Because $1,P_1,\dots,P_d$ are $\Q$-linearly independent, $\ell P(t)$ is nonconstant of degree $j\in\{1,\dots,k\}$. Choose an integer direction $v=(1,v_2,\dots,v_r)\in\{1\}\times\{0,\dots,k\}^{r-1}$ on which its homogeneous top part does not vanish. Along each of the $O_P(X^{r-1})$ lines $t\mapsto t+sv$ meeting $[-2X,2X]^r$, the univariate polynomial $\ell P$ has fixed nonzero leading coefficient $a'$ with $\nu_p(a')=O_P(m^2)$. For any fixed residue $u_0\bmod p^h$, factoring $\ell P-u_0$ over $\overline{\Q}_p$ shows that at least one root factor has valuation $\ge (h-\nu_p(a'))/j$, so the congruence $\ell P\equiv u_0\pmod{p^h}$ restricts to at most $j$ residue classes modulo $p^{\lceil(h-\nu_p(a'))/j\rceil}$. Since $p^h\le X^{1/2}$, each residue $u_0$ occurs at $O_P(X^r\exp(O_P(m^2))p^{-h/k})$ parameters in $[-2X,2X]^r$. Summing over~\eqref{eq:grid-bad} and all $\exp(O(m))$ choices of branch, tight rows, and gap index yields at most
+\[
+  O_P\!\Big(X^{r+(s+3)a-\theta La/k}\exp\big(O_P(m^2+m\log(2+h))\big)\Big)
+\]
+exceptional parameters (or $X^{r+(s+3)a-\theta La/k+o(1)}$ for fixed $m$). By~\eqref{eq:grid-ratio} and $a_0\log X\ge(\log X)^{1/2}$, this is $O(X^{r-\eta})$ for fixed $m$ (with $\eta=a_0>0$), and $o(X^r)$ uniformly for $m\le c_0\log\log X$.
+
+At every remaining $t$ with $P(t)\in E$, case~(a) gives the full-dimensional grid $P(t)+Du\in E$ ($\|u\|_\infty\le X^\eta$, $1\le D\le X^{1/2}$). A partial-function graph cannot contain both $(t,t^2)$ and $(t,t^2+D)$, ruling out any existential definition of $x^2$ on positive upper density or on $[X,2X]$ of length $\le c_0\log\log X$. This proves Theorem~\ref{thm:B}(ii).
+
+\subsection{Proof of Theorem~\ref{thm:B}(iii)--(iv): Ordinary Multiplication Criterion}\label{sec:buchi-product}
+
+Assume $\gcd_{b\in\Bcal}b=1$ and that some multiplicatively independent pair in $\Bcal$ shares a prime. Form the labeled multigraph on vertex set $\Bcal$ with a directed edge from $a$ to $b$ of multiplier $\nu_p(a)/\nu_p(b)$ for each shared prime $p\mid\gcd(a,b)$. By Lemma~\ref{lem:prime-sync}, walking along a path synchronizes exponents by the product of edge multipliers (for sufficiently divisible initial exponents). Call a pp-relation $E(T,T')$ on $a$-powers an \emph{exponent test of ratio $d=P/Q>1$} (in lowest terms) if $E(T,T')\implies T^P=(T')^Q$ and $E(a^{Qhn},a^{Phn})$ holds for all sufficiently large $n$ and some fixed $h>0$. Any exponent test transfers along paths to every base in its connected component.
+
+\begin{lemma}[From an exponent test to unscaled multiplication]\label{lem:prod-from-test}
+If a base $a\in\Bcal$ admits an exponent test $E$ of ratio $d=P/Q>1$, and a nonempty subset $\{b_1,\dots,b_t\}\subseteq\Bcal$ has $\gcd(b_1,\dots,b_t)>1$ coprime to $a$, then $xy=z$ on $\N$ has a primitive positive definition in $\mathcal{A}_\Bcal$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal{P}=\supp(\gcd(b_1,\dots,b_t))$, coprime to $a$, and let $D\ge 1$ be given by Lemma~\ref{lem:principal-units} for $a^h$ and $\mathcal{P}$. Pick $p\in\mathcal{P}$ and $r>0$ with $d^r\min_i\frac{\nu_p(b_i)\log p}{\log b_i}>P$. For an arbitrarily large $a$-power $Z>1$, iterate $E$ $r$ times to obtain $Z'=Z^{d^r}$, and pick powers $B_i>Z'$ of $b_i$; then $M=\gcd_i B_i>Z^P$ by the $p$-adic valuation alone, and divisibility by $M$ is pp-definable via B\'ezout. For $0\le U,W<Z$, imposing $E(T,T')$, $T\equiv U\pmod M$, $T'\equiv W\pmod M$ forces $U^P=W^Q$ in $\Z$, while conversely every $(1+Dx)^Q,(1+Dx)^P<Z$ qualifies by Lemma~\ref{lem:principal-units}. Applying the $PQ+1$-point monomial-curve interpolation of Section~\ref{sec:buchi-case1} (with scale $A=A'=1$) certifies $S(x)=(1+Dx)^2$, and $S(x+y)-S(x)-S(y)+1=2D^2z$ defines $xy=z$ without any unknown scale!
+\end{proof}
+
+Notice that if the base graph is connected with $\gcd(\Bcal)=1$, choosing an inclusion-maximal set $I_p=\{b\in\Bcal:p\mid b\}$ and any $a\notin I_p$ gives $\gcd(I_p)>1$ coprime to $a$; hence \emph{any} exponent test anywhere suffices by Lemma~\ref{lem:prod-from-test}.
+
+\begin{lemma}[Local $q$-adic second derivative]\label{lem:prod-local-sq}
+If two multiplicatively independent bases $a,b\in\Bcal$ are connected by a path, and a prime $q$ dividing some $c\in\Bcal$ divides neither $a$ nor $b$, then $c$ admits an exponent test of ratio $2$.
+\end{lemma}
+\begin{proof}
+Synchronizing along the path and passing to fixed powers gives pp-available pairs $(X,Y)=(u^n,v^n)$ ($n\in\N$) with $u,v$ powers of $a,b$ such that at every $p\mid c$, whichever of $u,v$ is a $p$-unit is $\equiv 1\pmod{p^2}$. At $q$, both $u,v$ are units and $\lambda=\log_q(v)/\log_q(u)\in\Q_q\setminus\{0,1\}$ (by multiplicative independence), with $Y=\exp_q(\lambda\log_q X)$. Put $e=\nu_q(c)$. For $H=c^l$, the conjunction $V_c(R,H)\land V_c((c/q)R,H)$ holds iff $H\mid R$ and $\nu_q(R)=el$. Pick a constant integer $C>0$ with $\nu_q(C\lambda(\lambda-1))=ef$ and $\nu_q(C\lambda)\ge 0$. For large $H=c^l$, a larger power $B=c^K$, and three pairs $(X_\pm,Y_\pm),(X_0,Y_0)$, require $H\mid R$, $\nu_q(R)=el$, $X_\pm-X_0\equiv\pm R\pmod B$, and $S\equiv C(Y_++Y_--2Y_0)\pmod B$ with $S>0$. At $q$,
+\[
+  C(Y_++Y_--2Y_0)\equiv CY_0\Big((1+R/X_0)^\lambda+(1-R/X_0)^\lambda-2\Big)\pmod{q^{eK}},
+\]
+whose leading quadratic term $CY_0\lambda(\lambda-1)(R/X_0)^2$ has exact $q$-adic valuation $e(f+2l)$ for large $l$ (all even $j\ge 4$ binomial terms having valuation $\ge ejl-j(1+|\nu_q(\lambda)|)>e(f+2l)$). Requiring $V_c(S,T)\land V_c((c/q)S,T)\land T<B\land T=c^f H'$ forces $H'=H^2$. Conversely, for $K>f+2l$, choosing $R\equiv q^{el}\pmod{q^{eK}}$ and $R\equiv 0\pmod{p^{K\nu_p(c)}}$ ($p\mid c,p\ne q$) and applying Lemma~\ref{lem:principal-units} at $q$ together with CRT congruences at other $p\mid c$ realizes every large $H$.
+\end{proof}
+
+We now finish Theorem~\ref{thm:B}(iii) in all cases:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If the base graph is disconnected and an independent pair lies in one component, pick $c$ in another component; Lemma~\ref{lem:prod-local-sq} supplies a ratio-$2$ test at $c$, and $a$ is coprime to $c$, so Lemma~\ref{lem:prod-from-test} applies.
+\item If the graph is connected and either has a closed walk of multiplier $\ne 1$ (giving an exponent test directly) or satisfies the hypothesis of Lemma~\ref{lem:prod-local-sq}, then Lemma~\ref{lem:prod-from-test} applies via a maximal $I_p$.
+\item Otherwise, the graph is connected with $\gcd(\Bcal)=1$, every closed walk has multiplier $1$, and every prime in $\bigcup_{b\in\Bcal}\supp(b)$ misses \emph{at most one} distinct prime support. Clearing denominators along paths gives exponents $l_i\ge 1$ such that $\nu_p(b_i^{l_i})=e_p$ depends only on $p$, so all bases synchronize on a common reading $(A_i^n)_i$, where after dropping duplicate supports we have $m\ge 3$ supports and pairwise coprime blocks $C_i=\prod_{p\notin\supp(i)}p^{e_p}$ ($A_i=\prod_{j\ne i}C_j$), with at least two nontrivial $C_i,C_j$ and weights $w_i=\log C_i>0$. Divisibility by $C_i^n$ is pp-definable as the gcd of all readings except support $i$. For any fixed $D>0$, a positive integer $\le D A_i^t$ divisible by $\prod_r C_r^{n_r}$ tests $\sum_r w_r n_r\le (\log A_i)t+\log D$. Cancelling all blocks except $C_i,C_j$ at denominators $A_i^x,A_j^y,A_i^z$ tests $|w_i y-w_j x|\le\log D$ and $w_i y+w_j x\le w_j z+\log D$, forcing $z\ge 2x-O(1)$ (feasible at $z=2x$). On a third support (whose denominator contains both $C_i$ and $C_j$), cancelling all other blocks tests $u+c\ge\alpha v+\beta w$ with $\alpha=w_i/(w_i+w_j)$, $\beta=w_j/(w_i+w_j)$, $c=\log D/(w_i+w_j)$. Imposing
+\[
+  x+c\ge\alpha r+\beta s,\qquad r+c\ge\alpha x+\beta z,\qquad s+c\ge\beta x
+\]
+yields $x+2c\ge(\alpha^2+\beta^2)x+\alpha\beta z$; because $1-\alpha^2-\beta^2=2\alpha\beta$, this forces $z\le 2x+O(1)$ (and rounding $r,s$ down works at $z=2x$ for $c\ge 1$). Restricting $x,z$ modulo an integer larger than the $O(1)$ slack forces $z=2x$ exactly, giving a ratio-$2$ exponent test and hence ordinary multiplication by Lemma~\ref{lem:prod-from-test}.
+\end{enumerate}
+
+Finally, part~(iv) follows immediately: within each multiplicative-dependence cluster, every base is a positive integer power $c^l$ of one primitive base $c$, and $V_{c^l}$ (and its negation on $x\ne 0$) is existentially definable from $V_c$ via Section~\ref{sec:buchi-calc}. With at most two pairwise coprime primitive bases, B\"uchi's theorem~\cite{Buchi1960} (one base) or Nieuwveld's theorem~\cite[Theorem~2]{Nieuwveld2026} (two coprime bases) gives existential decidability, which precludes existential multiplication by DPRM. This completes the proof of Theorem~\ref{thm:B}. \qed
+
+% ==============================================================================
+\section{The \texorpdfstring{$p$}{p}-Adic Unit-Root Dichotomy for Matrix Orbits}\label{sec:unit-orbits}
+% ==============================================================================
+
+This section proves Theorem~\ref{thm:C} unconditionally. Fix a prime $p$ and an integral matrix $M\in\Z^{d\times d}$ whose characteristic polynomial $\chi_M(X)$ is irreducible over $\Q$ of degree $d\ge 2$ with no pair of distinct roots having torsion quotient. Let $\Ocal$ be the relation of tuples of entries of $M^n$ on a tail $n\ge n_*$.
+
+\paragraph{Necessity ($\textup{(i)}\implies\textup{(iii)}$).}
+Suppose no root of $\chi_M(X)$ has $p$-adic valuation $0$. Then every eigenvalue has strictly positive valuation in $\overline{\Q}_p$, so $\chi_M(X)\equiv X^d\pmod p$, meaning $M$ is nilpotent modulo $p$ and $M^n\equiv 0\pmod{p^k}$ for all $n\ge dk$. Every coordinate projection of $\Ocal$ therefore meets at most $dh+1$ residue classes modulo $p^h$. By the Local Grid Theorem (Theorem~\ref{thm:B}(ii), with $\Bcal=\{p\}$ and $\Ocal$ as the additional relation), no existential partial function agrees with $x\mapsto x^2$ on positive upper density, so ordinary multiplication is not existentially definable.
+
+\paragraph{Sufficiency ($\textup{(iii)}\implies\textup{(ii)}\implies\textup{(i)}$).}
+Because DPRM~\cite{Matiyasevich1970} yields primitive positive definability of every recursively enumerable relation once ordinary multiplication on $\N$ is pp-definable, it suffices to pp-define $xy=z$ whenever at least one root of $\chi_M$ is a $p$-adic unit. Let $v$ denote the $p$-adic valuation normalized by $v(p)=1$. By Hensel factorization over $\Z_p$, $\chi_M(X)=f_u(X)f_v(X)$ splits into coprime monic factors over $\Z_p[X]$ with $f_u(0)\in\Z_p^\times$ and $f_v(X)\equiv X^{d-r}\pmod p$, where $r=\deg f_u\ge 1$ is the number of $p$-adic unit roots. Let $P\in\Z_p^{d\times d}$ be the spectral projector onto the unit summand $\ker f_u(M)$ along the vanishing summand $\ker f_v(M)$, so $\Tr(P)=r$, $PM$ is invertible on $\operatorname{im} P$, and $(I-P)M^n\to 0$ in $\Z_p^{d\times d}$.
+
+\subsection{Limiting Projector and Arbitrary Strides}\label{sec:unit-prep}
+
+In pp-formulas, signed integers are differences of natural numbers, $H=p^h$ is recognized by $H>0\land V_p(H,H)$, signed divisibility and congruences modulo $H$ use $D_p$ from Section~\ref{sec:buchi-calc}, signed exact depth $V_p(x,H)$ uses a positive representative congruent to $x$ modulo $pH$, and fixed finite disjunctions of residue tuples use natural selectors summing to $1$.
+
+\begin{lemma}[Limiting unit residues]\label{lem:unit-limit}
+At any variable power precision $H=p^h$, the relation $X\equiv PM^j\pmod H$ for some $j\ge 0$ on an integer matrix $X$ is primitive positive.
+\end{lemma}
+\begin{proof}
+Require two orbit readings $Y,Z\in\Ocal$ with $X\equiv Y\equiv Z\pmod H$ and $\Tr(Y)<\Tr(Z)$. Then $Y=M^{n_1},Z=M^{n_2}$ with $n_1\ne n_2$ (say $n_1<n_2$). On the vanishing summand, $I-M^{n_2-n_1}$ is invertible over $\Z_p$, so $(I-P)M^{n_1}(I-M^{n_2-n_1})\equiv 0\pmod H$ forces $(I-P)M^{n_1}\equiv 0\pmod H$, hence $X\equiv PM^{n_1}\pmod H$. Conversely, for any $j\ge 0$, take large indices $n\equiv j$ modulo the multiplicative order of $PM$ on $(\operatorname{im}P)/H$; on this progression $\Tr(M^n)$ is not eventually constant by Vandermonde independence (the roots remain distinct and $\ne 1$ after taking a fixed power), giving two readings with $\Tr(Y)<\Tr(Z)$.
+\end{proof}
+
+\begin{lemma}[Effective strides]\label{lem:unit-stride}
+For every fixed integer $t\ge 1$ and cutoff $n_0$, the strided tail $\{M^{tn}:n\ge n_0\}$ is primitive positively definable from $\Ocal$.
+\end{lemma}
+\begin{proof}
+For each prime $\ell\mid t$, put $D_n=|\det(M^n-I)|$. Since all roots are algebraic integers with no torsion ratios and $\chi_M$ is irreducible of degree $d\ge 2$, Kronecker's theorem gives $\sum_{|\lambda|>1}\log|\lambda|>0$, while Baker's theorem~\cite{Baker1975} bounds $|\lambda^n-1|\gg (n+2)^{-C}$ on the unit circle, so $\log D_n=n\sum_{|\lambda|>1}\log|\lambda|+O(\log(n+2))$. At any fixed prime $q_0$, $v_{q_0}(D_n)=O(\log(n+2))$ (nonunit roots contribute $0$, and unit roots satisfy $v_{q_0}(\lambda^{kn}-1)=v_{q_0}(\lambda^k-1)+v_{q_0}(n)$ once $\lambda^k\equiv 1\pmod{q_0^2}$). Thus for large $i$, $D_{\ell^i}/D_{\ell^{i-1}}$ has a prime divisor $q\nmid\ell\det M$ (found by effective search), at which the cyclotomic polynomial $\Phi_{\ell^i}$ vanishes on an eigenvalue modulo $q$, giving $\ell^i\mid\ord_q(M)$. Taking the product $Q$ of such primes across all $\ell\mid t$ and restricting $M^n\bmod Q$ to the finite residue list of $\{M^{tn}\bmod Q\}$ forces $t\mid n$. Increasing the initial cutoff is a linear multiplication by a fixed power of $M$.
+\end{proof}
+
+\subsection{The Single Unit Root Case (\texorpdfstring{$r=1$}{r = 1})}\label{sec:unit-one}
+
+Suppose $r=1$, so $PM=uP$ with $u\in\Z_p^\times$ nontorsion. Pick $e\ge 1$ with $b=v(u^e-1)\ge 2$. By Lemma~\ref{lem:principal-units} (binomial lifting in $\Z_p^\times$), powers of $u^e$ hit every residue $\equiv 1\pmod{p^b}$ modulo any $p^b H$. Given a signed integer $x$ and power $H$, Lemma~\ref{lem:unit-limit} supplies two representatives $Y,Z$ at precision $p^b H$ with $\Tr(Y-Z)\equiv p^b x\pmod{p^b H}$ and $Y-Z\equiv p^b W\pmod{p^b H}$; since $Y-Z$ is a scalar multiple of $P$ modulo $p^b H$ and $\Tr(P)=1$, this pp-computes $W\equiv Px\pmod H$ entrywise! Applying this entrywise to any $M^n$ gives both $PM^n$ and $(I-P)M^n$ modulo arbitrary powers $H$.
+
+Let $\eta>0$ be the minimal positive $p$-adic valuation among the roots of $\chi_M$, attained by a set $\Lambda$ of $f\ge 1$ roots. By Lemma~\ref{lem:unit-stride}, pass to a stride $t\ge 1$ with $\gamma=t\eta\in\Z_{\ge 1}$, $A=p^\gamma$, $N=M^t$, $u^t\equiv 1\pmod{p^2}$, and $w_\lambda:=\lambda^t/A\equiv 1\pmod{p^{\max(2,v(f)+1)}}$ for all $\lambda\in\Lambda$ in a splitting field over $\Q_p$. Each $w_\lambda$ is nontorsion (otherwise a power of $\lambda$ would be a rational power of $p$, forcing all Galois conjugates to share valuation $\eta>0$, contradicting $r=1$). On a tail of $n$, the vanishing trace $T_n=\Tr((I-P)N^n)=A^n(\sum_{\Lambda}w_\lambda^n+\sum_{v(\lambda)>\eta}(\lambda^t/A)^n)$ has exact valuation $\gamma n+v(f)$, measured via $V_p$ modulo a variable precision $H>p^{\gamma n+v(f)}$, yielding the index reading $A^n$. Likewise $v(\Tr(PN^n)-1)=v(u^t-1)+v(n)$ reads $p^{v(n)}$.
+
+\begin{lemma}[Translated valuation reading]\label{lem:unit-offset}
+On a fixed tail of indices $n$ with $v(n)$ above a fixed effective threshold, the power $A^n p^{v(n)}$ is primitive positively readable from $N^n$.
+\end{lemma}
+\begin{proof}
+If $\prod_{\lambda\in\Lambda}w_\lambda\ne 1$, then $T_n-fA^n=A^n(\sum_\Lambda(w_\lambda^n-1)+\sum_{v(\lambda)>\eta}(\lambda^t/A)^n)$ has linear $p$-adic Taylor coefficient $\log_p(\prod_\Lambda w_\lambda)\in\Q_p\setminus\{0\}$ and integral higher coefficients, so on a tail of $n$ and $v(n)$ its valuation is $\gamma n+v(n)+b$ for a fixed $b$, which yields $A^n p^{v(n)}$.
+
+If $\prod_{\lambda\in\Lambda}w_\lambda=1$, every global automorphism fixing $u$ must stabilize $\Lambda$ (every image of $\lambda\in\Lambda$ has valuation $\ge\eta$, and the product identity fixes the sum of valuations). By Galois equivariance, the spectral projector $P_\eta=\sum_{\lambda\in\Lambda}P_\lambda$ has entries in $\Q(u)$. Multiplication by $u$ modulo $H$ is pp-computable from $\Tr(MP)=u$ and the $P$-operator; hence polynomial expressions in $u$ with fixed rational denominators are pp-computable modulo arbitrary $H$. Clearing local denominators by $D_1>0$, the matrix $D_1 P_\eta(N^n-A^n I_d)$ divided by $A^n$ has vanishing constant term and nonzero linear coefficient $D_1\sum_{\lambda\in\Lambda}(\log_p w_\lambda)P_\lambda$. Selecting a nonzero entry effectively by precision search gives valuation $\gamma n+v(n)+b$ on an effective tail of $v(n)$, again reading $A^n p^{v(n)}$.
+\end{proof}
+
+Next, let $\rho(N)$ be the real spectral radius of $N$ and put $\tau=\log_A\rho(N)$. Since $\|N^i\|_\infty\asymp\rho(N)^i$ and the phases of all dominant eigenvalues return near $1$ with bounded gaps (effectively bounded via Kronecker's theorem and real quantifier elimination on the phase torus), for a fixed $D_2>0$ the test $0<G_i=D_2\Tr(N^i)$ and $|(N^i)_{kl}|\le G_i$ holds with bounded index gaps. Comparing $p^y$ with $G_i$ at an index $i$ with $x\le\gamma i\le x+C'$ yields a pp-relation testing $y=\tau x+O(1)$ (on exponents stored as $p^x,p^y$) with arbitrarily large fixed slack in both directions.
+
+\begin{lemma}[Nontrivial exact exponent ratio]\label{lem:unit-ratio}
+There exist coprime integers $P_1>Q_1\ge 1$ and a primitive positive test on $(A^{n_1},A^{n_2})$ forcing $n_1=Q_1 z,n_2=P_1 z$ and admitting every sufficiently large $z$ divisible by a fixed $d'>0$.
+\end{lemma}
+\begin{proof}
+Rationality of $\tau=\log_A\rho(N)$ is decidable effectively (if $\rho(N)=p^{a/b}$ in lowest terms, $b\le\deg\rho(N)$ by Eisenstein).
+\begin{itemize}
+\item If $\tau\in\Q\setminus\{1\}$, comparing $\gamma n_1,\gamma n_2$ via $\tau$ or $1/\tau$ gives $P_1/Q_1>1$ up to $O(1)$ error, made exact by power congruence modulo a multiple exceeding the error.
+\item If $\tau=1$, a dominant root $\lambda$ of $N$ satisfies $\lambda\overline{\lambda}=A^2$; transporting $\lambda\mapsto u^t$ by a Galois automorphism shows $A^2/u^t$ is a root of valuation $2\gamma$ whose spectral projector lies in $\Q(u)$, so its trace reads $A^{2n}$ directly.
+\item If $\tau\notin\Q$, then $\tau$ is transcendental by Gelfond--Schneider, so $1,\tau,\tau^2$ are $\Q$-linearly independent. Given an unrestricted large input $w=\gamma n'_1$, introduce three auxiliary indices $n_0,n_1,n_2$ with readings $j_i=\gamma n_i$, $h_i=v(n_i)$, and $j_i+h_i$ (Lemma~\ref{lem:unit-offset}), and enforce the five approximate comparisons
+\[
+  j_1+h_1\simeq\tau(j_0+h_0),\quad j_2\simeq\tau j_1,\quad j_2+h_2\simeq\tau^2 j_0,\quad w\simeq\tau h_0,\quad h_2\simeq\tau w.
+\]
+Eliminating $j_0,j_1,j_2$ yields $h_1=\tau h_0+h_2/\tau+O(1)=2w+O(1)$. Restricting $w,h_1$ to multiples of a fixed large multiple of $\gamma$ forces $h_1=2w$, outputting $p^{h_1}=A^{2n'_1}$. Conversely, for any large permitted $w$, set $h_1=2w$, round $h_0\approx w/\tau$ and $h_2\approx\tau w$; since $1,\tau,\tau^2$ are $\Q$-independent, Kronecker's theorem on the progression $n_0\equiv p^{h_0}\pmod{p^{h_0+1}}$ simultaneously puts $\tau(j_0+h_0)-h_1$ and $\tau^2 j_0-h_2$ within $1$ of valid $j_1,j_2\equiv\gamma p^{h_i}\pmod{\gamma p^{h_i+1}}$, satisfying all five comparisons. \qedhere
+\end{itemize}
+\end{proof}
+
+Iterating Lemma~\ref{lem:unit-ratio} builds an arbitrarily large modulus $H=A^k>Z^{P_1}$ from $Z=A^i$. For $0\le U,V<Z$, testing $\Tr(PN^{n_1})\equiv U$ and $\Tr(PN^{n_2})\equiv V\pmod H$ on a pair from Lemma~\ref{lem:unit-ratio} forces $U^{P_1}=V^{Q_1}$ in $\Z$, while powers of $u^{td'}$ fill all $(1+D_3 x)^{Q_1},(1+D_3 x)^{P_1}<Z$. Applying the $P_1Q_1+1$-point polynomial interpolation of Section~\ref{sec:buchi-case1} (with scale $1$) and polarization pp-defines $xy=z$, completing the $r=1$ case.
+
+\subsection{Two or More Surviving Unit Roots (\texorpdfstring{$r\ge 2$}{r >= 2})}\label{sec:unit-many}
+
+Suppose $r\ge 2$. Factor $P=UV$ over $\Z_p$ with $VU=I_r$, set $T=VMU\in\mathrm{GL}_r(\Z_p)$, and select $r$-element row/column sets $R,C$ with $Y_0=U_R V_C\in\mathrm{GL}_r(\Z_p)$. For large fixed $k\ge 2$, let $e_k=\ord_{p^k}(T)$, and define
+\[
+  L=\log_p(U_R T^{e_k} U_R^{-1})\in p^k\Z_p^{r\times r},\qquad Y(s)=\exp_p(sL)Y_0\quad (s\in\Z_p).
+\]
+Since the unit roots are nontorsion with pairwise nontorsion quotients and $r\ge 2$, $L$ is invertible over $\Q_p$ and nonscalar. Requiring a limiting representative (Lemma~\ref{lem:unit-limit}) to be $\equiv P\pmod{p^k}$ selects precisely the residues of $PM^{e_k j}$ ($j\ge 0$), whose $(R,C)$-minor fills $\{Y(s)\bmod B:s\in\Z_p\}$ at every power precision $B\ge p^k$.
+
+Fix an integral linear functional $\ell$ on $\Z^{r\times r}$ with $\ell(LY_0)\ne 0$. Choosing $k$ sufficiently large makes $v(a_s)=b_0$ constant for $a_s=\ell(LY(s))$ over all $s\in\Z_p$, and makes $g_s(t)=\ell(Y(s+t)-Y(s))/a_s=t+\sum_{i\ge 2}c_{s,i}t^i$ ($c_{s,i}\in p\Z_p$, $c_{s,i}\to 0$) an isometry of $\Z_p$ with restricted inverse $g_s^{-1}$. Setting $D=p^{b_0}$, $t_s(x)=g_s^{-1}(Dx/a_s)$, and $F_s(x)=Y(s+t_s(x))$ gives a restricted analytic curve with $t'_s(x)\in\Z_p^\times$ and
+\begin{equation}\label{eq:unit-chart}
+  \ell(F_s(x)-F_s(0))=Dx.
+\end{equation}
+For any variable precision $B$ and one shared central minor $W_0$ (at precision $DB$, fixing an unknown $s\in\Z_p$), choosing another minor $W$ with $\ell(W-W_0)\equiv Dx\pmod{DB}$ forces $W\equiv F_s(x)\pmod B$ by isometry.
+
+To eliminate the unknown center $s$, write $\omega=t'_s(x)$, $u=F'_s(x)=\omega LF_s(x)$, $w=F''_s(x)$, $v_3=F'''_s(x)$. Then
+\[
+  B_1:=wu^{-1}=\omega L+cI_r\quad (c=\omega'/\omega),\qquad B_2:=v_3u^{-1}-B_1^2=B'_1=c\omega L+c'I_r.
+\]
+Choosing an integral functional $f$ with $f(I_r)=0$ and $f(L)\ne 0$ (possible because $L$ is nonscalar) recovers
+\[
+  c=\frac{f(B_2)}{f(B_1)},\qquad F_s(x)=(B_1-cI_r)^{-1}u
+\]
+purely from $(F'_s(x),F''_s(x),F'''_s(x))$, with constant finite denominator valuations $v(\det u)=v(\det(B_1-cI_r))=v(\det L)$ and $v(f(B_1))=v(f(L))$ independent of $x$ and $s$! Substituting into~\eqref{eq:unit-chart} expresses $x=U_x/W_x$ as a quotient of integral polynomials in the first three derivatives at $x$ and $0$ (using adjugates without cancelling factors), so $v(W_x)$ is constant, and
+\begin{equation}\label{eq:unit-phi}
+  \Phi:=U_x U_y W_z-U_z W_x W_y=W_x W_y W_z(xy-z)
+\end{equation}
+has prefactor $W_x W_y W_z$ of fixed valuation $c_0\ge 0$.
+
+Finally, since $F''_0(0)\ne 0$ (from nonscalarity of $L$ in $B_1$), restrict the center $s$ by a fixed congruence to $P$ so that a fixed entry of $F''_s(0)$ has constant valuation $b_1$. Reading the signed second difference $F_s(J+K)-F_s(J)-F_s(K)+F_s(0)$ at large powers $J,K$ and measuring its $p$-adic valuation gives $p^{b_1}JK$, pp-defining power multiplication $(J,K)\mapsto JK$ and hence arbitrary fixed powers $H^j$ of a large $H=p^h$. For $i\in\{1,2,3\}$, $a\in\{0,x,y,z\}$, and any $R$ divisible by $H^j$ ($j\ge 1$), the $i$-fold forward difference of $F_s$ at $a$ with increments $R$ and $i-1$ copies of $H$ equals $RH^{i-1}F_s^{(i)}(a)\pmod{H^{j+i}}$. Assigning derivative order $i$ weight $i-1$ and letting $b$ be the maximum monomial weight in~\eqref{eq:unit-phi}, work at precision $B=H^{b+2}$: starting each monomial of weight $d'$ at $H^{b+1-d'}$ and chaining the forward differences computes $H^{b+1}\Phi\pmod{H^{b+2}}$ linearly without variable multiplication! Taking $x,y,z<J$ and $p^{c_0}J^2<H$ and requiring $H^{b+2}\mid H^{b+1}\Phi$ forces $H/p^{c_0}\mid xy-z$, hence $xy=z$. Conversely, every true $xy=z$ passes for large $H$. All auxiliary searches terminate effectively. This proves Theorem~\ref{thm:C}. \qed
+
+% ==============================================================================
+\section{Order-Six \texorpdfstring{$\coNP$}{coNP}-Hardness of Positivity and Rank-Five Affine Zero Sets}\label{sec:positivity-uncond}
+% ==============================================================================
+
+This section proves Theorem~\ref{thm:D} unconditionally.
+
+\subsection{Order-Six \texorpdfstring{$\coNP$}{coNP}-Hardness and Seven-State Markov Chains}\label{sec:pos-order6}
+
+By Manders and Adleman~\cite{MandersAdleman1978} (see also~\cite{Lagarias2006}), it is $\NP$-complete, given positive integers $a,b,c$ in binary, to decide whether there exist $x,y\in\N$ satisfying
+\begin{equation}\label{eq:ma}
+  ax^2+by=c.
+\end{equation}
+Set $M=\max(100,a,b,c)$ and $P=M^{40}$. In deterministic polynomial time (using Machin's arctangent series for $\pi$ and Taylor series for $\tan(\pi/P)$ to $O(\log P)$ bits, then putting $\zeta=(1+ir)/(1-ir)$), compute a rational $\alpha$ and a unit-modulus $\zeta=e^{i\theta}\in\Q(i)$ satisfying
+\begin{equation}\label{eq:pos-params}
+  \left|\alpha-\frac{aP^2}{2\pi^2}\right|\le 1,\qquad \left|\theta-\frac{2\pi}{P}\right|\le P^{-6}.
+\end{equation}
+Then $P^2/32<\alpha\le MP^2$ and $\alpha-c>P^2/64$. Define
+\begin{equation}\label{eq:pos-seq}
+  \rho=1+\frac{b}{P(\alpha-c)},\qquad D_n=(\alpha-c)\rho^n-\alpha\cos(n\theta),\qquad v_n=D_n^2-\tfrac14.
+\end{equation}
+
+\begin{lemma}[Quadratic transient encoding]\label{lem:pos-encoding}
+For every $n\in\N$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $|D_n|\le 3/4$, then letting $y=\lfloor n/P\rceil$ be the nearest integer to $n/P$ and $x=n-Py$, we have $|x|\le 10M$, $n\le 2MP$, and
+\begin{equation}\label{eq:pos-approx}
+  \big|D_n-(ax^2+by-c)\big|<\tfrac14.
+\end{equation}
+\item Consequently, $v_n<0$ if and only if $(|x|,y)$ solves~\eqref{eq:ma}, and $|v_n|\ge 3/16$ for every $n\in\N$ (in particular $v_n\ne 0$ for all $n$).
+\item Conversely, every solution $(x,y)\in\N^2$ of~\eqref{eq:ma} satisfies $v_{Py+x}<0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write $D_n+c=(\alpha-c)(\rho^n-1)+\alpha(1-\cos(n\theta))$. By Bernoulli's inequality, $(\alpha-c)(\rho^n-1)\ge bn/P\ge n/P$, while $\alpha(1-\cos(n\theta))\ge 0$. Thus $|D_n|\le 3/4$ forces $n/P\le c+3/4<2M$, i.e., $n\le 2MP$. On $n\le 2MP$,~\eqref{eq:pos-params} gives $|\cos(n\theta)-\cos(2\pi n/P)|\le nP^{-6}\le 2MP^{-5}$, so changing $\theta$ to $2\pi/P$ alters $\alpha(1-\cos(n\theta))$ by at most $2M^2/P^3$. Since $|x|\le P/2$ and $1-\cos(2\pi x/P)=2\sin^2(\pi x/P)\ge 8x^2/P^2$, we obtain
+\[
+  \frac{x^2}{4}<\alpha(1-\cos(2\pi x/P))\le D_n+c+\frac{2M^2}{P^3}\le 2M,
+\]
+whence $|x|\le 10M$. Next, put $z=bn/(P(\alpha-c))\le 2M^2/(\alpha-c)<128M^2/P^2<1$. Since $\rho^n\le e^z$ and $e^z-1-z\le z^2$, we have
+\[
+  0\le (\alpha-c)(\rho^n-1)-\frac{bn}{P}\le\frac{b^2n^2}{P^2(\alpha-c)}\le\frac{4M^4}{\alpha-c},
+\]
+and $|bn/P-by|=|bx|/P\le 10M^2/P$. For the cosine term, combining the angle error, fourth-order Taylor remainder, and $\alpha$-error bounds $|\alpha(1-\cos(n\theta))-ax^2|$ by
+\[
+  \frac{2M^2}{P^3}+\frac{MP^2}{24}\left(\frac{2\pi x}{P}\right)^4+\frac12\left(\frac{2\pi x}{P}\right)^2.
+\]
+With $P=M^{40}$ and $M\ge 100$, the sum of all four errors is strictly below $1/4$, proving~\eqref{eq:pos-approx}.
+
+Since $I=ax^2+by-c\in\Z$,~\eqref{eq:pos-approx} implies that $|D_n|<1/4$ (hence $v_n<-3/16$) when $I=0$, whereas $|D_n|>3/4$ (hence $v_n>5/16$) when $I\ne 0$. When $n>2MP$, the drift gives $D_n>3/4$ and $v_n>5/16$. This proves~(ii). Conversely, any solution $(x,y)\in\N^2$ of~\eqref{eq:ma} has $x\le\sqrt{M}$ and $y\le M$, so $n=Py+x\le 2MP$ satisfies~\eqref{eq:pos-approx} and $|D_n|<1/4$, giving $v_n<0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}(i)]
+Expanding~\eqref{eq:pos-seq} using $\cos^2(n\theta)=\frac12(1+\cos(2n\theta))$ gives
+\[
+  v_n=(\alpha-c)^2(\rho^2)^n-2\alpha(\alpha-c)\rho^n\cos(n\theta)+\frac{\alpha^2}{2}\cos(2n\theta)+\left(\frac{\alpha^2}{2}-\frac14\right),
+\]
+a linear recurrence of order $6$ with characteristic roots $\{1,\zeta^2,\zeta^{-2},\rho\zeta,\rho\zeta^{-1},\rho^2\}\subset\Q(i)$ and all six coefficients nonzero (dominant root $\rho^2>1$ with coefficient $(\alpha-c)^2>0$). Since $\zeta\in\Q(i)$ has $|\zeta|=1$ and angle $\theta\approx 2\pi/P\in(0,\pi/4)$, the only roots of unity in $\Q(i)$ being $\{\pm 1,\pm i\}$, no ratio of distinct roots is a root of unity. Multiplying $v_n$ by $KH^n$ for positive integers $K,H$ clearing the coefficient and root denominators preserves signs and yields a monic integer characteristic polynomial with integer initial values in polynomial time. For any fixed order $d>6$, adding $d-6$ distinct positive rational roots in $(0,1)$ with tiny positive coefficients whose sum is $<1/16$ before clearing denominators preserves every sign since $|v_n|\ge 3/16$. By Lemma~\ref{lem:pos-encoding}, $\forall n,\,u_n\ge 0$ (equivalently $\forall n,\,u_n>0$) holds iff~\eqref{eq:ma} has no solution, proving $\coNP$-hardness.
+
+For the $s\ge 7$-state Markov chain assertion (adapting Vahanwala~\cite{Vahanwala2023}), take the order-$(s-1)$ hard recurrence $u_n=fA^n v$ with $u_0>0$ (companion matrix $A$, initial column $v$, first-coordinate functional $f$). In $\Q^s$, let $\1$ be the all-ones vector, $J=\1\1^\top/s$, $W=\ker(\1^\top)$, and pick an isomorphism $D:\Q^{s-1}\to W$ sending $v\mapsto (I-J)e_1$ and $\ker f\to W\cap\ker(e_1^\top)$ (mapping the remaining basis vectors to $e_j-e_s$, $2\le j\le s-1$), so $e_1^\top D=\frac{1-1/s}{u_0}f$. Put $L=D^{-1}(I-J)$ and $P=J+\lambda DAL$ for a small positive dyadic $\lambda$ of polynomial bit length making every entry of $\lambda DAL$ smaller in modulus than $\min(\eps,1/(2s))$. Because $J(DAL)=(DAL)J=0$ and $LD=I_{s-1}$, we have $P^n=J+\lambda^n DA^nL$ for all $n\ge 1$ (and at $n=0$, $(P^0)_{11}-1/s=1-1/s=\frac{1-1/s}{u_0}u_0$), so
+\[
+  (P^n)_{11}-\frac1s=\lambda^n\frac{1-1/s}{u_0}u_n\qquad (n\ge 0),
+\]
+while $P$ is doubly stochastic with simple spectrum (eigenvalue $1$ plus $\lambda$ times the simple spectrum of $A$, all strictly inside the unit disk). This proves Theorem~\ref{thm:D}(i).
+\end{proof}
+
+\subsection{The Fourth-Order Obstruction at Translation Rank Five}\label{sec:rank-five-zero}
+
+For real analytic $f:\R^d\to\R$, recall $V(f)=\Span_\R\{f(\cdot+a):a\in\R^d\}$ and $\trank f=\dim_\R V(f)$. Equivalently, $\trank f$ is the supremum of ranks of finite evaluation matrices $(f(x_i+y_j))$. When $\trank f<\infty$, $V(f)$ is closed under pointwise limits and directional differentiation, and the rank bound is preserved by affine restrictions, multiplication by $e^{a\cdot x}$, and locally uniform limits.
+
+\begin{theorem}[Locally affine zero sets at rank $\le 5$]\label{thm:rank5-zero}
+Let $f:\R^d\to\R$ be real analytic with $\trank f\le 5$, and suppose $f\ge 0$ on an open set $\Omega\subseteq\R^d$. At every zero of $f$ in $\Omega$, the zero set $\{x\in\Omega:f(x)=0\}$ is locally an affine subspace.
+\end{theorem}
+\begin{proof}
+Translate the zero to $0\in\Omega$ and assume $f\not\equiv 0$. Since $f(0)=0$ and $f\ge 0$ near $0$, $\nabla f(0)=0$ and the Hessian $H_0=\mathrm{Hess}\,f(0)$ is positive semidefinite. Let $W=\ker H_0$.
+
+\emph{Case 1: $f|_W\not\equiv 0$.} Pick $u\in W$ so $h(t):=f(tu)\not\equiv 0$, and put $D=\partial_u$. By nonnegativity, $h(0)=h'(0)=h''(0)=h'''(0)=0$. By Cayley--Hamilton on $V(f)$ (of dimension $\le 5$), $h$ satisfies a homogeneous constant-coefficient linear ODE of order $\le 5$; if $D^4f(0)=0$ as well, then $h\equiv 0$, contradiction. Hence $K:=D^4f(0)>0$. Evaluating $D^k$ ($0\le k\le 4$) at $0$ on $(f,Df,D^2f,D^3f,D^4f)$ yields an anti-triangular matrix with constant anti-diagonal $K>0$, so $\{f,Df,D^2f,D^3f,D^4f\}$ is a basis of $V(f)$.
+
+For any $v\in\R^d$, write $E=\partial_v\in\mathrm{End}(V(f))$ as $Ef=\sum_{j=0}^4 c_j D^j f$. Since $f\ge 0$ near $0$, the third-order Taylor expansion $f(tu+\tau v)\ge 0$ forces $Ef(0)=DEf(0)=0$; evaluating at $0$ (using $D^k f(0)=0$ for $k\le 3$ and $D^4f(0)=K$) gives $c_4=0$ and $c_3=0$, so $Ef=(a+bD+cD^2)f$. Because $D$ and $E$ commute, $D^2 Ef(0)=cK$ and $E^2f(0)=c^2K$. Expanding along the parabolic arc $t\mapsto tu+st^2v$ for any $s\in\R$ yields
+\[
+  0\le\lim_{t\to 0}t^{-4}f(tu+st^2v)=\frac{D^4f(0)}{24}+\frac{s\,D^2Ef(0)}{2}+\frac{s^2\,E^2f(0)}{2}=K\!\left(\frac{1}{24}+\frac{cs}{2}+\frac{c^2s^2}{2}\right).
+\]
+If $c\ne 0$, setting $s=-1/(2c)$ gives $K(\frac{1}{24}-\frac{1}{4}+\frac{1}{8})=-\frac{K}{12}<0$, contradiction! Thus $c=0$ for every $v\in\R^d$. The scalars $a(v),b(v)$ are linear forms in $v$, and $\partial_v f=a(v)f+b(v)Df$ integrates along every ray $t\mapsto tx$ to
+\[
+  f(x)=e^{a(x)}h(b(x)).
+\]
+Since $h(t)=\frac{K}{24}t^4+O(t^5)$ has an isolated zero at $t=0$, the local zero set near $0$ is the hyperplane $\{b(x)=0\}$.
+
+\emph{Case 2: $f|_W\equiv 0$.} Near $0$, nonnegativity forces $\nabla f=0$ on $W$, while $\mathrm{Hess}\,f|_{W^\perp}$ remains strictly positive definite on a neighborhood of $0$ by continuity (if $W^\perp\ne 0$). Strict convexity along short normal segments $w+y$ ($w\in W$, $y\in W^\perp\setminus\{0\}$) gives $f(w+y)>0$, so the local zero set is $W$ itself.
+\end{proof}
+
+Notice sharpness at rank $6$: the quartic $f(x,y)=(y-x^2)^2$ has $\trank f=6$ with basis $\{(y-x^2)^2,x(y-x^2),x^2,y,x,1\}$ and parabolic zero set $y=x^2$. Affine scaling and shifting yield $(ax^2+by-c)^2-\frac14$, which is strictly negative on $[0,c]^2\cap\Z^2$ iff $ax^2+by=c$, proving the $\NP$-completeness half of Theorem~\ref{thm:D}(ii) via Manders--Adleman~\cite{MandersAdleman1978}.
+
+\subsection{Negative Balls and the Asymmetric Lattice Algorithm}\label{sec:rank-five-lattice}
+
+Consider real-valued exponential polynomials $f(x)=\sum_{j=1}^s P_j(x)e^{\lambda_j\cdot x}$ ($\lambda_j\in\C^d$) with fixed upper bounds on dimension $d$, term count $s$, and polynomial degrees $\deg P_j$. Say $f$ satisfies the frequency bound $L$ on $Q\subset\R^d$ if
+\begin{equation}\label{eq:freq-bound}
+  |\lambda_j\cdot(x-y)|\le L\qquad (x,y\in Q,\ 1\le j\le s).
+\end{equation}
+
+\begin{lemma}[Compactness and uniform negative balls]\label{lem:rank5-ball}
+Fix $d,s$, a degree bound, and positive constants $H,L,\eta,\kappa$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item On $[-H,H]^d$, the family of exponential polynomials of this format with all $|\lambda_{ji}|\le L$ and $\|f\|_{\infty,[-H,H]^d}=1$ is relatively compact for local uniform convergence on $\R^d$; every limit is nonzero, real analytic, and inherits any common bound on $\trank f$.
+\item There exists $c=c(d,s,\text{deg},H,L,\eta,\kappa)>0$ such that for every exponential polynomial $f$ of this format with $|\lambda_{ji}|\le L$ and $\trank f\le 5$, and every connected set $S\subset[-H,H]^d$ on which $f<0$ containing the vertices of a simplex of determinant at least $\kappa$, there is an open ball of radius $c$ contained in $\{x:f(x)<-c\|f\|_{\infty,[-H,H]^d},\ \dist_\infty(x,S)<\eta\}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Along each coordinate $i$, every slice solves the constant-coefficient ODE $\prod_j(\partial_i-\lambda_{ji})^{1+\deg P_j}g=0$ of bounded order and bounded coefficients. By compactness of unit initial jets and continuity of matrix exponentials, the initial jet at $0$ is uniformly bounded by the sup norm on $[-H,H]$; iterating across coordinates bounds the full rectangular initial jet, which determines $f$ on all compact sets. Passing to a subsequence gives a nonzero real analytic limit, and evaluation minors pass the rank bound to the limit.
+
+(ii) Suppose not; choose normalized $\|f_n\|_{\infty,[-H,H]^d}=1$ and connected $S_n\subset[-H,H]^d$ failing the conclusion at radius $c=1/n$. By~(i) and Blaschke's theorem, passing to a subsequence yields $f_n\to f\not\equiv 0$ (real analytic, $\trank f\le 5$) and $\overline{S_n}\to K$ in Hausdorff distance, where $K$ is compact, connected, and spans $\R^d$ affinely (by the simplex determinant $\ge\kappa$). We have $f\le 0$ on $K$, and $f\ge 0$ on the open $\eta$-neighborhood $\Omega$ of $K$ (any $x\in\Omega$ with $f(x)<0$ would give a fixed ball where $f_n<-c$ for all large $n$). Thus $K\subset\{x\in\Omega:f(x)=0\}$ is a connected zero set spanning $\R^d$ affinely, contradicting Theorem~\ref{thm:rank5-zero} (every connected zero set in $\Omega$ lies in one proper affine subspace because the local affine subspace is locally constant).
+\end{proof}
+
+\begin{theorem}[Asymmetric polynomial-time lattice feasibility]\label{thm:rank5-lattice}
+Fix the exponential polynomial format, $L>0$, and rational $\tau>0$. Let $Q\subset\R^d$ be a bounded rational polytope, $Q^+=Q+\tau(Q-Q)$, and $p\in\Q[x_1,\dots,x_d]$. Suppose a real exponential polynomial $f$ with $\trank f\le 5$ satisfies~\eqref{eq:freq-bound} on $Q$ and $x\in Q,p(x)<0\implies f(x)<0$. There is a deterministic algorithm taking $(Q,p)$ and running in time polynomial in the binary input size and $\deg p$ that:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item returns \textup{yes} if $p(x)<0$ for some $x\in Q\cap\Z^d$,
+\item returns \textup{no} if $f(x)\ge 0$ for all $x\in Q^+\cap\Z^d$.
+\end{enumerate}
+Moreover, if $x\in Q,p(x)<0\implies f(x)<-\sigma$ ($\sigma>0$), every \textup{yes} answer certifies $f(x)<-c'\sigma$ at some $x\in Q^+\cap\Z^d$ for a constant $c'>0$ independent of $Q,p,\sigma$.
+\end{theorem}
+\begin{proof}
+Induct on $d$. If $\dim\mathrm{aff}(Q)<d$, compute an integral affine parametrization of $\mathrm{aff}(Q)\cap\Z^d$ by $\Z^{d'}$ via Hermite/Smith normal form (or detect emptiness) and recurse in dimension $d'<d$; translation rank and~\eqref{eq:freq-bound} are preserved and the enlarged restricted polytope maps into $Q^+$. Dimension $0$ and empty $Q$ are immediate. Assume now $\mathrm{int}(Q)\ne\varnothing$.
+
+Compute a sign-invariant cylindrical algebraic decomposition~\cite{BasuPollackRoy2006} for $S=\{x\in\mathrm{int}(Q):p(x)<0\}$ (polynomially many cells of polynomial degree and bit size in fixed dimension $d$). Every integer point of $\{x\in Q:p(x)<0\}$ lies in $\overline{C}$ for some open full-dimensional cell $C\subseteq S$. For each such $C$, use fixed-dimensional real quantifier elimination and root isolation~\cite{BasuPollackRoy2006} to sample rational vertices $v_0,\dots,v_d\in C$ whose simplex determinant $|\det D|$ ($D=[v_1-v_0,\dots,v_d-v_0]$) exceeds half the supremum over $C^{d+1}$. Put $T(y)=v_0+Dy$. Replacing one vertex at a time and applying Cramer's rule yields $T^{-1}\overline{C}\subset[-2,2]^d$, while $T^{-1}C$ contains $0,e_1,\dots,e_d$ (simplex determinant $1$) and $f\circ T$ has frequency coordinates bounded by $L$. By Lemma~\ref{lem:rank5-ball}(ii) with $H=2$, $\kappa=1$, $\eta=\tau/d$, there is a ball of fixed rational radius $c>0$ within distance $\tau/d$ of $T^{-1}C$ on which $f\circ T<-c\|f\circ T\|_{\infty,[-2,2]^d}$ (hence $<-c\sigma$ under the margin hypothesis); since the columns of $D$ lie in the convex symmetric set $Q-Q$, the $T$-image of this ball lies inside $Q^+$.
+
+Compute an LLL-reduced basis~\cite{LLL1982} $b_1,\dots,b_d$ of the lattice $D^{-1}\Z^d$ (parameter $3/4$). If $\max_i\|b_i\|_2\le c/d$, the covering radius is $\le c/2$, so the translated lattice $-D^{-1}v_0+D^{-1}\Z^d$ meets the negative ball; return \textup{yes}. Otherwise, letting $b_1^*,\dots,b_d^*$ be the Gram--Schmidt orthogonalization, size reduction and $\|b_i^*\|_2^2\le 2\|b_{i+1}^*\|_2^2$ give $\max_i\|b_i\|_2\ll_d\|b_d^*\|_2$, so $u=b_d^*/\|b_d^*\|_2^2$ is a dual lattice vector of bounded norm $\|u\|_1=O_d(1/c)$. Setting the nonzero integer row $w=u^\top D^{-1}$, every $x\in\overline{C}$ satisfies $|w(x-v_0)|\le 2\|u\|_1=O_d(1/c)$, restricting $wx$ to boundedly many integer slices $wx=k$. Recurse on each slice $Q\cap\{wx=k\}$ in dimension $d-1$; return \textup{yes} if any call returns \textup{yes}, and \textup{no} otherwise. Depth is at most $d$ with polynomial branching and polynomial bit lengths throughout.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:D}(ii)]
+Given a rational polynomial $f$ of degree $\le 4$ and $\trank f\le 5$ on a bounded rational box $Q$, round each interval inward to integer endpoints $[a_i,b_i]$ and decompose $[a_i,b_i]$ into $\{a_i\}$, $\{b_i\}$, and the $O(1+\log(1+b_i-a_i))$ dyadic subintervals $2^j\le\min(x_i-a_i,b_i-x_i)\le 2^{j+1}$ (on each side). Taking products yields polynomially many subboxes $Q_m$ such that with $\tau=1/4$, every $Q_m^+\subseteq Q$. Running Theorem~\ref{thm:rank5-lattice} with $p=f$ (zero frequencies) on each $Q_m$ decides $\exists x\in Q\cap\Z^d,\,f(x)<0$ in deterministic polynomial time.
+\end{proof}
+
+% ==============================================================================
+\section{Undecidability at the First Nilpotent Layer}\label{sec:nilpotent-layer}
+% ==============================================================================
+
+This section proves Theorem~\ref{thm:E} unconditionally.
+
+\begin{lemma}[Mersenne multiplication gate]\label{lem:nilp-gate}
+Multiplication $xy=z$ on $\N$ is equivalent to the existence of $t\ge 1$ and $w,w',q,q'\in\N$ satisfying
+\begin{equation}\label{eq:mersenne-gate}
+\begin{aligned}
+  2^w-1&=(2^t-1)\big(x+q(2^t-1)\big), & x,w&\le 2^t-2,\\
+  2^{w'}-1&=(2^{t+y}-1)\big(x+q'(2^{t+y}-1)\big), & x,w'&\le 2^{t+y}-2,
+\end{aligned}
+\end{equation}
+together with $w'=w+z$. Introducing nonnegative slack variables for the inequalities yields a finite conjunction of equations of the form
+\begin{equation}\label{eq:affine-exp}
+  \sum_j (b_j+c_j\cdot n)\,2^{d_j\cdot n}=0,
+\end{equation}
+where $n$ lists all nonnegative integer variables, $b_j\in\Z$, $c_j\in\Z^s$, and $d_j\in\N^s$.
+\end{lemma}
+\begin{proof}
+Given~\eqref{eq:mersenne-gate}, writing $w=kt+r$ with $0\le r<t$ gives $2^w-1\equiv 2^r-1\pmod{2^t-1}$; since $0\le 2^r-1<2^t-1$, divisibility by $2^t-1$ forces $r=0$, so $w=kt$. Dividing by $2^t-1$ yields
+\[
+  k\equiv\sum_{j=0}^{k-1}2^{tj}=x+q(2^t-1)\equiv x\pmod{2^t-1}.
+\]
+Because $0\le k\le w\le 2^t-2$ and $0\le x\le 2^t-2$, this forces $k=x$, hence $w=tx$. Identically, the second equation forces $w'=(t+y)x$, so $w'=w+z$ forces $z=xy$. Conversely, given $z=xy$, choose $t=x+4$ (for $m\ge 4$, $2^m\ge m^2$, so $x,tx\le 2^t-2$ and $x,(t+y)x\le 2^{t+y}-2$). For any $s\ge 1$, $\sum_{j=0}^{x-1}2^{sj}\ge x$ and $\equiv x\pmod{2^s-1}$, supplying $q,q'\in\N$ satisfying~\eqref{eq:mersenne-gate} with $w=tx$ and $w'=(t+y)x=w+z$. Expanding the products in~\eqref{eq:mersenne-gate} and replacing each $u\le v$ by $u+s_{\mathrm{slack}}-v=0$ gives equations of form~\eqref{eq:affine-exp}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+By DPRM~\cite{Matiyasevich1970}, represent a fixed $\RE$-complete subset of $\N$ by a fixed Diophantine system with input variable $n_0$, decomposed into addition, constant, and multiplication gates, and apply Lemma~\ref{lem:nilp-gate} to obtain fixed equations $E_0(n)=\cdots=E_{r-1}(n)=0$ of form~\eqref{eq:affine-exp}. Append $E_r(n)=2^{n_0}-U$ where $U=2^m$ encodes the input $m\in\N$. Fix a positive integral affine form $L(n)=c(1+\sum_i n_i)$ strictly bounding $|E_j(n)|<2^{L(n)}$ for all $0\le j<r$ and all $n\in\N^s$. Then
+\begin{equation}\label{eq:packed-exp}
+  \sum_{j=0}^r 2^{jL(n)}E_j(n)=0
+\end{equation}
+is equivalent to $E_0(n)=\cdots=E_r(n)=0$ (reduce modulo $2^{L(n)}$ and divide inductively; no bound on $U$ is needed since $E_r$ sits in the highest slot). Equation~\eqref{eq:packed-exp} has form~\eqref{eq:affine-exp} with constant terms affine in $U$ and all linear coefficients $c_j$ independent of $U$.
+
+For each summand $(b(U)+c\cdot n)2^{d\cdot n}$ of~\eqref{eq:packed-exp} (absorbing constants in the exponent into $b(U),c$), define a $2\times 2$ block for the $i$th matrix $A_i$ by $2^{d_i}(I+c_i E_{12})$. Because $E_{12}^2=0$, these blocks commute pairwise and satisfy
+\[
+  \prod_{i=1}^s \big(2^{d_i}(I+c_i E_{12})\big)^{n_i}\begin{pmatrix}b(U)\\1\end{pmatrix}
+  =2^{d\cdot n}\begin{pmatrix}b(U)+c\cdot n\\1\end{pmatrix}.
+\]
+Taking the direct sum over all summands (padding with a zero $2\times 2$ block if needed so the number of $2\times 2$ blocks is even, i.e., $4\mid d$) realizes~\eqref{eq:packed-exp} as $\ell^\top A_1^{n_1}\cdots A_s^{n_s}v(U)$ with $v(U)=v_0+Uv_1$ and $\ell$ picking out the first coordinate of every $2\times 2$ block.
+
+Double the dimension to $2d$ and define $B:\Q^d\to\Q^{2d}$ by $Bx=(x,-x)$, $R:\Q^{2d}\to\Q^d$ by $R(u,v)=(u-v)/2$, $J=\frac{1}{2d}\1\1^\top$, and $Q=I-J-BR$. Then $RB=I_d$ and $J,Q,BR$ are pairwise orthogonal projections summing to $I_{2d}$. For small positive dyadics $\rho,\theta$, set
+\[
+  P_i=J+\rho Q+\theta B A_i R.
+\]
+Every $P_i$ is invertible, doubly stochastic, commutes with every $P_j$, has eigenvalues $1$, $\rho$, and $\theta$ times the positive eigenvalues of $A_i$, splits into scalar blocks and $2\times 2$ blocks $\lambda_i(I+a_i E_{12})$, and lies within relative tolerance $\delta$ of $J$. Put $p(z)=\frac{1}{2d}\1+\eps B(zv_0+v_1)$ for $z=2^{-m}=U^{-1}$ (with $\eps>0$ dyadic sufficiently small so $p(z)$ is within relative tolerance $\delta$ of uniform on $[0,1]$). Let $F\subset\{1,\dots,2d\}$ of size $d$ consist of the positive copy of each first block coordinate plus both copies of half the second block coordinates; then $\1_F^\top B=\ell^\top$, $\1_F^\top J=\frac12\1^\top$, $\1_F^\top Q p(z)=0$, and for every $n\in\N^s$,
+\[
+  \1_F^\top P_1^{n_1}\cdots P_s^{n_s}p(z)=\tfrac12+\eps z\theta^{\sum_i n_i}\ell^\top A_1^{n_1}\cdots A_s^{n_s}v(U).
+\]
+Hence the left-hand side equals $1/2$ iff~\eqref{eq:packed-exp} holds, proving $\RE$-completeness (enumerating $n\in\N^s$ gives $\RE$). Finally, replacing every $P_i$ by $J+2^{-a}(P_i-J)$ for a large common integer $a$ multiplies the deviation by $2^{-a\sum n_i}$ and shifts each commuting real principal logarithm to $\log P_i-a(\log 2)(I-J)$, which has strictly positive off-diagonal entries and zero row and column sums, making $P_i$ the time-one map of a commuting irreducible continuous-time Markov generator.
+\end{proof}
+
+% ==============================================================================
+\part*{Part II: Conditional Theorems on Effective Diophantine Geometry}
+\addcontentsline{toc}{part}{Part II: Conditional Theorems on Effective Diophantine Geometry}
+% ==============================================================================
+
+% ==============================================================================
+\section{Uniform Coprime B\"uchi Decidability and Complete Dichotomy}\label{sec:coprime-buchi}
+% ==============================================================================
+
+This section proves Theorem~\ref{thm:F} conditionally on two explicit inputs from OpenAI:
+\begin{enumerate}[label=\textbf{(CB\arabic*)},leftmargin=*]
+\item \emph{Schanuel's theorem}~\cite[Theorem~1.1]{OpenAISchanuel2026}, used solely to deduce that for any finite set of pairwise multiplicatively independent integers $b\ge 2$, the reciprocals $1/\log b$ are $\Q$-linearly independent (indeed, writing $\log b$ as rational linear forms in the prime logarithms $\log p$, which are algebraically independent by Schanuel, clearing denominators in a nontrivial $\Q$-relation $\sum c_i/\log b_i=0$ and reducing modulo each nonproportional linear form forces every $c_i=0$). By continuous Kronecker recurrence with time $\log T$ and frequencies $1/(h_b\log b)$, for any prescribed infinite arithmetic progressions $n_b\in a_b+h_b\N$ and any target tuple $(\alpha_b)\in\R_{>0}^{\Bcal}$, there exist arbitrarily large $T$ and $P_b=b^{n_b}$ with $P_b/T$ arbitrarily close to $(\alpha_b)$.
+\item \emph{The effective Subspace theorem}~\cite{OpenAISubspace2026}: given a finite set of places $S$ of $\Q$ including $\infty$, frames $L_{1v},\dots,L_{dv}$ of $d\ge 2$ linearly independent rational linear forms at each $v\in S$, and rational $\xi>0$, all $X\in\Q^d\setminus\{0\}$ satisfying
+\[
+  \prod_{v\in S}\prod_{i=1}^d\frac{|L_{iv}(X)|_v}{\|X\|_v}\le H(X)^{-d-\xi}
+\]
+(where $\|X\|_v$ is the max norm and $H(X)=\prod_v\|X\|_v$) either have effectively bounded projective height or lie in an effectively computable finite union of proper rational hyperplanes.
+\end{enumerate}
+
+\subsection{Cone Reduction and Bounded Lattice Sections}\label{sec:coprime-cone}
+
+Given an existential sentence over $(\Z,0,1,+,<,(V_b)_{b\in\Bcal})$ (with $\Bcal$ pairwise coprime), negate atoms using $\neg V_b(x,y)\iff (x=0\land\dots)\lor\exists y'\ne y\,V_b(x,y')$, and expand each positive atom $V_b(x,y)$ into $P=b^n,y=P,x=(bz+c)P$ ($z\in\Z$, $1\le c<b$) by finite disjunction. Clearing denominators, we must decide feasibility of a rational polyhedron in variables
+\begin{equation}\label{eq:cop-vars}
+  P_j=b_j^{n_j}\ (1\le j\le r),\qquad Y_i=P_{\rho(i)}z_i\ (1\le i\le l),\qquad z_i\in\Z,\quad P_0=1,
+\end{equation}
+where each $b_j\in\Bcal$ (repetitions allowed) and each $n_j\in\N$ lies in a prescribed arithmetic progression. We induct lexicographically on $(r,l)$ (at $r=0$, Presburger arithmetic decides feasibility). Splitting by ordering of $P_j$, substituting bounded powers, and merging equal or bounded-ratio powers of the same base (which preserves arithmetic progressions on exponents) reduces to $P_1>\cdots>P_r\ge 1$.
+
+\begin{lemma}[Bounded lattice sections via dual flags]\label{lem:cop-bounded}
+Without increasing $(r,l)$, we may assume $\|Y\|\le C P_1$ throughout the real polyhedron for an effective constant $C$, retaining all power-order inequalities.
+\end{lemma}
+\begin{proof}
+Write the polyhedron as $v_0+\sum_j P_j v_j+\sum_i P_{\rho(i)}z_i w_i\in\R_{\ge 0}^d$. Put $V=\Span_\Q(w_i)$ and $U=\Span_\Q(V_\R\cap\R_{\ge 0}^d)$, and project modulo $U$ (denoted by overbars). Feasibility for fixed $P$ is unchanged: a sum of generators of $V\cap\R_{\ge 0}^d$ is positive in every coordinate of $U$, so adding a large multiple belonging to $\sum P_{\rho(i)}\Z w_i$ repairs any negative coordinates. Because $\overline{\R_{\ge 0}^d}\cap\overline{V}_\R=\{0\}$, compactness of the unit sphere bounds the projected lattice sum by $C'P_1$ (computable by linear programming).
+
+Now consider the lattice $\Lambda(P)=\sum_{j=0}^r P_j\Lambda_j\subset\overline{V}$ where $\Lambda_j=\sum_{\rho(i)=j}\Z\overline{w}_i$ and $V_j=\Span_\Q\Lambda_j$. For each base $b\in\Bcal$ and $0\le t\le r$, form the dual flag of annihilators
+\[
+  W_{b,t}=\Ann\!\left(V_0+\sum_{\substack{j\ge 1:\ b_j\ne b\text{ or }j>t}}V_j\right)\subseteq\overline{V}^*.
+\]
+The top spaces $W_{b,r}$ ($b\in\Bcal$) form a direct sum: if $\sum_b\phi_b=0$ ($\phi_b\in W_{b,r}$), evaluating on $V_j$ ($b_j=b_0$) kills every $\phi_b$ ($b\ne b_0$), leaving $\phi_{b_0}=0$ on $V_j$ and hence on all of $\overline{V}$. Pick compatible flag bases across all $b\in\Bcal$, extend to a basis of $\overline{V}^*$, assign weight $P_t$ to a dual vector first appearing in $W_{b,t}$ (weight $1$ to extensions), and let $\Lambda^*(P)=\bigoplus\Z w_k e_k$ in the primal basis. Then for a single effective integer $D\ge 1$ independent of $P$,
+\[
+  D\Lambda^*(P)\subseteq\Lambda(P)\subseteq D^{-1}\Lambda^*(P).
+\]
+The second inclusion holds because every dual functional of weight $P_t$ vanishes on $V_0$, on all other bases, and on all $b$-powers with $j>t$ (while $P_t\mid P_j$ for $j\le t$ of base $b$). For the first inclusion, check locally at each prime $\ell$: if $\ell\mid b$, a primal basis vector $e_k$ of $b$-weight $P_t$ annihilates $W_{b,t-1}$, hence lies in $V_0+\sum_{b_j\ne b}V_j+\sum_{b_j=b,j\ge t}V_j$, where other bases are $\ell$-units and $P_j\mid P_t$ for $j\ge t$; vectors not assigned to $b$ annihilate $W_{b,r}$, and primes outside all bases use the full span. Clearing fixed denominators yields the global inclusion. Splitting each $z_i\bmod D^2$ into fixed residue classes (absorbed into $v_j$) and replacing the remaining lattice by $D\Lambda^*(P)$ gives independent coordinates of form~\eqref{eq:cop-vars}, at most $l$ in number, all bounded by $CP_1$.
+\end{proof}
+
+\subsection{Subspace Separation and No-Free-Segment Reduction}\label{sec:coprime-short}
+
+\begin{lemma}[Effective separation of short sums]\label{lem:cop-short}
+Let $0<\delta<1/2$ be rational and $C>0$ fixed. Under \textup{\textbf{(CB2)}}, there exist computable $\eps>0$ and $H_0$ such that whenever $H>H_0$ and integers $X_b$ ($b\in\Bcal$) satisfy $|X_b|\le CH$ with $X_b$ divisible by a $b$-power at least $H^{1-\eps}$, either every $X_b=0$ or $|\sum_b X_b|>H^{1-\delta}$.
+\end{lemma}
+\begin{proof}
+Discard zero entries and write $X_i=B_i a_i$ with $B_i\ge H^{1-\eps}$ a $b_i$-power and $|a_i|\le CH^\eps$, choosing $\eps<\delta/(10(|\Bcal|+1))$. Because the $B_i$ are pairwise coprime, $\gcd(X_i,X_j)\mid a_ia_j$, so every subtuple of length $\ge 2$ has projective height $\gg H^{1-3\eps}$ and $\le CH$.
+
+First, any fixed nontrivial rational linear relation with all coefficients nonzero on $(X_1,\dots,X_d)$ bounds $H$ effectively by induction on $d$: $d=1$ is impossible, $d=2$ fixes $X_1/X_2$, and for $d\ge 3$ apply \textbf{(CB2)} to $(X_1,\dots,X_{d-1})$ taking coordinate forms at $\infty$ and primes of $b_1,\dots,b_{d-1}$, and replacing the first coordinate form by the fixed linear form for $X_d$ at primes of $b_d$. The unnormalized product is $\ll H^{(d-1)\eps}\prod_{\ell\mid B_d}|X_d/X_1|_\ell\ll H^{-1+(d+1)\eps}$, while the normalizing denominator is $\ge H(X)^{d-1}$, giving saving $1/3$; each exceptional hyperplane produces a shorter relation.
+
+For the short-sum inequality ($d\ge 2$), take coordinate forms at all finite primes dividing $\Bcal$, and at $\infty$ replace the first form by $\sum X_i$. Failure of $|\sum X_i|>H^{1-\delta}$ yields unnormalized product $\ll H^{-\delta+d\eps}$, so \textbf{(CB2)} with saving $\delta/2$ forces $X$ into computable proper hyperplanes, each handled by the fixed-relation induction above.
+\end{proof}
+
+Two elementary reductions lower $(r,l)$ at any stage:
+\begin{itemize}
+\item \emph{Single-base linear equality} $\sum_{b_j=b}c_j P_j+\sum_{b_{\rho(i)}=b}d_i Y_i=0$ (no weight-$1$ variables): let $P_j$ be the smallest occurring weight. If no $Y_i$ of weight $P_j$ appears, then the ratio of the next larger power to $P_j$ divides $c_j\ne 0$, reducing $r$. Otherwise solve for one $Y_i$ of weight $P_j$, reducing $l$ and imposing integrality via congruence modulo $|d_i|$ on the remaining $z_k$ and power ratios (splitting exponents by eventual periodicity modulo $|d_i|$).
+\item \emph{Single-base bounded form}: a nonzero rational linear form in variables of one base bounded by a fixed multiple of its smallest weight (involving some $Y_i$ or $\ge 2$ powers) takes finitely many multiples of that weight, reducing to the first reduction.
+\end{itemize}
+
+Let $\Dcal$ be the bounded-section polyhedron of Lemma~\ref{lem:cop-bounded} with recession cone $R$. For $1\le k\le r$, set $H_k=(P_j:1\le j\le k;\ Y_i:1\le\rho(i)\le k)$, $R_k=R\cap\{P_j=0:j>k\}$, and $C_k=\pr_{H_k}R_k$. Any fixed linear form $L$ on $H_k$ vanishing on $C_k$ satisfies $|L|\le C_L(1+P_{k+1})$ on $\Dcal$ (with $P_{r+1}=0$) by Minkowski--Weyl decomposition.
+
+\begin{proposition}[No free initial segment]\label{prop:cop-nofree}
+If no $C_k$ ($1\le k\le r$) has full dimension in its coordinates, then finitely many systems with smaller $(r,l)$ suffice.
+\end{proposition}
+\begin{proof}
+For each $k$, choose a nonzero integer linear form $L_k$ vanishing on $C_k$ and group its terms by base into $X_{k,b}$, each $O(H)$ ($H=P_1$) and divisible by a $b$-power $\ge P_k$. Set $\delta_r=1/4$, and working backward choose $\delta_{k-1}<\eps_k/2$ where $\eps_k$ is supplied by Lemma~\ref{lem:cop-short} for $\delta_k$. If all $X_{k,b}=0$, the first reduction applies to any nontrivial group. Otherwise, inductively $P_k\ge H^{1-\eps_k}$ forces $C_{L_k}(1+P_{k+1})\ge|L_k|>H^{1-\delta_k}$, hence $P_{k+1}\ge H^{1-\eps_{k+1}}$ for large $H$, contradicting $P_{r+1}=0$ at $k=r$. Below the effective thresholds, enumerate bounded powers.
+\end{proof}
+
+\subsection{Rational Flags, Simultaneous Lifting, and Segment Removal}\label{sec:coprime-lift}
+
+Suppose now that some $C=C_f$ is full-dimensional in $H_f$. Group the coordinates of $H_f$ into blocks by base $b\in\Bcal$.
+
+\begin{proposition}[Simultaneous interior lifting]\label{prop:cop-lift}
+Either the system reduces effectively to finitely many smaller systems, or for arbitrary prescribed infinite arithmetic progressions on $n_j$ and congruence classes on $z_i$ in $H_f$, there exist $h\in\mathrm{int}(C)$, realizations $H_f^{(a)}$ of the prescribed type, and $T_a\to\infty$ with $H_f^{(a)}/T_a\to h$ and all $n_j\to\infty$.
+\end{proposition}
+\begin{proof}
+Call $k\le f$ a \emph{break} if $C$ has a vector with $P_k>0$ and all later powers $0$, listing breaks $0=k_0<k_1<\cdots<k_m=f$. Within each level $(k_{t-1},k_t]$, all powers have bounded ratios on $\Dcal$, so repeated bases in one level reduce $r$; assume at most one power per base per level. Let $S_t=\Span(C\cap\{P_j=0:j>k_t\})$ and let $S_{t,b}$ be its projection onto block $b$. For each $0\le t<m$ and block $b$, test surjectivity of $S_{t,b}$ onto the pure coordinates of level $\le t$ together with the linear coordinates $Y_i$ attached to powers of level $\le t+1$; failure gives a nonzero annihilating form bounded by $O(P_{k_t+1})$, triggering the second reduction above (note a single pure power cannot be annihilated by the definition of break).
+
+When all tests pass, order coordinates within each block by attached power index (pure coordinate first). Choosing a unit lower-triangular column basis $L_b$ recording the first stage $\tau(i)$ at which coordinate $i$ becomes a pivot leaves every pure coordinate unchanged, places every pure coordinate at its own level, and places every linear coordinate at a level \emph{strictly earlier} than its attached power. Setting $H_f=L\widetilde{H}$ ($L=\bigoplus_b L_b$) and $K=\widetilde{C}=L^{-1}C$, the face of $K$ with pure coordinates after level $t$ zero has \emph{all} later coordinates zero, contains a point with all powers through level $t$ positive, and has span projecting onto every block through level $t$. By choosing seed exponents with large within-block gaps and refining progressions modulo a common period clearing the denominators of $L,L^{-1}$ and the congruence modulus $M$, the original congruences are implied by arithmetic progressions on $n_j$, rational lattice translates $u_i+h_i\Z$ on $\widetilde{z}_i=\widetilde{Y}_i/P_{\rho(i)}$, and a fixed lower bound on within-block exponent gaps.
+
+We now prove existence of an interior arithmetic point of $K$ with arbitrary prescribed within-block gaps by induction on the number of levels $m$. For $m=1$, only pure coordinates exist (at most one per base), so simultaneous Kronecker scaling \textbf{(CB1)} succeeds immediately. For $m\ge 2$, project away level $1$, realize the lower levels by induction, and lift to $W=(W_{\mathrm{top}},W_{\mathrm{low}})\in\mathrm{int}(K)$. Let $S$ be the span of the first-level face and pick a relatively open ball $\Omega\subset S$ with compact closure in its relative interior (all top pure coordinates positive). For $V\in\Omega$ and $T>0$, $(TV+W_{\mathrm{top}},W_{\mathrm{low}})$ stays at a fixed positive distance from $\R^{\dim K}\setminus K$. Choose parameters $\alpha_b>0$ near the center values $V_{b0}$ (or near $1$ if block $b$ has only linear top coordinates), and by \textbf{(CB1)} take $P_b/T\to\alpha_b$ along $T\to\infty$ for blocks with a top pure power. Scale each block $b$ by $\gamma_b(V)=(TV_{b0}+W_{b0})/P_b$ (if pure top present) or $1/\alpha_b$ (otherwise), keeping $\gamma_b(V)$ arbitrarily close to $1$. For top linear coordinates, the required fractional quantities
+\[
+  F_{bi,T}(V)=\frac{TV_{bi}+W_{bi}}{h_i\gamma_b(V)}-\frac{u_i}{h_i}
+\]
+satisfy $F_{bi,T}(V)/T\to\frac{\alpha_b}{h_i}V_{bi}/V_{b0}$ (or $\frac{\alpha_b}{h_i}V_{bi}$) in $C^2(\overline{\Omega})$. Because $S$ surjects onto each block, avoiding countably many proper linear subspaces in the $\alpha$-box ensures every nontrivial integral character has a nonconstant rational limiting phase on $\Omega$. Cutting off around the measure-zero critical set and integrating by parts gives $O(1/T)$ decay for every nontrivial oscillatory integral, proving equidistribution modulo $1$ by Weyl's criterion and supplying a point $V\in\Omega$ with all $F_{bi,T}(V)$ arbitrarily close to integers! Finally, apply \textbf{(CB1)} once more to approximate the fixed homotheties $\gamma_b$ by $b^{N_b}/T'$ with $N_b$ large multiples of the progression periods, multiplying back by $T'$ to remove the homotheties and yield an interior arithmetic realization (and taking scales $1$ yields the cofinal ray $H_f^{(a)}/T_a\to h$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:F}]
+In the lifting alternative of Proposition~\ref{prop:cop-lift}, let $H=H_f$, $R'=R_f$, $S=\Span R'$, and fix a rational right inverse $J:\R^H\to S$ of $\pi:S\to\R^H$ with common denominator $D>0$. Let $L_b$ be the largest lower power ($j>f$) of base $b$ (or $1$ if none), put $M=D\prod_b L_b$, and let $M_b=D_b L_b$ be its $b$-part. Branching on bounded ratios reduces to assuming $M_b$ divides every high power of base $b$.
+
+For each high pure power of base $b$ on progression $n_0+h\N$, applying Lemma~\ref{lem:principal-units} to $\mathcal{P}=\{\ell\mid D\prod_{b'\ne b}b':\ell\nmid b\}$ yields an effectively computable modulus $E$ supported on $\mathcal{P}$ and residue set $\mathcal{A}\bmod E$ such that every $b^n$ in the progression lies in $\mathcal{A}\bmod E$, and conversely every $u\in\mathcal{A}\bmod E$ is attained modulo any $\mathcal{P}$-supported modulus $m$ on an infinite subprogression. Replace every coordinate of $H$ by an ordinary integer $u_i$ in $\Dcal$, requiring $M_b\mid u_i$ for coordinates of base $b$ and $u_i\in\mathcal{A}\bmod E$ for replaced pure powers. This strictly lowers $r$. Every original solution yields a solution of this smaller system; conversely, given any solution $x^0$ with high part $u$ (hence numerical $M$), pick subprogressions realizing $u\bmod(M/M_b)$ on high pure powers and congruence classes realizing $u\bmod(M/M_b)$ on high linear variables, and apply Proposition~\ref{prop:cop-lift} to obtain $H^{(a)}\equiv u\bmod M$ with $H^{(a)}/T_a\to h\in\mathrm{int}(C)$. Picking $v\in\relint(R')$ with $\pi v=h$ and rounding $T_a(v-Jh)$ to the full lattice of lower-weight multiples in $S\cap\ker\pi$ produces $w_a$ such that $d_a=J(H^{(a)}-u)+w_a\in R'$ eventually, so $x^0+d_a\in\Dcal$ is a genuine original solution! Thus induction on $(r,l)$ decides Theorem~\ref{thm:F}(i) for $\Bcal$.
+
+For additional pure power predicates $a^\N$ coprime to $\Bcal$ (not necessarily pairwise coprime), replace each $a$ by its primitive root (no linear variables are attached to additional bases, and negations lie between consecutive powers). Input~\textbf{(CB1)} holds for all distinct primitive bases. In Lemma~\ref{lem:cop-short}, multiplicative independence of distinct bases $b_i,b_j$ gives a computable $\eta>0$ with $\gcd(B_i,B_j)\ll H^{1-\eta}$ for $B_i,B_j\le CH$, so every subtuple of length $\ge 2$ has projective height $\gg H^{\eta-3\eps}$; in the fixed-relation induction, omitting the largest form at each place independently yields unnormalized product $\ll (CH^\eps)^d/H(X)\ll H^{(d+3)\eps-\eta}$, preserving Lemma~\ref{lem:cop-short}, while $M$ takes the product of $L_b$ over valuation bases only.
+
+Finally, for Theorem~\ref{thm:F}(ii): if prime-sharing bases in $\Bcal$ are multiplicatively dependent, grouping by dependence reduces $\Bcal$ to pairwise coprime primitive bases (expressing $V_{c^l}$ existentially via $V_c$ as in Section~\ref{sec:buchi-calc}), so part~(i) decides the existential theory uniformly, and DPRM precludes an existential multiplication graph. Otherwise, Theorem~\ref{thm:B}(i)--(iii) gives pp-$\RE$-completeness and the exact multiplication criterion.
+\end{proof}
+
+% ==============================================================================
+\section{Polylogarithmic Separation and Polynomial Mordell--Lang Witnesses}\label{sec:zp-core}
+% ==============================================================================
+
+To make Sections~\ref{sec:skolem-positivity}--\ref{sec:continuous-flow} completely self-contained, we record and prove the two setting-U consequences of OpenAI's effective Zilber--Pink finite-precision comparison theorem~\cite[Theorem~7.6(i)--(ii)]{OpenAIZP2026} needed for Theorems~\ref{thm:G}--\ref{thm:H}: polylogarithmic division-point separation and polynomial-size Mordell--Lang witnesses on semiabelian varieties (specialized in Section~\ref{sec:skolem-positivity} to algebraic tori $\Gm^d$).
+
+Fix an embedding $k=\Abar\subset\C$ and a fixed semiabelian variety $G/k$ (in particular $G=\Gm^d$) with an equivariant smooth projective compactification $\bar{G}$ having normal crossings boundary $B_\infty=\bar{G}\setminus G$ and fixed projective embedding over $k$. Equip $\Lie(G)$ with a fixed norm and put $R(P)=\min\{\|v\|:\exp_G(v)=P\}$. For a homogeneous polynomial $f$ of degree $d$ on ambient projective space with logarithmic projective coefficient height $H$ and coefficient-field degree $\delta$, set $\|f\|(P)=|f(X)|/(\max_j|X_j|^d\max_I|f_I|)$ at $P=[X]$.
+
+\paragraph{Setting-U finite-precision input.}
+In a countably saturated enlargement (or nonprincipal ultrapower) with infinite scale $u$ and precision exponent $g=0$~\cite[Definitions~6.4, 6.7, 7.4 and \S7.5]{OpenAIZP2026}: a positive size is \emph{small} if it is $u^{o(1)}$; algebraic data of bounded ambient dimension are \emph{low} if their degrees, field degree, and logarithmic heights are $u^{o(1)}$; a complex number is \emph{moderate} if its positive log modulus is $u^{o(1)}$; a number is \emph{negligible} if zero or its inverse is not moderate; and \emph{residue} means equality modulo negligible numbers. For a PG triple over a base $S$ with marked sector frames, \cite[Theorem~7.6(i)--(ii)]{OpenAIZP2026} supplies, at every moderate point of the comparison graph (with finitely many free coordinates), a \emph{gap representative} $q$ on the comparison graph with the same residue such that: (a) every low polynomial negligible at $q$ vanishes identically at $q$; (b) letting $X,Y$ be the exact low loci of the base and total frame tuple at $q$, the comparison deviation $\Phi=c(x)^{-1}\sigma$ satisfies $d\Phi_q(T_qY)\supseteq\Lie(M_X)$ where $M_X$ is the generic Mumford--Tate group over $X$; and (c) the fixed tensor constructions detecting $M_X$ admit bases of generic Hodge vectors with small numerators and denominators in the marked frame.
+
+\begin{theorem}[Polylogarithmic division-point separation]\label{thm:zp-gap}
+Assume~\cite[Theorem~7.6(ii), setting~U]{OpenAIZP2026}. Fix $G/k$ and $h\ge 0$. Let $\gamma_1,\dots,\gamma_h\in G(k)$ have common defining-field degree and logarithmic projective heights bounded by $U_0$, and suppose $P\in G(k)$ satisfies
+\begin{equation}\label{eq:div-rel}
+  [N]P=\sum_{\nu=1}^h [a_\nu]\gamma_\nu,\qquad N\ge 1,\ a_\nu\in\Z,\ M=\max(2,N,|a_1|,\dots,|a_h|).
+\end{equation}
+Then there exists an integer $C=C(G,h)\ge 1$ such that for every nonzero homogeneous $f$ of degree $d$, height $H$, and field degree $\delta$, either $\|f\|(P)=0$ or
+\begin{equation}\label{eq:zp-gap-bound}
+  \|f\|(P)>\exp\!\Big(-\big(2+d+\delta+H+U_0+\log M+R(P)\big)^C\Big).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Construct the path-pair PG triple on $S=G$ via $X=G\times\mathbb{A}^1$ with disjoint sections $a=(0,0)$, $b_s=(s,1)$, and relative cohomology $\mathcal{V}_s=H^1(X,\{a,b_s\})$. Its Betti local system has unipotent monodromy (loops add integral cycles), its log de Rham realization on $\bar{G}\times\mathbb{P}^1$ is regular singular with Hodge comparison, and on a dense open a Bertini complete-intersection curve $C\subset\bar{G}\times\mathbb{P}^1$ through $a,b_s$ (transverse to boundary divisors) injects $H^1(X,\{a,b_s\})\hookrightarrow H^1(C,\{a,b_s\})$, presented by the smooth affine line-bundle suspension $Z=\{uv=f\}$ ($u\in\mathbb{A}^1,v\in\mathcal{O}_C(a+b_s)$) as in~\cite[\S10.1]{OpenAIZP2026}. Take the direct sum of $h+1$ moving path systems on $G^{h+1}$ plus a Tate line, pulled back along the finite \'etale level-four cover $[4]:G^{h+1}\to G^{h+1}$ (which kills monodromy modulo $4$).
+
+Evaluating a basis of $k$-rational invariant log differentials on the marked paths and cycle basis $\lambda_1,\dots,\lambda_b$ of $\Lambda=\ker\exp_G$ yields algebraic readings $\ell(P),\ell_\nu,\lambda_j$ in the affine chart coordinates and inverse comparison matrices. Putting $t=\exp_G(v/4)$ for a minimal logarithm $v$ of $P$, the equivariant flow gives $\dist(t,B_\infty)\ge\dist(0,B_\infty)\exp(-cR(P))$, bounding all inverse boundary coordinates by $\exp(O(1+R(P)))$ and comparison entries polynomially in $1+R(P)$. For the generator slots, fourth preimages of $\gamma_\nu$ are low by~\cite[Lemma~7.2]{OpenAIZP2026}, so their inverse boundary coordinates are moderate. Equation~\eqref{eq:div-rel} becomes
+\begin{equation}\label{eq:log-rel}
+  N\ell(P)=\sum_{\nu=1}^h a_\nu\ell_\nu+\sum_{j=1}^b m_j\lambda_j,
+\end{equation}
+with $\log(2+\max|m_j|)=O(1+U_0+\log M+R(P))$ by $\R$-independence of $\{\lambda_j\}$.
+
+If~\eqref{eq:zp-gap-bound} failed for every integer exponent $i$, pass to a nonprincipal ultrapower with $B=2+d+\delta+H+U_0+\log M+R(P)$ and $u=B^i$, so $B=u^{o(1)}$ and $0<\|f\|(P)\le e^{-u}$. Adjoin normalized projective coordinates $Y$ of $P$ (with $\max_j|Y_j|=1$) as free coordinates; the graph relation $Y=[4]t$, the generator-pinning equations, the normalized evaluation $f(Y)$, and~\eqref{eq:log-rel} are all low, and $f(Y)$ is negligible. Lifting to a gap representative $(t',Y')$ via~\cite[Theorem~7.6(ii)]{OpenAIZP2026} preserves~\eqref{eq:log-rel} with identical right-hand side and forces $f(Y')=0$. Since $N\ne 0$, $\ell([4]t')=\ell(P)$, so $[4]t'=P$ and $Y'=Y$, contradicting $f(Y)\ne 0$.
+\end{proof}
+
+\begin{theorem}[Polynomial small witnesses for Mordell--Lang on tori and split semiabelian varieties]\label{thm:zp-ml}
+Assume~\cite[Theorem~7.6(i)--(ii), setting~U]{OpenAIZP2026}. Fix $h\ge 0$ and a split semiabelian variety $G=A\times\Gm^t$ over $k$ (in particular $G=\Gm^d$). Let $\gamma_1,\dots,\gamma_h\in G(k)$ generate $\Gamma$, let $\Gamma^{\mathrm{div}}=\bigcup_{N\ge 1}[N]^{-1}\Gamma$, and let $V\subseteq G$ be a closed subvariety. Let $B\ge 2$ bound the number and degrees of defining equations of $V$, the logarithmic projective heights of their coefficients and of $\gamma_1,\dots,\gamma_h$, and the absolute degree of a common field of definition. Then there exists $C=C(G,h)\ge 1$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every inclusion-maximal coset of a connected algebraic subgroup in $V$ meeting $\Gamma$ contains a point $\sum_{i=1}^h[a_i]\gamma_i$ with $|a_i|\le B^C$.
+\item Every maximal coset in $V$ meeting $\Gamma^{\mathrm{div}}$ contains a point $Q$ with $[N]Q=\sum_{i=1}^h[a_i]\gamma_i$, $1\le N\le B^C$, and $|a_i|\le B^C$.
+\item Every maximal coset $P+H\subseteq V$ has $\deg H\le B^{O(1)}$, and $H_1(H,\Z)$ has a basis of coordinates bounded by $(2+\deg H)^{O(1)}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+We establish four steps in a nonprincipal ultrapower at infinite scale $u$ ($B,\log M$ small).
+
+\emph{Step 1 (Coset locus via monodromy).} Under~\eqref{eq:div-rel} with $\log M$ and $R(P)$ small, let $q$ be the gap representative of Theorem~\ref{thm:zp-gap} (which pins $P$ and all $\gamma_\nu$), let $X,Y$ be the exact low loci of the base and frame at $q$, and let $Z=\overline{[4]X}^{\mathrm{Zar}}\subseteq G$. Equation~\eqref{eq:log-rel} is low and hence holds identically on $Y$. Every loop $\eta$ on $X^{\mathrm{sm}}$ shifts the moving path by the cycle $\eta$ while fixing all cycles and generator paths; the resulting unipotent shear lies in $\Lie(M_X)$ (since monodromy lies in $M_X$ by~\cite[Lemma~6.3]{OpenAIZP2026}). By~\cite[Theorem~7.6(ii)]{OpenAIZP2026}, there exists $v\in T_qY$ with $d\Phi_q(v)$ equal to this shear. Differentiating~\eqref{eq:log-rel} along $v$ gives $d\ell_P(dP(v))=-\lambda(\eta)$, so $T_P Z$ contains the $\C$-span of all loop periods of $X^{\mathrm{sm}}$. Because iterated difference sums of $[4](X^{\mathrm{sm}})$ stabilize at the connected subgroup $H=\langle Z-Z\rangle$ and dominate $H$ (sending $\pi_1$ onto a finite-index subgroup of $H_1(H,\Z)$, which spans $\Lie(H)$ over $\C$), we get $\dim Z=\dim X\ge\dim H$, forcing $Z=P+H$.
+
+\emph{Step 2 (Degree and lattice bounds for subgroups).} For any connected subgroup $H\subseteq G$ of degree $\le D$, projection and B\'ezout bound $\deg T_H$, $\deg A_H$, and $\#\pi_0(T\cap H)$ polynomially in $D$. On $\Gm^t$, maximal minors of a basis of $H_1(T_H,\Z)$ count generic projection fibers (bounded by $\deg T_H$); on $A$, K\"ahler integration bounds covolume by $\deg A_H$; Minkowski reduction yields a basis of $H_1(H,\Z)$ with coordinates $(2+D)^{O(1)}$. Moreover, for a polynomial choice $m=(2+D)^{O(1)}$, any degree-$\le D$ polynomial vanishing on $H[m]$ vanishes on $H$ (otherwise $J=\bigcap_{a\in H[m]}(W+a)$ has stabilizer identity component $S\subsetneq H$, giving too many components by B\'ezout). When $D$ is small, $G[m]$ is low by doubling and~\cite[Lemma~7.2]{OpenAIZP2026}, so interpolation makes $H$ low. For any maximal coset $P+H\subseteq V$, $H$ is the identity component of the stabilizer of a component of $\bigcap_{h\in H}(V-h)$, bounding $\deg H$ polynomially in $\deg V$ and making $H$ and $V_H=\{x\in G:x+H\subseteq V\}$ low when $V$ is low.
+
+\emph{Step 3 (Small integer witness on a moderate coset).} Let $Z=P+J$ be the low coset from Step~1, and form the quotient variation of mixed Hodge structure $E=(\bigoplus_{i=0}^h E_i)/\{(w_i)\in W^{h+1}:\sum w_i\in W_J\}$ on $X^{\mathrm{sm}}$, where $W=H_1(G,\Q)$, $W_J=H_1(J,\Q)$, and $E_i$ is the relative homology of slot $i$. A rational vector $(b_0,\dots,b_h;w)$ in $E$ has Hodge type $(0,0)$ iff $\sum b_i\ell_i+\lambda(w)\in\Lie(J)$, which holds along $X^{\mathrm{sm}}$ for $(N,-a_1,\dots,-a_h;-m)$ because the quotient logarithm modulo $\Lie(J)$ varies discretely. Hence this vector is fixed by $M_X$. By~\cite[Theorem~7.6(i)]{OpenAIZP2026}, the tensor constructions detecting $M_X$ have small rational Hodge-vector bases, so $\Lie(M_X)$ has a small rational matrix basis; annihilation by $\Lie(M_X)$ on $E$ (using the small basis of $W_J$ from Step~2) yields a bounded-size integer linear system in $(b,w)$ with small coefficients having the solution $(N,-a_1,\dots,-a_h;-m)$. Reducing free variables modulo a pivot minor determinant (fixing $b_0=1$ if $N=1$, or adding a small kernel vector to restore $b_0>0$) yields a \emph{small} integer solution $(N',-a'_1,\dots,-a'_h;-w')$, giving $[N']P-\sum[a'_i]\gamma_i\in J$. Since $[N']J=J$, translating $P$ within $Z=P+J$ gives a small witness $P'\in Z$.
+
+\emph{Step 4 (Removing large radial coordinates and conclusion).} Drop the bound on $R(P)$ and let $U$ be low containing $P$. On a compact chart over $A$ with fiber coordinates $z\in(\C^*)^t$, let $I$ be the saturation of the small-integer rows $m$ with $|m\cdot\log|z||$ small; $I$ has a small integer basis defining a surjective monomial quotient $\rho:G\to G'=A\times\Gm^{\rk I}$ with connected kernel and small $R(P')$ ($P'=\rho(P)$). Grouping each defining equation $F=\sum_j z^{m_j}F_j(P')$ by cosets of $I$, Theorem~\ref{thm:zp-gap} ensures every nonzero $F_j(P')$ has moderate inverse, so the distinct log-moduli of $z^{m_j}$ prevent cancellation and force every $F_j(P')=0$. Applying Steps~1 and~3 to $P'$ yields a coset $Z'\subseteq G'$ through $P'$ with $\rho^{-1}(Z')\subseteq U$ and a small witness on $Z'$, which lifts to $\rho^{-1}(Z')$ by surjectivity of $[N']$ on $\ker\rho$.
+
+Finally, if Theorem~\ref{thm:zp-ml} failed for every exponent $j$, pick counterexample maximal cosets $C=P+H\subseteq V$ minimizing $M$ in~\eqref{eq:div-rel} with $M>B^j$, and pass to an ultrapower at scale $u=M$. Then $B,\log M$ are small, $U=V_H$ is low by Step~2, and Step~4 produces a coset through $P$ inside $V_H$ (hence inside $C$ by maximality) carrying a small integer witness, contradicting minimality of $M=u$.
+\end{proof}
+
+% ==============================================================================
+\section{Polynomial-Time Skolem, Semisimple Incidence, and the Positivity Threshold}\label{sec:skolem-positivity}
+% ==============================================================================
+
+This section proves Theorems~\ref{thm:G} and~\ref{thm:H} from Theorems~\ref{thm:D}, \ref{thm:zp-gap}, and~\ref{thm:zp-ml} (assuming~\cite[Theorem~7.6(i)--(ii), setting~U]{OpenAIZP2026}). All complexity statements fix the order/dimension bound and input algebraic degree bound; $B\ge 2$ denotes an upper bound on the binary input length, and heights are logarithmic.
+
+\subsection{Frozen Equations, Polynomial-Time Skolem, and Semisimple Incidence (Theorem~\ref{thm:G})}\label{sec:skolem-proof}
+
+\begin{lemma}[Frozen-equation bound]\label{lem:frozen}
+Fix $d\ge 1$. Let $F(X,T)$ be a Laurent polynomial in $X\in\Gm^d$ and polynomial in $T$, and let $\alpha\in\Gm^d(\Abar)$, with total budget (degrees in $X^{\pm 1},T$, coefficient/coordinate logarithmic heights, common field degree) at most $B\ge 2$. Write $F(\alpha^n,n)=\sum_j c_j(n)\beta_j^n$ with $\beta_j$ monomials in $\alpha$, and partition the indices into equivalence classes where $\beta_j/\beta_k$ is a root of unity. Then there exists $C'=C'(d)$ such that at every $n\in\N$ with $F(\alpha^n,n)=0$, either $n\le B^{C'}$ or every root-of-unity class sum vanishes separately.
+\end{lemma}
+\begin{proof}
+Freeze $T=n$ in $F(X,n)=0$. This Laurent equation on $\Gm^d$ has budget $(B+\log(2+n))^{O_d(1)}$. By Theorem~\ref{thm:zp-ml}(i) (single generator $\alpha$), the maximal coset in $\{F(X,n)=0\}$ through $\alpha^n$ contains $\alpha^m$ with $|m|\le (B+\log(2+n))^C$. If $m=n$, then $n\le B^{C'}$ for a larger constant $C'$. If $m\ne n$, the coset contains $\alpha^{n+t(m-n)}$ for all $t\in\Z$, so $\sum_j c_j(n)\beta_j^n(\beta_j^{m-n})^t=0$ for all $t\in\Z$. Vandermonde independence forces separate cancellation for each distinct value of $\beta_j^{m-n}$, which refines the root-of-unity partition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:G}(i)]
+For fixed order $D$, compute the Jordan/generalized power-sum representation $u_n=\sum_j c_j(n)\beta_j^n$ ($n\ge D$) over the splitting field $K$ (degree $\le D!$, polynomial bit cost, and heights $B^{O(1)}$). The torsion order $q$ of $K^\times$ satisfies $\varphi(q)\le D!$, hence $q\le 2(D!)^2$ is bounded by a constant. On each residue class $n\equiv a\pmod q$, group terms by torsion-ratio classes with representatives $\beta$: exact class cancellation is the univariate polynomial system $\sum_{j\text{ in group}}(\beta_j/\beta)^a c_j(n)=0$. If all vanish identically, retain the progression $n\equiv a\pmod q$ ($n\ge D$); otherwise compute their finitely many common integer zeros $n\ge D$ in binary by exact univariate factorization (of polynomial bit length). By Lemma~\ref{lem:frozen}, every remaining zero satisfies $n\le B^{C'}$ and is found by direct recurrence iteration (with polynomial bit growth over polynomially many steps). For simple nonzero roots, each $c_j$ is constant, so no large non-periodic zeros exist.
+\end{proof}
+
+\begin{lemma}[Polynomial relation lattice]\label{lem:rel-lattice}
+For fixed $s,d$ and $\gamma_1,\dots,\gamma_s\in\Gm^d(\Abar)$ of budget $\le B$, the relation lattice $L=\{n\in\Z^s:\gamma^n=1\}$ has a basis with entries bounded by $B^{O(1)}$, computable in deterministic polynomial time.
+\end{lemma}
+\begin{proof}
+This follows from Masser's classical multiplicative relation bound applied coordinatewise followed by fixed-dimensional lattice intersection (or directly from Step~3 of Theorem~\ref{thm:zp-ml} with $J=\{1\}$, which bounds a basis of $L$ by $B^{O(1)}$). Enumerating all integer tuples within $B^{O(1)}$, testing $\gamma^n=1$, and computing the Hermite normal form yields a basis in polynomial time.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:G}(ii)]
+Simultaneously diagonalize the commuting semisimple matrices $A_1,\dots,A_s$ over a bounded-degree number field $K$ in polynomial time. Split into $2^s$ branches specifying which $n_i=0$ and which $n_i>0$: on each branch, eigenlines killed by a zero eigenvalue with $n_i>0$ drop out, and surviving eigenlines evolve as torus monomials $\gamma^n\in\Gm^d(K)$. Each polynomial equality becomes a closed subvariety $V\subseteq\Gm^d$ of budget $B^{O(1)}$.
+
+For each atomic equation $V$, enumerate all $n_0\in\Z^s$ with $\|n_0\|_\infty\le B^C$ (Theorem~\ref{thm:zp-ml}(i)) and all connected subtori $J\subseteq\Gm^d$ parametrized by small integer matrices of entry bound $B^{O(1)}$ (Theorem~\ref{thm:zp-ml}(iii)). Test $\gamma^{n_0}J\subseteq V$ by Laurent substitution and coefficient comparison; for every success, compute the defining characters of $J$ (integral kernel of the transposed parametrization) and apply Lemma~\ref{lem:rel-lattice} to obtain $L_J=\{n\in\Z^s:\gamma^n\in J\}$, retaining $n_0+L_J$. By Theorem~\ref{thm:zp-ml}(i), this union equals $\{n\in\Z^s:\gamma^n\in V\}$ exactly.
+
+Let $q$ be the torsion order of $K^\times$ (bounded by a constant). For every $J$, $q((\Q L_J)\cap\Z^s)\subseteq L_J$, since every defining character maps $(\Q L_J)\cap\Z^s$ into roots of unity in $K$. Thus on each residue class of $n\bmod q$, membership in $n_0+L_J$ reduces to a constant test plus the rational affine condition $n-n_0\in\Q L_J$. Forming the fixed-dimensional arrangement of all these affine subspaces, the branch sign constraints, and the input rational inequalities produces polynomially many relatively open faces; keeping faces satisfying the Boolean formula, substituting the residue class mod $q$, clearing denominators, and shifting strict integer inequalities by $1$ reduces feasibility on each face to Lenstra's fixed-dimensional integer linear programming algorithm~\cite{Lenstra1983} in deterministic polynomial time.
+\end{proof}
+
+\subsection{Binary Sign Evaluation and \texorpdfstring{$\coNP$}{coNP} Membership (Theorem~\ref{thm:H}(i), (iii))}\label{sec:pos-upper}
+
+\begin{lemma}[Radial-shell separation]\label{lem:binary-sep}
+Let $\beta_1,\dots,\beta_r\in\Abar^\times$ have pairwise nontorsion ratios and let $p_1,\dots,p_r\in\Abar[T]$ have bounded degree, with common field degree bounded and heights $\le B^{O(1)}$. For $m>B^{C_0}$ (from Lemma~\ref{lem:frozen}), retain the indices $i$ with $p_i(m)\ne 0$; if nonempty and $R=\max_i|\beta_i|$, then
+\[
+  \left|\sum_i p_i(m)(\beta_i/R)^m\right|\ge\exp\!\Big(-\big(B+\log(2+m)\big)^{C_2}\Big).
+\]
+\end{lemma}
+\begin{proof}
+Set $U_0=(B+\log(2+m))^A$ large enough to bound all height/degree/log-$m$ budgets in Theorem~\ref{thm:zp-gap} for the torus point $((\beta_i/R)^m)_i$ and coefficients $p_i(m)$, and let $U_{j+1}=U_j^K$ with fixed $K>C_1+4$ (where $C_1$ is the exponent of Theorem~\ref{thm:zp-gap}). Among the $r$ quantities $t_i=m\log(R/|\beta_i|)\ge 0$ (at least one being $0$), by pigeonhole some interval $(U_j,U_{j+1}]$ ($0\le j<r$) contains no $t_i$. Retain the partial sum with $t_i\le U_j$: it is nonzero by Lemma~\ref{lem:frozen} (applied to the retained subset) and has $|\log|(\beta_i/R)^m||=t_i\le U_j$, so Theorem~\ref{thm:zp-gap} bounds its modulus from below by $\exp(-U_j^{C_1})$. All discarded terms ($t_i>U_{j+1}$) total at most $r\exp(U_0^2-U_{j+1})<\frac12\exp(-U_j^{C_1})$, proving the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:H}(i)]
+For $n\ge D$, decompose $u_{qm+l}=\sum_i p_{il}(m)\beta_i^m$ ($0\le l<q$) into nontorsion-ratio bases as in Theorem~\ref{thm:G}(i) (polynomial time in fixed order/degree). Handle $m\le B^{C_0}$ and $n<D$ by direct iteration. For $m>B^{C_0}$, evaluate $p_{il}(m)$ exactly to discard zero terms; if none remain, output $0$. Otherwise compute the normalized sum $\sum_i p_{il}(m)(\beta_i/R)^m$ by repeated squaring to accuracy strictly less than half the lower bound of Lemma~\ref{lem:binary-sep}: since all partial powers have modulus $\le 1$, $O(\log(2+m))$ guard bits for squaring plus $(B+\log(2+m))^{O(1)}$ bits for coefficients suffice, reading the exact sign in time polynomial in $B+\log(2+n)$.
+\end{proof}
+
+\begin{lemma}[Uniform torus return bound]\label{lem:torus-return}
+Let $\xi=(\xi_1,\dots,\xi_r)\in\T^r$ be an algebraic tuple of fixed length $r$, bounded common degree, and heights $\le B^{O(1)}$, and let $H=\overline{\{\xi^m:m\in\Z\}}$. Given $\eta\in H$ and $0<\delta<1/4$ with $\log(1/\delta)\le B^{O(1)}$, every block of $\lceil\exp(B^C)\rceil$ consecutive powers $\xi^m$ contains a point at $\R/\Z$-sup-distance $<\delta$ from $\eta$.
+\end{lemma}
+\begin{proof}
+Put $f(x)=\max(0,1-\dist(x,\eta)/\delta)$ on $\T^r$. Covering $H$ by $O_r(\delta^{-r})$ translates of $\delta/3$-balls shows $\int_H f\,d\mu\gg_r\delta^r$ for normalized Haar measure $\mu$ on $H$. Convolving $f$ with the product Fej\'er kernel of degree $L$ yields a trigonometric polynomial $F$ of coordinatewise degree $\le L$, Fourier coefficients of modulus $\le 1$, and $\|F-f\|_\infty\ll_r\delta^{-1}\log(2L)/L$; choosing $L=\lceil\delta^{-O_r(1)}\rceil$ makes $\|F-f\|_\infty<\frac14\int_H f\,d\mu$. For each character $k\in[-L,L]^r$, if $\xi^k=1$ its block average equals its integral $1$; if $\xi^k\ne 1$, its block average over $N$ consecutive indices has modulus $\le 2/(N|1-\xi^k|)$, where Theorem~\ref{thm:zp-gap} (with $R=0$, $\log(2+L)\le B^{O(1)}$) gives $|1-\xi^k|\ge\exp(-B^{O(1)})$. Summing over $(2L+1)^r$ characters makes the error $<\frac14\int_H f\,d\mu$ for $N=\lceil\exp(B^C)\rceil$, forcing a positive value of $f$ in the block.
+\end{proof}
+
+\begin{lemma}[Exponential cutoff for the first negative term]\label{lem:neg-cutoff}
+For every real algebraic linear recurrence of fixed order $D$ and bounded algebraic degree with either simple roots or order $D\le 5$ (allowing multiplicities) or arbitrary order with at most one simple nonreal conjugate pair: if $u_n<0$ for some $n\in\N$, then $u_n<0$ holds for some $n\le\exp(B^C)$ (and likewise for $u_n\le 0$).
+\end{lemma}
+\begin{proof}
+Work on each residue class $n=qm+l$ ($q$ twice the lcm of torsion-ratio orders, so real powers of nonreal roots become positive real): $u_{qm+l}=\sum_i p_i(m)\beta_i^m$ with pairwise nontorsion ratios. Let $R=\max_i|\beta_i|$ and $k=\max_{|\beta_i|=R}\deg p_i$. Dividing by $m^k R^m$ gives $g(\xi^m)+E_m$, where $g(z)=\Re\sum_{j=1}^r b_j z_j$ collects the degree-$k$ dominant terms ($\xi_j=\beta_j/R\in\T$) and $|E_m|\le m^{D-1}\exp(B^A-m\exp(-B^A))$ (when $k=0$) or $|E_m|\le m^{D-1}\exp(B^A-m\exp(-B^A))+\exp(B^A)/m$ (when $k\ge 1$).
+
+By Lemma~\ref{lem:rel-lattice}, $H=\overline{\{\xi^m\}}$ is cut out in $\T^r$ by $z^v=1$ for generators of size $B^{O(1)}$, giving a polynomial-size real algebraic description. By Renegar's fixed-dimensional quantifier elimination~\cite{Renegar1992}, if $\min_H g<0$, then $\min_H g\le -\exp(-B^{O(1)})$, so $g\le\frac12\min_H g$ on a ball of radius $\exp(-B^{O(1)})$; starting past $m=\lceil\exp(B^{A'})\rceil$ (where $|E_m|<\frac14|\min_H g|$) and applying Lemma~\ref{lem:torus-return} produces a negative term within $\exp(B^{O(1)})$ steps.
+
+If $\min_H g\ge 0$:
+\begin{itemize}
+\item When $k=0$ (which covers all simple recurrences), Lemma~\ref{lem:frozen} and Lemma~\ref{lem:binary-sep} give $g(\xi^m)\ge\exp(-(B+\log(2+m))^{C_2})$ for $m>B^{C_0}$, which strictly dominates $|E_m|$ for all $m>\exp(B^{A''})$.
+\item When $k\ge 1$ and either $D\le 5$ or there is at most one simple nonreal pair, the degree-$k$ dominant sum cannot contain \emph{both} a real root and a nonreal conjugate pair (which would require $2(k+1)+(k+1)\ge 6$ units in $\sum(1+\deg p_i)$ for $D\le 5$, or multiplicity $\ge 2$ on a nonreal pair). Hence either the leading sum is a single positive real constant $b_0\ge\exp(-B^{O(1)})$ (fixing the sign past $\exp(B^{O(1)})$), or every $\xi_j\ne 1$, in which case $\int_H g\,d\mu=0$ and $g\not\equiv 0$ on $H$, contradicting $\min_H g\ge 0$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:H}(iii)]
+By Lemma~\ref{lem:neg-cutoff}, any violating index $n$ with $u_n<0$ (or $u_n\le 0$) for a simple recurrence of fixed order $d$ has polynomial bit length $O(B^C)$ and is certified in deterministic polynomial time by Theorem~\ref{thm:H}(i), placing both Positivity and Strict Positivity in $\coNP$. Together with Theorem~\ref{thm:D}(i), this establishes $\coNP$-completeness for every fixed $d\ge 6$ and for $s\ge 7$-state doubly stochastic chains.
+\end{proof}
+
+\subsection{Polynomial-Time Positivity Through Order Five and One Simple Pair (Theorem~\ref{thm:H}(ii))}\label{sec:pos-order5}
+
+\begin{proof}[Proof of Theorem~\ref{thm:H}(ii)]
+Work on each residue class $u_{qm+l}=\sum_i p_i(m)\beta_i^m$ with $\sum_i(1+\deg p_i)\le 5$ (or arbitrary fixed order with at most one simple nonreal conjugate pair). Check $m\le B^{C_0}$ directly, compute all exact nonnegative integer roots of the individual $p_i(m)$ in polynomial time, and check their signs via Theorem~\ref{thm:H}(i); as in Theorem~\ref{thm:G}(i), this already decides whether any zero term exists (handling Strict Positivity alongside Positivity). It remains to search for a negative term at unexamined indices $m$ where all $p_i(m)\ne 0$.
+
+By Lemma~\ref{lem:neg-cutoff}, cover the remaining indices by polynomially many dyadic blocks $[M,2M]$ ($M\ge 8$, $\log M\le B^{O(1)}$). Put $R=\max_i|\beta_i|$ and $\ell_i=\log(R/|\beta_i|)\ge 0$. By Lemma~\ref{lem:binary-sep} and height bounds, fix an integer $T=B^{C_1}$ so that $|u_{qm+l}/R^m|\ge e^{-T/10}$ at every unexamined integer $m\in[M,2M]$ and $\sum_i|p_i(m)|\le e^{T/10}$ on $[M/2,3M]$. Approximate each $M\ell_i$ to error $\le 1$ and discard terms whose approximation exceeds $3T$ (keeping conjugate pairs together); their total contribution on $[M/2,3M]$ is $<e^{-T}$. On retained terms, $M\ell_i\le 4T$. Partition $[M,2M]$ into $T$ rational subintervals of length $M/T$.
+
+For each retained nonreal conjugate pair, introduce one real variable $k_j$ and phase $\theta_j=\arg\beta_j$, forming the lifted real exponential polynomial
+\[
+  f(m,k)=\sum_{\text{real }i}p_i(m)e^{-\ell_i m}+\sum_{\text{pairs }j}2\Re\!\Big(p_j(m)\exp\big(-\ell_j m+i(\theta_j m-2\pi k_j)\big)\Big).
+\]
+At integer inputs $(m,k)$, $f(m,k)$ equals the retained normalized sum. For order $\le 5$, counting complex translation rank over each term gives $\trank f\le\sum(1+\deg p_i)\le 5$. Choose rationals $t_j$ with $|t_j-\theta_j/(2\pi)|<1/(10M)$ and define the rational polytope $Q$ by the selected time subinterval together with $|t_j m-k_j|\le 1$; every integer $m$ in the subinterval has an integer lift in $Q$, all frequencies satisfy~\eqref{eq:freq-bound} with an absolute constant $L$ (variation of $\ell_i m$ is $\le 4$ and of $\theta_j m-2\pi k_j$ is $\le 5\pi$), and $Q^+$ ($\tau=1/4$) stays inside $[M/2,3M]$.
+
+On $Q^+$, truncate the exponential power series after $O(T+1)$ terms with dyadic parameter approximations to $O(T+\log M+B^{O(1)})$ bits to compute in polynomial time a rational polynomial $p_0$ of degree $O(T)$ satisfying $|p_0-f|<2^{-T-2}$ on $Q^+$. Set $p=p_0+2^{-T}$ and invoke Theorem~\ref{thm:rank5-lattice} on $(Q,p)$:
+\begin{itemize}
+\item On $Q$, $p<0\implies f<-2^{-T-1}$; hence any \textup{yes} answer certifies an integer point in $Q^+$ with $f<-c'2^{-T-1}<-e^{-T}$ (for large $T$), so restoring the discarded terms preserves strict negativity at an actual integer index $m\ge M/2>0$.
+\item Conversely, at any unexamined negative integer index $m$ in the subinterval, $p\le -e^{-T/10}+e^{-T}+2^{-T-2}+2^{-T}<0$ at its integer lift in $Q$, guaranteeing \textup{yes}.
+\end{itemize}
+There are polynomially many blocks, subintervals, and calls to Theorem~\ref{thm:rank5-lattice}, placing order-$\le 5$ Positivity and Strict Positivity in $\Ptime$.
+
+For arbitrary fixed order with at most one simple nonreal conjugate pair, there is at most one lifted variable $k_1$ (total dimension $\le 2$). The sole geometric ingredient used by Theorem~\ref{thm:rank5-lattice} is Lemma~\ref{lem:rank5-ball}(ii). In dimension $1$, nonzero analytic limits have isolated zeros. In dimension $2$, dividing by the exponential growth of the simple conjugate pair (a bounded positive factor on $[-2,2]^2$ by~\eqref{eq:freq-bound}) writes each normalized affine-rescaled function as $A_j(x_j)+b_j\cos(y_j+c_j)$, where $x_j,y_j$ are affine forms. Differentiating along a unit vector $v_j$ annihilating $x_j$ (passing to $v_j\to v$) gives $d_j\sin(a_j\cdot z+c_j)$ with bounded $a_j\to a$. If the derivative limit vanishes, the limit $f$ depends on one linear coordinate, so connected zero sets lie on a line; if $a\ne 0$, the limit derivative is a nonzero scalar multiple of $\sin(a\cdot z+c)$; if $a=0$, every second partial vanishes in the limit so the limit derivative is nonzero affine. In all cases, the zero set of $\partial_v f$ (which contains every zero of $f$ in an open region of nonnegativity) is a locally finite union of parallel lines, so no connected zero set spans $\R^2$, preserving Lemma~\ref{lem:rank5-ball}(ii) and Theorem~\ref{thm:rank5-lattice}.
+
+Finally, for a rational column-stochastic matrix $P$ on at most $6$ states and stationary column $\pi$, the difference $e_j-\pi$ lies in the $P$-invariant hyperplane $\ker(\1^\top)$ of dimension $\le 5$, so $e_i^\top P^n(e_j-\pi)=(P^n)_{ij}-\pi_i$ is a linear recurrence of order $\le 5$ (or zero), decided in $\Ptime$.
+\end{proof}
+
+% ==============================================================================
+\section{Codimension Criterion for Continuous Linear Reachability}\label{sec:continuous-flow}
+% ==============================================================================
+
+This section proves Theorem~\ref{thm:I}: part~(i) unconditionally, and part~(ii) conditionally on OpenAI's Schanuel theorem~\cite[Theorem~1.1]{OpenAISchanuel2026} and effective Zilber--Pink comparison theorem~\cite[Theorem~7.6(ii), setting~U]{OpenAIZP2026} (with no setting-R input).
+
+Let $A$ be a real algebraic matrix diagonalizable over $\C$. Passing to a $\Q$-linearly independent real algebraic basis $\omega_1,\dots,\omega_d$ of the imaginary parts of eigenvalues (clearing rational denominators) and listing the real parts $\rho_1,\dots,\rho_m$, set
+\[
+  z(t)=(e^{i\omega_1 t},\dots,e^{i\omega_d t})\in\T^d,\qquad r(t)=(e^{\rho_1 t},\dots,e^{\rho_m t})\in\R_{>0}^m.
+\]
+By real quantifier elimination (eliminating initial states if needed), any semialgebraic reachability condition on $e^{tA}$ takes the form $z(t)\in Y_t:=\{z\in\T^d:(z,r(t))\in Y\}$ for a semialgebraic set $Y\subset\T^d\times\R_{>0}^m$ over $\Abar\cap\R$. Define the limiting target $L=\bigcap_{T>0}\overline{\bigcup_{t>T}Y_t}\subset\T^d$.
+
+\subsection{Unconditional Geometric Half (Proof of Theorem~\ref{thm:I}(i))}\label{sec:flow-geom}
+
+\begin{lemma}[Effective limiting target and exponential approach]\label{lem:flow-limit}
+The set $L\subset\T^d$ is effectively semialgebraic over $\Abar\cap\R$. If $L=\varnothing$, a time $T$ after which $Y_t=\varnothing$ is computable. If $L\ne\varnothing$, there exist computable rational $a,T>0$ such that
+\begin{equation}\label{eq:flow-exp}
+  Y_t\subset\big\{z\in\T^d:\dist(z,L)<e^{-at}\big\}\qquad (t>T).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For fixed $(z,\eps)\in\T^d\times\R_{>0}$, apply real quantifier elimination over the formal parameters $r=(r_1,\dots,r_m)$ to the predicate $\exists w\in Y_r,\,\dist(w,z)<\eps$. Substituting $r=r(t)$ turns every resulting polynomial in $(z,\eps,r)$ into an exponential sum $\sum p_i(z,\eps)e^{b_i t}$ with distinct ordered algebraic exponents $b_i$. Its eventual sign as $t\to+\infty$ is the sign of the first nonzero $p_i(z,\eps)$ in descending order of $b_i$ (or zero), so arbitrarily late truth equals eventual truth. Quantifying $\forall\eps>0$ and eliminating $\eps$ computes $L$ as a semialgebraic set. If $L=\varnothing$, compactness forces eventual emptiness of $Y_t$, and comparing leading exponential terms yields a computable cutoff $T$.
+
+When $L\ne\varnothing$, eliminate the real variables in $\exists z\in Y_t,\,\dist(z,L)\ge u$ (with $r,u$ as parameters). Each test polynomial becomes $\sum c_{ij}e^{b_i t}u^j$ with algebraic constants $c_{ij}$. By compactness, this predicate is eventually false as $t\to+\infty$ for every sufficiently small fixed $u>0$, where the sign of each sum is governed by largest $b_i$ and then smallest $j$ with $c_{ij}\ne 0$. Choose a positive rational $a$ small enough that ordering terms by $b_i-aj$ gives the exact same strict lexicographic order on every test polynomial; substituting $u=e^{-at}$ then gives the identical eventual sign pattern, and effective dominance thresholds for distinct algebraic rates yield $T$ in~\eqref{eq:flow-exp}.
+\end{proof}
+
+\begin{lemma}[Recurrent hits in codimension at most one]\label{lem:flow-hit}
+If $L\ne\varnothing$ and $\dim L\ge d-1$, there exists a nonempty open set of phases $W\subset\T^d$ such that every sufficiently late visit of $z(t)$ to $W$ produces a hit $z(t')\in Y_{t'}$ within a bounded additional time; consequently hits occur at arbitrarily late times with bounded gaps.
+\end{lemma}
+\begin{proof}
+For $d=0$, $Y_t$ is eventually nonempty by the eventual-truth rule. Assume $d\ge 1$ and let $X_\omega$ be the constant angular velocity vector field $(\omega_1,\dots,\omega_d)$ on $\T^d$. We claim $L$ contains a smooth relatively open patch transverse to $X_\omega$: if $\dim L=d$ this is immediate; if $\dim L=d-1$ and $X_\omega$ were tangent to a smooth hypersurface patch $S\subset L$, then an orbit segment of $z(t)$ would lie in $S$, so a nonzero Laurent polynomial vanishing on $S$ (by semialgebraic dimension, using $z_j^{-1}=\bar{z}_j$) would vanish along the entire orbit by real analyticity, hence on all of $\T^d$ by density of the irrational flow, contradiction.
+
+Choose a local flow box $(x,y)\in U\times(-2b,2b)$ ($x$ transverse of dimension $d-1$, $y$ time along $X_\omega$) definable in the o-minimal structure $\R_{\mathrm{an},\exp}$ so that $L\cap(U\times(-b,b))$ projects onto $U$. Apply o-minimal cylindrical cell decomposition in the variable order $(x,t,y)$ to the definable relation $\{(x,t,y)\in U\times\R_{>0}\times(-b,b):(x,y)\in Y_t\}$. Pick an interior point of an open base cell: by the definition of $L$, arbitrarily nearby $x$ appear in the projection for arbitrarily large $t$, while all finite $t$-section graphs are locally bounded at this interior point, so the upper unbounded $t$-band belongs to the projection. Taking a smaller open base $U'$ with compact closure inside the cell and selecting a section or band midpoint yields a continuous function $y=y(x,t)\in(-b,b)$ defined for all $x\in U'$ and all $t\ge T_1$ with $(x,y(x,t))\in Y_t$.
+
+Now whenever the flow $z(t)$ visits $W:=U'\times(-2b,-b)$ at a time $t_0\ge T_1$, as $s$ increases from $0$ to $3b$ the transverse coordinate $x\in U'$ stays fixed while the longitudinal coordinate increases from $y_0<-b$ to $y_0+3b>b$; thus the continuous difference $(y_0+s)-y(x,t_0+s)$ changes sign on $[0,3b]$, yielding a hit $z(t_0+s)\in Y_{t_0+s}$ by the intermediate value theorem. Finally, since $\omega_1,\dots,\omega_d$ are $\Q$-linearly independent, negative-time translates of $W$ cover the compact torus $\T^d$, so a finite subcover guarantees visits to $W$ (and hence hits) with uniformly bounded gaps.
+\end{proof}
+
+Lemmas~\ref{lem:flow-limit} and~\ref{lem:flow-hit} establish Theorem~\ref{thm:I}(i) unconditionally.
+
+\subsection{Setting-U Codimension-Two Exclusion (Proof of Theorem~\ref{thm:I}(ii))}\label{sec:flow-excl}
+
+\begin{lemma}[Arithmetic exclusion in codimension two]\label{lem:flow-exclude}
+Assume OpenAI's Schanuel theorem~\cite[Theorem~1.1]{OpenAISchanuel2026} and effective Zilber--Pink comparison theorem~\cite[Theorem~7.6(ii), setting~U]{OpenAIZP2026}. For every nonempty semialgebraic set $Z\subset\T^d$ over $\Abar\cap\R$ with $\dim Z\le d-2$, there exists an integer $C\ge 1$ such that
+\begin{equation}\label{eq:flow-lower}
+  \dist(z(t),Z)>\exp\!\big(-(2+\log t)^C\big)\qquad (t\ge 1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $W\subset(\C^*)^d$ be the complex Zariski closure of $Z$ (using $z_j=x_j+iy_j$, $z_j^{-1}=x_j-iy_j$); then $W$ is defined over $\Abar$ and satisfies $\dim_\C W\le d-2$. For every nonzero $s\in\C$, we claim $(e^{i\omega_1 s},\dots,e^{i\omega_d s})\notin W$: because $\omega_1,\dots,\omega_d$ are $\Q$-linearly independent, so are $i\omega_1 s,\dots,i\omega_d s$, whence OpenAI's Schanuel theorem~\cite[Theorem~1.1]{OpenAISchanuel2026} gives
+\[
+  \operatorname{trdeg}_\Q\Q\big(i\omega_1 s,\dots,i\omega_d s,e^{i\omega_1 s},\dots,e^{i\omega_d s}\big)\ge d,
+\]
+whereas membership $(e^{i\omega_j s})_j\in W$ bounds the transcendence degree above by $\dim_\C W+1\le (d-2)+1=d-1$, contradiction.
+
+Suppose now that~\eqref{eq:flow-lower} fails for every positive integer $k$. Pick counterexamples $t_k\ge 1$ with $\dist(z(t_k),Z)\le\exp(-(2+\log t_k)^k)$, and pass to a nonprincipal ultrapower at infinite scale $u=(2+\log t)^k$ (precision exponent $g=0$ in~\cite[Theorem~7.6(ii), setting~U]{OpenAIZP2026}). Then $\log(2+t)=u^{1/k}=u^{o(1)}$ is small, so $t$ itself is moderate ($\log^+|t|=u^{o(1)}$). Because the fixed defining polynomials of $W$ are uniformly Lipschitz on the compact torus $\T^d$, their values at $z(t)$ are $O(e^{-u})$, hence negligible.
+
+Consider the direct sum of $d$ copies of the Kummer path system on $\Gm$ with Tate line $\tau=2\pi i$~\cite[\S10.1]{OpenAIZP2026}, pulled back to the fourth-power level cover $s_j^4=y_j$ at $s_j=e^{i\omega_j t/4}$, using fixed marked angular sectors and compactification $(\mathbb{P}^1)^d$ with continued path logarithms $\ell_j$ of $s_j^4=e^{i\omega_j t}$. Since every $|s_j|=1$ is strictly bounded away from $0$ and $\infty$, all affine base coordinates, inverse boundary coordinates, and marked comparison entries (as well as $\tau=2\pi i$ and $\ell_j$, which have $\Re\ell_j=0$ and bounded $\Im\ell_j$) are bounded, hence moderate. Adjoin $t$ as a single free coordinate (moderate, as shown above). We have the exact linear equations
+\begin{equation}\label{eq:flow-kummer}
+  i\omega_j t=\ell_j+k_j\tau\qquad (1\le j\le d),
+\end{equation}
+where $k_j\in\Z$ satisfy $|k_j|=O_\omega(1+t)$, so their logarithmic heights $\log(2+|k_j|)=O(\log(2+t))=u^{o(1)}$ are small! Thus every equation in~\eqref{eq:flow-kummer}, together with the fixed defining equations of $W$ in $z_j=s_j^4$, is low.
+
+Applying~\cite[Theorem~7.6(ii), last sentence, setting~U]{OpenAIZP2026} produces a gap representative on the comparison graph with the same residue: equations~\eqref{eq:flow-kummer} (with the identical integers $k_j$) and the defining equations of $W$ hold \emph{exactly} at the representative $(s'_j,\ell'_j,t')$. Because $\ell'_j$ is a genuine logarithm of $z'_j=(s'_j)^4$ and $\tau=2\pi i$ is unchanged, exponentiating~\eqref{eq:flow-kummer} gives $z'_j=e^{i\omega_j t'}$ for all $1\le j\le d$. Moreover, $|t'-t|$ is negligible while $t\ge 1$, so $t'\ne 0$ (not necessarily real). Thus $(e^{i\omega_j t'})_j\in W$ with $t'\ne 0$, contradicting the Schanuel exclusion transferred internally to the ultrapower.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:I}(ii)]
+Given $A$ and $Y$, compute $L\subset\T^d$ and $\dim L$ effectively by Lemma~\ref{lem:flow-limit} and standard real algebraic dimension computation. If $L=\varnothing$, hits are bounded by Lemma~\ref{lem:flow-limit}. If $\dim L\ge d-1$, hits are unbounded (with bounded gaps) by Lemma~\ref{lem:flow-hit}. If $L\ne\varnothing$ and $\dim L\le d-2$, comparing~\eqref{eq:flow-exp} and~\eqref{eq:flow-lower} (with $Z=L$) shows that for all sufficiently large $t$ we have $at>(2+\log t)^C$, so $e^{-at}<\exp(-(2+\log t)^C)$ and $z(t)\notin Y_t$. Thus hits are unbounded if and only if $L\ne\varnothing$ and $\dim L\ge d-1$, which is effectively decidable without computing $C$.
+\end{proof}
+
+% ==============================================================================
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BacikOuaknineWorrell2025}
+F.~Bacik, J.~Ouaknine, and J.~Worrell,
+\emph{On the complexity of the Skolem problem at low orders},
+arXiv:2507.11234, 2025.
+
+\bibitem{BacikVaronka2026}
+F.~Bacik and A.~Varonka,
+\emph{On the subspace orbit problem and the simultaneous Skolem problem},
+arXiv:2601.18349, 2026.
+
+\bibitem{Baker1975}
+A.~Baker,
+\emph{Transcendental Number Theory},
+Cambridge University Press, Cambridge, 1975.
+
+\bibitem{BakerWustholz1993}
+A.~Baker and G.~W\"ustholz,
+\emph{Logarithmic forms and group varieties},
+J.~Reine Angew.\ Math.\ \textbf{442} (1993), 19--62.
+
+\bibitem{BasuPollackRoy2006}
+S.~Basu, R.~Pollack, and M.-F.~Roy,
+\emph{Algorithms in Real Algebraic Geometry},
+2nd ed., Algorithms and Computation in Mathematics, vol.~10, Springer, Berlin, 2006.
+
+\bibitem{Bell2019}
+P.~C.~Bell,
+\emph{Polynomially ambiguous probabilistic automata on restricted languages},
+arXiv:1902.09407, 2019.
+
+\bibitem{BLNOW2023}
+Y.~Bilu, F.~Luca, J.~Nieuwveld, J.~Ouaknine, and J.~Worrell,
+\emph{Skolem meets Schanuel},
+in \emph{48th International Symposium on Mathematical Foundations of Computer Science (MFCS 2023)},
+LIPIcs \textbf{272}, Schloss Dagstuhl, 2023, pp.~20:1--20:15.
+
+\bibitem{Buchi1960}
+J.~R.~B\"uchi,
+\emph{Weak second-order arithmetic and finite automata},
+Z.~Math.\ Logik Grundlagen Math.\ \textbf{6} (1960), 66--92.
+
+\bibitem{ChonevOuaknineWorrell2015}
+V.~Chonev, J.~Ouaknine, and J.~Worrell,
+\emph{On the Skolem problem for continuous linear dynamical systems},
+arXiv:1506.00695, 2015.
+
+\bibitem{Cobham1969}
+A.~Cobham,
+\emph{On the base-dependence of sets of numbers recognizable by finite automata},
+Math.\ Systems Theory \textbf{3} (1969), 186--192.
+
+\bibitem{HieronymiSchulz2022}
+P.~Hieronymi and C.~Schulz,
+\emph{A strong version of Cobham's theorem},
+in \emph{30th EACSL Annual Conference on Computer Science Logic (CSL 2022)},
+LIPIcs \textbf{216}, Schloss Dagstuhl, 2022, pp.~25:1--25:14.
+
+\bibitem{KLNOW2024}
+T.~Karimov, F.~Luca, J.~Nieuwveld, J.~Ouaknine, and J.~Worrell,
+\emph{On the decidability of Presburger arithmetic expanded with powers},
+arXiv:2407.05191, 2024.
+
+\bibitem{Lagarias2006}
+J.~C.~Lagarias,
+\emph{Succinct certificates for solutions to binary quadratic Diophantine equations},
+arXiv:math/0611209, 2006.
+
+\bibitem{Lech1953}
+C.~Lech,
+\emph{A note on recurring series},
+Ark.\ Mat.\ \textbf{2} (1953), 417--421.
+
+\bibitem{Lenstra1983}
+H.~W.~Lenstra, Jr.,
+\emph{Integer programming with a fixed number of variables},
+Math.\ Oper.\ Res.\ \textbf{8} (1983), 538--548.
+
+\bibitem{LLL1982}
+A.~K.~Lenstra, H.~W.~Lenstra, Jr., and L.~Lov\'asz,
+\emph{Factoring polynomials with rational coefficients},
+Math.\ Ann.\ \textbf{261} (1982), 515--534.
+
+\bibitem{Mahler1935}
+K.~Mahler,
+\emph{Eine arithmetische Eigenschaft der Taylor-Koeffizienten rationaler Funktionen},
+Akad.\ Wetensch.\ Amsterdam Proc.\ \textbf{38} (1935), 50--60.
+
+\bibitem{MandersAdleman1978}
+K.~L.~Manders and L.~Adleman,
+\emph{NP-complete decision problems for binary quadratics},
+J.~Comput.\ System Sci.\ \textbf{16} (1978), 168--184.
+
+\bibitem{Matiyasevich1970}
+Yu.~V.~Matiyasevich,
+\emph{Enumerable sets are Diophantine},
+Dokl.\ Akad.\ Nauk SSSR \textbf{191} (1970), 279--282.
+
+\bibitem{MignotteShoreyTijdeman1984}
+M.~Mignotte, T.~N.~Shorey, and R.~Tijdeman,
+\emph{The distance between terms of an algebraic recurrence sequence},
+J.~Reine Angew.\ Math.\ \textbf{349} (1984), 63--76.
+
+\bibitem{Minsky1961}
+M.~L.~Minsky,
+\emph{Recursive unsolvability of Post's problem of ``Tag'' and other topics in theory of Turing machines},
+Ann.\ of Math.\ (2) \textbf{74} (1961), 437--455.
+
+\bibitem{Nieuwveld2026}
+J.~Nieuwveld,
+\emph{On existential B\"uchi arithmetic in two coprime bases},
+arXiv:2608.24410, 2026.
+
+\bibitem{OpenAISchanuel2026}
+OpenAI,
+\emph{Schanuel's conjecture},
+preprint, December~11, 2026,
+\url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}.
+
+\bibitem{OpenAISubspace2026}
+OpenAI,
+\emph{Effective Subspace theorem} (\texttt{EffectiveSubspace.lean}),
+December 2026,
+\url{https://github.com/openai/math/blob/main/history.md}.
+
+\bibitem{OpenAIZP2026}
+OpenAI,
+\emph{Effective Zilber--Pink for mixed Shimura varieties},
+preprint, December~11, 2026,
+\url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}.
+
+\bibitem{OuaknineWorrell2014SODA}
+J.~Ouaknine and J.~Worrell,
+\emph{Positivity problems for low-order linear recurrence sequences},
+in \emph{Proceedings of the Twenty-Fifth Annual ACM--SIAM Symposium on Discrete Algorithms (SODA 2014)},
+SIAM, Philadelphia, 2014, pp.~366--379.
+
+\bibitem{OuaknineWorrell2014Positivity}
+J.~Ouaknine and J.~Worrell,
+\emph{On the Positivity problem for simple linear recurrence sequences},
+in \emph{Automata, Languages, and Programming (ICALP 2014)},
+Lecture Notes in Comput.\ Sci.\ \textbf{8573}, Springer, 2014, pp.~318--329.
+
+\bibitem{OuaknineWorrell2014Ultimate}
+J.~Ouaknine and J.~Worrell,
+\emph{Ultimate positivity is decidable for simple linear recurrence sequences},
+in \emph{Automata, Languages, and Programming (ICALP 2014)},
+Lecture Notes in Comput.\ Sci.\ \textbf{8573}, Springer, 2014, pp.~330--341.
+
+\bibitem{Renegar1992}
+J.~Renegar,
+\emph{On the computational complexity and geometry of the first-order theory of the reals},
+J.~Symbolic Comput.\ \textbf{13} (1992), 255--352.
+
+\bibitem{Semenov1984}
+A.~L.~Semenov,
+\emph{Logical theories of one-place functions on the set of natural numbers},
+Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{47} (1983), 623--658;
+English transl.\ in Math.\ USSR-Izv.\ \textbf{22} (1984), 587--618.
+
+\bibitem{Skolem1934}
+Th.~Skolem,
+\emph{Ein Verfahren zur Behandlung gewisser exponentialer Gleichungen und diophantischer Gleichungen},
+in \emph{Comptes Rendus du 8e Congr\`es des Math\'ematiciens Scandinaves},
+Stockholm, 1934, pp.~163--188.
+
+\bibitem{Vahanwala2023}
+M.~Vahanwala,
+\emph{Skolem and Positivity completeness of ergodic Markov chains},
+arXiv:2305.04881, 2023.
+
+\bibitem{Vereshchagin1985}
+N.~K.~Vereshchagin,
+\emph{The problem of appearance of a zero in a linear recurrence sequence},
+Mat.\ Zametki \textbf{38} (1985), 177--189.
+
+\bibitem{Villemaire1992}
+R.~Villemaire,
+\emph{Joining $k$- and $l$-recognizable sets of natural numbers},
+in \emph{STACS 92}, Lecture Notes in Comput.\ Sci.\ \textbf{577}, Springer, 1992, pp.~83--94.
+
+\end{thebibliography}
+
+\end{document}

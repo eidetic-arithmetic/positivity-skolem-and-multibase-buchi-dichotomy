@@ -1,0 +1,59 @@
+import PositivitySkolemBuchi
+
+-- Unconditional core theorems: PowerThreshold (Theorem A)
+#print axioms PositivitySkolemBuchi.multDependent_refl
+#print axioms PositivitySkolemBuchi.multDependent_symm
+#print axioms PositivitySkolemBuchi.multDependent_trans
+#print axioms PositivitySkolemBuchi.multDependent_prime_dvd_iff
+#print axioms PositivitySkolemBuchi.multIndependent_of_coprime
+#print axioms PositivitySkolemBuchi.union_predicate_defines_pow_a
+#print axioms PositivitySkolemBuchi.pow_floor_unique
+#print axioms PositivitySkolemBuchi.greedy_four_param_decoding
+#print axioms PositivitySkolemBuchi.twoPowSeq_strictMono
+#print axioms PositivitySkolemBuchi.twoPowSeq_consecutive_bounds
+#print axioms PositivitySkolemBuchi.twoPowSeq_two_step_gap
+#print axioms PositivitySkolemBuchi.twoPowSeq_consecutive_iff
+#print axioms PositivitySkolemBuchi.twoPowSeq_linear_inversion
+#print axioms PositivitySkolemBuchi.padic_noncollision_int
+#print axioms PositivitySkolemBuchi.predecessor_chain_reaches_initial
+
+-- Unconditional core theorems: MultibaseBuchi (Theorems B, C, F)
+#print axioms PositivitySkolemBuchi.Vb_unique
+#print axioms PositivitySkolemBuchi.Vb_self_iff
+#print axioms PositivitySkolemBuchi.buchi_divisibility_iff
+#print axioms PositivitySkolemBuchi.prime_val_ge_iff_gcd_dvd
+#print axioms PositivitySkolemBuchi.prime_val_gt_iff_gcd_dvd
+#print axioms PositivitySkolemBuchi.pow_sub_one_dvd_iff
+#print axioms PositivitySkolemBuchi.exact_multiplier_binomial_iff
+#print axioms PositivitySkolemBuchi.unbiased_coin_doubling_bound
+#print axioms PositivitySkolemBuchi.square_certification_sound
+#print axioms PositivitySkolemBuchi.polarization_identity
+#print axioms PositivitySkolemBuchi.binomial_principal_unit_step
+
+-- Unconditional core theorems: PositivityAndRankFive (Theorems D, E, G, H)
+#print axioms PositivitySkolemBuchi.rank_five_fourth_order_obstruction
+#print axioms PositivitySkolemBuchi.rank_six_quadratic_encoding
+#print axioms PositivitySkolemBuchi.order_six_mode_expansion
+#print axioms PositivitySkolemBuchi.bernoulli_drift_bound
+#print axioms PositivitySkolemBuchi.order_six_transient_window
+#print axioms PositivitySkolemBuchi.order_six_sign_exact_and_nonzero
+#print axioms PositivitySkolemBuchi.markov_block_pow
+#print axioms PositivitySkolemBuchi.dominant_root_eventual_pos
+#print axioms PositivitySkolemBuchi.mersenne_dvd_iff
+#print axioms PositivitySkolemBuchi.geom_sum_two_pow
+#print axioms PositivitySkolemBuchi.geom_sum_two_pow_mod_and_ge
+#print axioms PositivitySkolemBuchi.nilpotent_layer_multiplication_gate
+#print axioms PositivitySkolemBuchi.nilpotentBlock_mul
+#print axioms PositivitySkolemBuchi.nilpotentBlock_comm
+#print axioms PositivitySkolemBuchi.nilpotentBlock_pow
+
+-- Headline bundles and conditional interfaces (Paper.lean)
+#print axioms PositivitySkolemBuchi.theorem_A_core
+#print axioms PositivitySkolemBuchi.theorem_B_core
+#print axioms PositivitySkolemBuchi.theorem_C_core
+#print axioms PositivitySkolemBuchi.theorem_D_core
+#print axioms PositivitySkolemBuchi.theorem_E_core
+#print axioms PositivitySkolemBuchi.theorem_F
+#print axioms PositivitySkolemBuchi.theorem_G
+#print axioms PositivitySkolemBuchi.theorem_H
+#print axioms PositivitySkolemBuchi.theorem_I
