@@ -17,7 +17,7 @@ bb7d48e18913bed2135b322c23d8a012304ff4dbfb4e268cb1e141bb3710fe48  ./LICENSE
 044d38e16971339dbb6a0e4273c4efc4939cc21893a2045acf13461e4af35d3e  ./papers/positivity-skolem-and-multibase-buchi-dichotomy/Positivity-Skolem-and-Multibase-Buchi-Dichotomy.pdf
 0ceb7b374a63ff0e0106ef7804c1e0aec0ee81f9b4bca10aedd16cc459369925  ./papers/positivity-skolem-and-multibase-buchi-dichotomy/Positivity-Skolem-and-Multibase-Buchi-Dichotomy.tex
 3bf48bafaaea8e5611bf0cce6956bb959f9400bb2e1bf42102fee232e39a9261  ./papers/positivity-skolem-and-multibase-buchi-dichotomy/PROOF-AUDIT.md
-7819860e1ab2b51566fe024ad7da56cf05f9292846795b1b308fe195719cae11  ./README.md
+409bdc7dce19c53466a4a49100497cba29683391c60bdf359b5b1d7e503b5431  ./README.md
 553f2b25760f574eefd9d187a145576ba087dff07105eb14cdfefbbc04254882  ./research-drafts/recurrence-ranges/check_finite_examples.js
 65054eeb922c8ba608cb00f263a72d6717096effdebea5e01de27d2401dffd5a  ./research-drafts/recurrence-ranges/exponential-orbits/alternation.pdf
 c5466e2eead123365b2abb532bf9e652f06602cb6531baeefc9b51cfbaddb430  ./research-drafts/recurrence-ranges/exponential-orbits/alternation.tex
@@ -56,7 +56,7 @@ fd46aca473ab4532349005b60a67d9a72e5f3828ced2f796b6ecfee7e5e9239b  ./research-dra
 599205b7f3654ee9b63f6dd95b82161105c33147c2d498572913fb151297b58a  ./research-drafts/recurrence-ranges/exponential-support/support.tex
 69f833ab55efa28abcd0a7afe062e8368aecbd2b6641765ca27d3c541fec2b35  ./research-drafts/recurrence-ranges/exponential-support/unbounded.pdf
 42c781e5c039087c152e224961dc0de97a8bc78f0365054a390a343752083eea  ./research-drafts/recurrence-ranges/exponential-support/unbounded.tex
-7e875bea6f353ec21625bfc702a4b551f44b2a6730862f7c87543fbd700efd43  ./research-drafts/recurrence-ranges/PROOF-AUDIT.md
+f003ea56f388fc13987e5dabd621e09e4b680d42cdce39068c43a7aa84eb78f9  ./research-drafts/recurrence-ranges/PROOF-AUDIT.md
 944a2fa44d7643d06dc0875b4504725c1e274b2997febfd5ee58c6c38b9ce836  ./research-drafts/recurrence-ranges/README.md
 641d838daf2d40eb192ec36c486fbf4cd126ce32857fc922c955689f2b1b7828  ./research-drafts/recurrence-ranges/SOURCE-BLOBS.tsv
 75568333ce6edc9780322548d6e7eee6f7caef346fc4953394a5f36dbfb66101  ./scripts/check_axioms.py
