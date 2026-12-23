@@ -1,0 +1,708 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ord}{\mathcal O}
+\title{One alternation at a single rotation\\
+\large Recovering arbitrary finite pieces of integer arithmetic from a semisimple orbit}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed rational three by three matrix with distinct
+eigenvalues, existential semialgebraic tests on finitely many
+powers are decidable. Allowing a single final universally
+quantified time, even bounded by an earlier time, gives
+recursively enumerable completeness. This threshold holds
+for a fixed positive three-state stochastic matrix. Two
+states allow all first-order quantifiers. The universal test
+certifies that a collection of small returns forms one
+arithmetic progression. Its own step calibrates a
+multiplication test. The construction works for every
+nonquadratic irrational angle, whether or not it has bounded
+partial quotients. For quadratic irrational angles a separate
+argument uses the ring of integers of the quadratic field.
+We also give a positive result for existential Presburger
+arithmetic expanded by any finite list of power predicates.
+\end{abstract}
+
+\section{One matrix}
+For $0<\alpha<1$ let
+\[
+               z_n=\exp(2\pi i\alpha n),\qquad
+               A_\alpha=\operatorname{diag}(1/2,R_\alpha)
+\]
+where $R_\alpha$ is the two dimensional real rotation with
+complex multiplier $z_1$. Times range over $\N=\{0,1,\dots\}$.
+An observation is a Boolean combination of rational polynomial
+sign conditions on the entries of $A_\alpha^{n_j}$ at
+named times. In particular we may compare times and
+test their addition using $2^{-n}$. We may use the phase
+at any fixed integral linear combination of the times
+using multiplication and conjugation.
+
+\begin{theorem}\label{logic}
+Take $z_1=(3+4i)/5$. For this single rational,
+diagonalizable matrix, contracting in one coordinate and orthogonal
+in the other two, the following
+hold.
+\begin{enumerate}
+\item Truth of existential observations is decidable.
+\item Truth of observations with prefix
+\[
+                  \exists n_1\ldots n_h\ \forall u\ \forall v
+\]
+is recursively enumerable complete. Hardness holds even
+when the last tests are restricted to $0\le u,v\le n_1$,
+with fixed $h$, fixed number of tests and fixed polynomial
+degrees, varying only rational coefficients.
+\end{enumerate}
+Both conclusions hold whenever $z_1$ is algebraic on the
+unit circle and is not a root of unity.
+\end{theorem}
+
+The existential case follows from
+\href{semisimple.pdf}{\emph{Semialgebraic reachability for
+commuting semisimple dynamics}}, Theorem 1.1. Its inputs
+include the Kummer comparison result of OpenAI, effective
+Zilber--Pink, Section 7, and Schanuel. It also proves the
+upper bound for the second assertion by enumerating the initial
+tuple and deciding existence of a counterexample to the final
+test. For bounded final variables direct enumeration suffices.
+The hardness proof below is independent of these arithmetic
+inputs. The fixed multiplier has infinite order since its
+trace $6/5$ is not an algebraic integer. For any algebraic
+multiplier of infinite order, $\alpha$ is irrational and
+cannot be algebraic irrational by Gelfond--Schneider applied
+to $(-1)^{2\alpha}$ with the chosen branch.
+
+In fact we give the reduction for every irrational $\alpha$.
+The input readings in that assertion may of course be
+noncomputable. In the nonquadratic case no information about
+the continued fraction is needed to produce the formula.
+
+\section{A finite progression certified by two universal times}
+For a sign $\sigma=\pm1$ use
+\[
+                X(n)=\sigma\Im z_n,\qquad C(n)=\Re z_n .
+\]
+When $C(n)>0$ and $|X(n)|\le E<1/100$, the signed principal
+angle $d_n$ is $\arcsin X(n)$. Thus $d_n$ is $\sigma$ times
+the principal angle of $z_n$ and $|d_n|\le2E$,
+$|d_n-X(n)|\le 2E^3$.
+
+Choose existential times $N,q,q',b$ with $q>0$ and put
+\[
+               E=|\Im z_b|,\qquad \delta=X(q)>0.
+\]
+The sign and the following two modes are finite disjunctions.
+They can be selected by an initial time variable taking
+one of two values, with the universal tests guarded by
+that choice. In the first mode set $q'=0$. Admit a pair
+$(u,v)$ if
+\[
+            1\le u\le N,\quad v=0,\quad
+                   C(u)>0,\quad 0<X(u)\le E.
+\]
+In the second mode take $q'>0$ and admit a pair if
+\[
+ \begin{gathered}
+   1\le u\le N,\quad 0\le v\le N,\quad C(u),C(v)>0,\quad
+                      0<X(u)\le E,\quad |X(v)|\le E,\\
+              \big(X(u)X(q')-X(v)X(q)\big)^2\le E^5.          \tag{1}
+ \end{gathered}
+\]
+Write $P(u,v)$ for the test in force. Require $0<E<1/100$,
+$P(q,q')$, and the single universal condition
+\[
+ P(u,v)\ \Longrightarrow\
+ \big[(u,v)=(q,q')\ \text{or}\
+   (u\ge q,\ v\ge q',\ P(u-q,v-q'))\big].                     \tag{2}
+\]
+Only $u,v$ from zero to $N$ need be tested. Differences
+in this formula are expressed by comparing times after
+moving terms to the other side, and by conjugating phase
+readings. Absolute values and all sign choices use
+semialgebraic conditions.
+
+\begin{lemma}[Soundness]\label{sound}
+Under (2) the admitted pairs form an initial segment of
+the positive multiples of $(q,q')$. If $(u,v)=m(q,q')$
+is admitted then $d_u=m d_q$.
+\end{lemma}
+\begin{proof}
+Subtract the step, inducting on $u$. All preceding pairs
+occur. Signed angles at each step add modulo $2\pi$
+and are at most $2E$ in absolute value, so throughout
+the progression they add exactly.
+\end{proof}
+
+\begin{lemma}[Completeness]\label{complete}
+For every nonquadratic irrational $\alpha$ and every
+$K\in\N$, $K\ge1$, there are choices fulfilling (2)
+with all the multiples through $K$ admitted, $\delta\to0$
+and $E=O_K(\delta)$ along a sequence of choices.
+\end{lemma}
+\begin{proof}
+Use the consecutive continued fraction convergents
+$p_j/q_j,p_{j+1}/q_{j+1}$ and put
+$\epsilon_j=q_j\alpha-p_j$.
+
+If the partial quotients are unbounded, take $j$ with
+$q_{j+1}/q_j\to\infty$. Use the first mode with $q=q_j$,
+$N=Kq_j$, $b=(K+1)q_j$ and choose $\sigma$ to make
+$X(q)>0$. Then $E\sim 2\pi(K+1)|\epsilon_j|$.
+For an admitted $u$ and its nearest integer $p$ to
+$u\alpha$,
+\[
+       |q_j p-u p_j|\le q_j|u\alpha-p|+u|\epsilon_j|
+                    \ll_K q_j/q_{j+1}\to0 .
+\]
+This integer vanishes, so $q_j\mid u$. Exactly the
+first $K$ multiples occur for large $j$.
+
+Suppose now all partial quotients are bounded by $B$.
+Put
+\[
+             \eta_j=\epsilon_{j+1}/\epsilon_j
+                    =-[0;a_{j+2},a_{j+3},\ldots].
+\]
+The set of subsequential limits of $\eta_j$ is infinite.
+Indeed the infinite tails over a finite alphabet have
+compact closure and their continued fraction map is
+continuous and injective. If there were only finitely
+many limit tails the shift would permute them by
+surjectivity on the limit set. Choose a prefix length
+distinguishing them. All sufficiently late tails agree
+through one more than that length with some limit tail,
+by compactness. Their matching labels must then follow
+the permutation, so the continued fraction is eventually
+periodic. This contradicts nonquadraticity.
+
+Use the second mode with $q=q_j$, $q'=q_{j+1}$,
+$N=Kq_{j+1}$, $b=(K+1)q_j$ and the sign as above.
+All the desired pairs satisfy the size and sign tests.
+For them the determinant on the left of (1) before
+squaring is $O_K(|\epsilon_j|^4)$ by the Taylor expansion
+of sine. Hence they pass (1).
+
+For any admitted pair, take the nearest integers to
+$u\alpha,v\alpha$. Each resulting denominator-numerator
+pair is an integral combination of the consecutive
+convergents, since their determinant is $\pm1$. Write
+the respective coefficient pairs as $(a,b_1)$ and
+$(c,d)$. All coefficients are bounded in terms of $K,B$
+alone. For example a determinant giving such a coefficient
+has magnitude at most
+\[
+            u|\epsilon_l|+q_l\|u\alpha\|_{\R/\Z}
+                       \ll_{K,B}1,\qquad l=j,j+1 ,
+\]
+and likewise for $v$. In particular their errors divided
+by $\epsilon_j$ are $a+b_1\eta_j$ and $c+d\eta_j$.
+Dividing (1) before squaring by $(2\pi\epsilon_j)^2$
+and expanding the sines gives
+\[
+                  b_1\eta_j^2+(a-d)\eta_j-c=o(1).             \tag{3}
+\]
+Pass to a subsequence on which $\eta_j$ tends to a value
+avoiding the roots of every nonzero polynomial on the
+left of (3) with these bounded coefficients. Such a
+limit exists by infinitude of the limit set. Uniformly
+for all admitted pairs at sufficiently late indices
+we have $b_1=c=0$ and $a=d$. Thus precisely the first
+$K$ multiples occur. Both cases give the stated size
+control and (2).
+\end{proof}
+
+\section{The arithmetic of a calibrated step}
+Use positive integer variables and a system built from
+addition, multiplication, a unit and a positive input $p$.
+By the Davis--Putnam--Robinson--Matiyasevich theorem there
+is a fixed such system in which solvability as a function
+of $p$ is recursively enumerable complete. Indeed take a
+fixed polynomial representing an enumerable complete set,
+shift natural variables by one, move negative terms across
+the equality and add one on each side. Name the intermediate
+positive expressions.
+
+Use an existential admitted pair per variable. Require
+\[
+                       1000(1+p) E^3 < \delta^2.              \tag{4}
+\]
+The code of one is the step itself. Addition is addition
+of first times, which is exact by Lemma~\ref{sound}.
+To name $p$ use $|X(u_p)-p\delta|<\delta/4$. For
+multiplication $m_i m_j=m_k$ impose
+\[
+             |X(u_i)X(u_j)-X(u_k)\delta|<\delta^2/4.           \tag{5}
+\]
+Replacing readings by signed angles alters the input
+test expression by at most $2(1+p)E^3$ and the product
+expression by at most $16E^4$. By (4) these are less
+than $\delta/8$ and $\delta^2/8$, respectively.
+With exact angles the expressions before taking absolute
+values are the desired integer differences times $d_q$
+and $d_q^2$, with $d_q\ge\delta$. Thus each test is
+equivalent to the intended equality. Conversely for any
+solution take $K$ above every integer used, then use
+Lemma~\ref{complete} sufficiently far out for (4).
+This proves Theorem~\ref{logic}. In particular $p$ enters
+only as a rational coefficient. The size of the existential
+tuple and the degrees do not depend on it.
+
+\section{One universal time with two rational rotations}
+The dimension can instead be spent on the observation.
+
+\begin{theorem}\label{one}
+There is a fixed strictly positive doubly stochastic rational
+matrix $P$ of size five, diagonalizable with simple spectrum,
+for which the following problem is recursively enumerable
+complete. Given rational polynomial sign tests on entries
+of the powers at named times, decide their truth with prefix
+\[
+                  \exists N,\mathbf n\quad \forall u\le N .
+\]
+One can fix the number of initial times, the number of
+tests and all degrees. The matrix can be chosen arbitrarily
+close to uniform mixing. Without the universal time the
+problem is decidable. The same statements hold with all
+observations restricted to one fixed nonstationary initial
+distribution, chosen as a point mass.
+\end{theorem}
+
+We give the proof first with time order and addition and
+the two readings
+\[
+     z_n=(\zeta_1^n,\zeta_2^n),\quad
+     \zeta_1=(3+4i)/5,\quad \zeta_2=(5+12i)/13 .
+\]
+The numbers are multiplicatively independent, as seen by
+valuations at Gaussian primes above $5,13$, respectively.
+Write $\zeta_l=\exp(2\pi i\alpha_l)$ with $0<\alpha_l<1$.
+Then $1,\alpha_1,\alpha_2$ are rationally independent.
+
+\begin{lemma}[One-time progression]\label{single}
+With these readings there is a test $P_0(u)$, using
+initial parameters, with the following two properties.
+Requiring $P_0(q)$, $q>0$ and
+\[
+   \forall u\le N:\quad P_0(u)\ \Longrightarrow\
+                     (u=q\ \text{or}\ (u>q,\ P_0(u-q)))        \tag{6}
+\]
+gives precisely an initial segment of the positive multiples
+of $q$ as the admitted times. One chosen signed sine
+reading on them has exactly additive small signed angles
+as in Lemma~\ref{sound}. Conversely for each $K$ there
+are choices along a sequence admitting exactly
+$q,2q,\dots,Kq$ and satisfying the size conclusion of
+Lemma~\ref{complete}.
+\end{lemma}
+\begin{proof}
+For an integer $n$ write $a_n=n\alpha-p_n$ with nearest
+integer vector $p_n$, so that $2\pi a_n$ is the principal
+angle vector. For $n\le Kq$ the determinant
+\[
+ \det(a_q,a_n)
+     =\det(\alpha,n p_q-q p_n)+\det(p_q,p_n)                  \tag{7}
+\]
+is linear in the angles, with integer coefficients of
+size $O_K(q^2)$. By the linear forms in logarithms theorem
+of Baker, applied to fixed logarithms of $\zeta_1,\zeta_2,-1$,
+there is a fixed effective $L$ such that for each $K$
+and all sufficiently large $q$ its nonzero values have
+modulus at least $q^{-L}$. If it vanishes and
+$\gcd(q,p_{q,1},p_{q,2})=1$, independence gives
+$n p_q=q p_n$, hence $q\mid n$.
+
+Fix an integer $M>2L+4$ and a rational Taylor polynomial
+$T$ of $\arcsin$ at zero through degree $M+2$. Put
+$Z(n)=(T(\Im\zeta_1^n),T(\Im\zeta_2^n))$. Select one
+component $l$ and sign for $X(n)=\pm\Im\zeta_l^n$ and
+take $E=|\Im\zeta_l^b|$ at an initial time. Require
+$0<E<1/100$. The predicate $P_0(u)$ consists of
+\[
+ \begin{gathered}
+  1\le u\le N,\quad X(u)>0,\quad
+   \Re\zeta_i^u>0,\quad |\Im\zeta_i^u|\le E\quad(i=1,2),
+       \qquad |\det(Z(q),Z(u))|\le E^M .
+ \end{gathered}                                               \tag{8}
+\]
+Soundness follows from (6) exactly by subtraction and
+small-angle addition.
+
+For completeness choose arbitrarily large primitive
+simultaneous approximations with
+$\|a_q\|_\infty\le q^{-1/2}$ by Dirichlet's theorem.
+Dividing a common factor from a denominator and its two
+numerators preserves the inequality and still gives
+unbounded denominators by irrationality. Choose the
+component attaining that norm, the sign making $X(q)>0$,
+and $N=Kq$, $b=(K+1)q$. Then $E\asymp_K X(q)\to0$,
+and all desired multiples satisfy the small-angle tests.
+On those tests
+\[
+       \det(Z(q),Z(u))=(2\pi)^2\det(a_q,a_u)+O_M(E^{M+4}).
+\]
+All multiples pass the determinant test. All other times
+fail for large enough $q$ since $E^M\ll_K q^{-M/2}$
+and (7) has a larger lower bound. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{one}]
+Use the arithmetic tests (4)--(5) with the admitted
+times of Lemma~\ref{single}. It remains to realize the
+readings, order and addition in five stochastic states.
+Let $\mathbf1\in\Q^5$ have every entry one and
+$J=\mathbf1\mathbf1^{\mathsf T}/5$. Choose a rational
+linear isomorphism $U:\Q^4\to\ker J$ sending $(1,0,1,0)$
+to $e_1-J e_1$, and let $V$ be its inverse on $\ker J$
+extended by zero on $\mathbf1$. With $R$ the two
+rotation blocks and small positive rational $\lambda$,
+put
+\[
+                           P=J+\lambda U R V .
+\]
+This has the asserted positivity, eigenvalues and
+doubly stochastic property. For every $n\ge0$,
+\[
+               V P^n e_1=\lambda^n R^n(1,0,1,0)^{\mathsf T}.
+\]
+The squared norm of either pair reads $\lambda^{2n}$,
+giving order and addition. Normalizing the pairs gives
+the phases. All these tests are semialgebraic over the
+rationals, with positive square roots eliminated once
+by real quantifier elimination. This leaves fixed degrees
+even with the parameter $p$ treated symbolically.
+The initial quantifiers select times only. The upper
+bounds follow as in Theorem~\ref{logic}.
+\end{proof}
+
+The proof uses the same orbit to give both the finite
+list and its calibration. Without (6), near-collinearity
+by itself would require assumptions on the initial
+guesses. The universal test enforces correctness for
+\emph{every} choice of those guesses. Baker's theorem
+is needed only to construct choices with arbitrarily
+large capacity.
+
+\section{Quadratic angles}
+We give the remaining irrational case separately. It
+also needs just one bounded universal time.
+
+\begin{theorem}\label{quad}
+For each fixed quadratic irrational $\alpha$, existential
+observations of $A_\alpha$ are decidable and the fragment
+with one final bounded universal time is recursively
+enumerable complete.
+\end{theorem}
+\begin{proof}
+Here $z_1$ belongs to the field $\E$ of isolated complex
+exponential constructions, so the positive assertion
+and the enumerable upper bound follow as before.
+Put $K=\Q(\alpha)$, let $R$ be its ring of integers,
+$M=\Z+\Z\alpha$, and write $'$ for the other embedding.
+Use the classical undecidability of Hilbert's tenth
+problem for rings of integers of totally real fields
+(J.~Denef, \href{https://doi.org/10.1090/S0002-9947-1980-0549163-X}{\emph{Diophantine sets over algebraic integer
+rings II}}, and the Diophantine definition of the rational
+integers). Polynomial systems with integer coefficients
+suffice here. A generator of $R$ can be introduced by
+its monic quadratic equation since conjugating an entire
+solution preserves existence.
+
+Choose $c\ge1$ integral with $cM\subset R$ and $cR\subset M$.
+Set $d=c^2$, so $d M R\subset M$. Write
+$\Delta_n=n\alpha-p_n$ with $p_n$ the nearest integer
+and $r_n=|z_n-1|$. We have
+\[
+                      4|\Delta_n|\le r_n\le 2\pi|\Delta_n|.
+\]
+Select existential $1\le q\le N$, requiring by one
+universal variable that $r_q\le r_u$ whenever $1\le u\le q$.
+Then $|\Delta_q|\ll 1/q$ by the pigeonhole principle and
+$|\Delta'_q|\ll q$. The nonzero integer norm of
+$c\Delta_q$ is therefore absolutely bounded by an
+effective constant independent of the chosen times.
+It follows that
+\[
+                    \frac{M}{d\Delta_q}\subset D^{-1}R        \tag{9}
+\]
+for a fixed computable positive integer $D$, by multiplying
+by the conjugate and clearing the finitely many possible
+absolute norms.
+
+Represent a variable by $\gamma/(d\Delta_q)$, where
+$\gamma=\pm\Delta_n$, $0\le n\le N$, allowing a sign
+choice per variable. To ensure integrality adjoin the
+successive squares through power $2^s$ for each variable
+of the desired system, with $s$ so large that $2^s$
+exceeds every prime-ideal valuation of $D$. By (9)
+any negative valuation of an original variable would
+contradict the representation of its last power.
+All original variables are then in $R$. Conversely if
+$X\in R$ is fixed, $d\Delta_q X\in M$ has first embedding
+tending to zero along arbitrarily late record times $q$
+and conjugate of size $O_X(q)$. Its coefficient on
+$\alpha$ has size $O_X(q)$. Thus it is $\pm\Delta_n$
+for $0\le n\ll_X q$ for all large such $q$, also for
+each of the finitely many powers and intermediates in
+a fixed solution.
+
+It remains to test arithmetic exactly. After naming
+intermediates and homogenizing with $d\Delta_q$, the
+required equalities are linear or quadratic homogeneous
+integer polynomial equations $G=0$ on the errors, including
+$\Delta_q$. For instance a multiplication gate gives
+$\gamma_1\gamma_2-d\Delta_q\gamma_3=0$.
+If $G\ne0$ then
+\[
+                       |G|\ge c_0/N^2                        \tag{10}
+\]
+for an effective rational $c_0>0$ common to all these
+tests, by clearing denominators with $c^2$, taking norms
+and bounding the conjugate. Require $r_n\le E<1/100$
+on all named error slots, including $q$, where $E=r_b>0$
+at an initial time $b$. Replace each error in $G$ by
+the corresponding signed imaginary reading. This changes
+$(2\pi)^{\deg G}G$ by at most $C_0 E^3$ for an explicit
+common integer $C_0$, by the sine expansion. Require
+\[
+                   1000 C_0 E^3<c_0 r_u^2
+                                   \qquad(1\le u\le N)
+\]
+using the same universal time. Since the minimum chord
+is at most $2\pi/N$, the test that the absolute value
+after substitution is at most $C_0 E^3$ detects exact
+zero by (10). These are semialgebraic tests with rational
+coefficients.
+
+Finally, for a fixed true solution use $N$ a sufficiently
+large fixed multiple of a growing record $q$ and take
+$b$ another sufficiently large fixed multiple of $q$.
+Then $E=O(1/q)$ and it covers all the required readings,
+by the representation above. The minimum chord through
+$N$ is $\gg 1/N$ by the nonzero norm of $c\Delta_u$.
+Hence the universal precision test holds for all large
+chosen $q$. This proves soundness and completeness.
+\end{proof}
+
+\section{One universal time and one algebraic rotation}
+For an algebraic rotation we can replace the second
+universal variable of Theorem~\ref{logic} by extra
+\emph{existential} readings of the same rotation.
+We use the fixed-logarithm, bounded-coefficient-degree
+form of the theorem on linear forms in logarithms with
+algebraic coefficients, P.~Philippon and M.~Waldschmidt,
+\href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/Durham1986PW.pdf}{\emph{Lower bounds for linear forms in logarithms}},
+New Advances in Transcendence Theory (1988), Theorem 1.1,
+pp.~280--281. See also M.~Waldschmidt,
+\href{https://arxiv.org/abs/math/0001155}{\emph{On a Problem of Mahler
+Concerning the Approximation of Exponentials and Logarithms}},
+pp.~3--4, Remark 3 on Conjecture 1.
+In detail, for two fixed
+logarithms of algebraic numbers and coefficients of
+bounded joint degree and logarithmic heights $\le h$,
+a nonzero linear form has modulus at least
+$\exp[-C(1+h)]$. The constants are effective for fixed logarithms and
+degree. The usual polynomial heights in the stated bound
+have logarithms $O(1+h)$ in bounded degree.
+
+\begin{theorem}\label{strong}
+For every algebraic multiplier of infinite order,
+Theorem~\ref{logic} holds with just $\forall u\le N$
+after the initial existential times. The same holds
+for a single strictly positive doubly stochastic
+rational matrix of size three with simple spectrum,
+arbitrarily close to uniform mixing.
+\end{theorem}
+\begin{proof}
+Assume $z_1$ algebraic of infinite order. For every
+nonzero integral polynomial $Q$ of degree at most two
+and coefficient size at most $10N^2$, $N\ge2$, we have
+\[
+                         |Q(\alpha)|\ge N^{-L}                \tag{11}
+\]
+for a fixed positive integer $L$. Indeed factor $Q$
+over $\overline{\Q}$. For each root $\xi$, its degree
+is at most two and logarithmic height $O(\log N)$.
+Apply the stated estimate to the fixed logarithms
+$2\pi i\alpha$ and $\pi i$ with coefficients $1,-2\xi$.
+The result is nonzero by Gelfond--Schneider. Multiply
+the at most two bounds and increase $L$. Also, for
+an integer $L_0$ we have $|z_u-1|\ge N^{-L_0}$
+for $1\le u\le N$, by the usual integer-coefficient
+logarithm bound (or the same argument).
+
+Choose $q,q'\in[1,N]$ with $C(q),C(q')>0$,
+$0<X(q)\le E$, $-E\le X(q')<0$, where $X,C,E$
+have the meaning of Section 2. Use the one universal
+time to require that $q$ minimize $r_u=|z_u-1|$
+over $1\le u\le q$. Then with $p_j$ the nearest
+integer to $j\alpha$, $\gcd(q,p_q)=1$ by division
+of any common factor.
+Choose $M>2L L_0+4$ and impose also
+\[
+                  100 E^M<r_u^L\qquad(1\le u\le N).           \tag{12}
+\]
+Increase the numerical factor to $100(2\pi+1)^L$ rounded
+up to an integer, so that $E^M<N^{-L}/100$ by the
+pigeonhole bound on the minimum chord. Use
+$E$ smaller than a fixed positive rational constant
+depending only on $M$.
+
+For each variable use a pair $1\le u_i,v_i\le N$ with
+positive cosines, $0<X(u_i)\le E$ and
+$-E\le X(v_i)<0$. Use the Taylor polynomial $T$ of
+Section 4 and require
+\[
+ \left| T(X(u_i))T(X(q'))-T(X(v_i))T(X(q))\right|\le E^M .
+\]
+The error from using exact signed angles is at most
+$E^M$ after the fixed restriction on $E$. Therefore
+(11) implies the integral polynomial
+\[
+    (u_i x-p_{u_i})(q' x-p_{q'})
+                -(v_i x-p_{v_i})(q x-p_q)
+\]
+is identically zero. The two step factors have different
+roots by the opposite signs of their errors. Coprimality
+in $\Q[x]$ forces the first factor to be a multiple
+of $q x-p_q$, and primitivity makes the multiplier
+a positive integer. The same multiplier occurs in the
+other factor. In particular $u_i=m_i q$ and its signed
+principal angle is exactly $m_i d_q$. Apply (4)--(5).
+
+For completeness let $q,q'$ be successive large
+convergent denominators. Their errors have opposite
+signs, $q$ satisfies the record condition by best
+approximation of the second kind, and the magnitude
+of its error is between $1/(q+q')$ and $1/q'$.
+For fixed $K$ use $N=Kq'$, $b=(K+1)q$ and the
+first $K$ multiples. We have $E\asymp_K 1/q'$,
+so (12) holds eventually by the choice of $M$.
+All desired angle determinants vanish exactly and
+the Taylor errors fit the prescribed tests. The
+calibration condition (4) also holds eventually.
+No universal quantification over pairs was used.
+
+Finally use the construction of Theorem~\ref{one}
+with just the rational rotation of Theorem~\ref{logic},
+$\ker J$ of dimension two, and $U(1,0)=e_1-J e_1$.
+This proves the three-state assertion.
+\end{proof}
+
+
+\begin{theorem}[Sharpness in the number of states]\label{two}
+For a single two-state stochastic matrix with real
+algebraic entries, \emph{every} first-order quantifier
+pattern on the times is decidable for rational
+semialgebraic tests of its powers. The same is true
+with joint entry tests on any finite family of matrices
+whose powers are given, off a finite prefix and on
+finitely many residue classes, by Laurent polynomials
+over real algebraic numbers in a common positive
+algebraic base to the power of time.
+\end{theorem}
+\begin{proof}
+A two-state stochastic matrix has eigenvalues $1$ and
+$\lambda\in[-1,1]$. The eigenvalue $1$ is semisimple
+since the powers are bounded. Values $0,\pm1$ yield
+eventual periodicity. Otherwise split by parity and
+use the common base $|\lambda|$. For the general case
+invert the base if needed and let $0<r<1$ denote it,
+with base one trivial.
+
+Every atomic test splits into a Presburger partition
+and a comparison to zero of a finite sum
+$\sum_j c_j r^{L_j}$, with $L_j$ integral affine forms
+in the times and $c_j$ real algebraic. We show each
+comparison effectively Presburger definable. Sort the
+exponents by further Presburger cases and discard zero
+coefficients. If the first gap is larger than a computable
+constant, the first term dominates by the geometric
+bound $r^{L_2-L_1}\sum_{j>1}|c_j|<|c_1|$. Otherwise
+enumerate the finitely many possible nonnegative gaps,
+combine the first two terms exactly and recurse on the
+number of terms. Empty and singleton sums are immediate.
+Presburger decision now applies with any quantifiers.
+\end{proof}
+
+
+\section{Any finite list of power predicates}
+We conclude with an application in a different language.
+Karimov, Luca, Nieuwveld, Ouaknine and Worrell,
+\href{https://arxiv.org/abs/2407.05191}{\emph{On the Decidability
+of Presburger Arithmetic Expanded with Powers}}, treat two
+power predicates. Nieuwveld,
+\href{https://arxiv.org/abs/2608.24410}{\emph{On existential
+B\"uchi arithmetic in two coprime bases}}, Section 4, asks
+in particular about the three bases $2,3,5$.
+
+\begin{theorem}\label{power}
+The existential theory of
+\[
+              (\Z;0,1,+,<,(a^{\N})_{a\in I})
+\]
+is decidable uniformly in any finite input set of integers
+$I\subset\Z_{\ge2}$. One can also use the value sets of any
+specified integer simple linear recurrences which are
+eventually increasing and unbounded, or finite unions of
+such sets and finite sets.
+\end{theorem}
+\begin{proof}
+For a power predicate on $x$ use $x=a^n$ for some $n\ge0$.
+Its negation is $x<1$ or $a^n<x<a^{n+1}$ for some $n\ge0$.
+For a recurrence sequence $u_n$, locate a strictly increasing
+tail by the companion semisimple decision theorem applied
+to successive differences (or use an eventually nondecreasing
+unbounded tail). The exceptional finite part is explicit.
+Use adjacent entries to express nonmembership on and above
+the first tail value in exactly the same way.
+Thus, after Boolean splitting, the problem uses only
+existential occurrences of new indices and Presburger
+conditions on ordinary integer variables and a finite list
+of sequence values. Index variables need not be identified
+with the ordinary variables.
+
+Eliminate the ordinary variables by Presburger elimination
+with the values retained as formal integer parameters.
+Congruences in the values reduce to finite initial cases
+and residue classes of the new indices by effective
+ultimate periodicity modulo any given modulus. For an
+integer sequence given by a rational recurrence, it has
+an integral monic recurrence: the lattice spanned by
+all its consecutive state vectors in $\Z^d$ is finitely
+generated and invariant under the shift. One can find
+a stable finite span by adjoining successive states and
+use Cayley--Hamilton there. Each remaining inequality
+or equality on the values is a sign condition on sums
+of exponentials of affine forms in the indices. Split off
+any zero roots at time zero. Apply Theorem 1.1 of
+\texttt{semisimple.tex}, including the linear index
+conditions. This proves the result.
+\end{proof}
+
+The same proof permits fixed offsets, linear combinations
+and arithmetic subsequences of these value sets when
+presented by such increasing enumerations. In particular
+it does not convert a predicate for powers to a function
+taking a named integer to its corresponding power. A
+B\"uchi predicate specifying the greatest power dividing
+a variable likewise requires additional information.
+The negative results of the preceding sections concern
+polynomial observations of clocks, with their indices
+available jointly.
+
+\end{document}
+

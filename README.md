@@ -65,3 +65,7 @@ pdflatex -interaction=nonstopmode -halt-on-error Positivity-Skolem-and-Multibase
 Code and Lean formalization are distributed under the [MIT License](LICENSE). The manuscript (PDF and LaTeX source) is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Part of the Eidetic Arithmetic release program.
+
+## Research drafts
+
+- [Hidden clocks: decision classification for simple recurrence ranges](research-drafts/recurrence-ranges/README.md) (December 23, 2026 draft edition). Existing release and Lean audit remain unchanged.

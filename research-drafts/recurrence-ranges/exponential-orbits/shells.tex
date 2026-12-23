@@ -1,0 +1,638 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\overline{\mathbb Q}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\unit}{\mathcal O}
+\newcommand{\norm}{\operatorname{N}}
+\newcommand{\vol}{\operatorname{vol}}
+\title{The full set of critical errors in simultaneous approximation\\
+\large Norm forms, arbitrary field signatures and effective avoidance of polynomial boundaries}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given a real embedding of a number field, take a rational basis
+starting with $1$. We describe all finite accumulation points
+of the simultaneous errors at the critical power scale,
+including congruence restrictions on denominators and numerators.
+Every represented nonzero norm contributes the entire
+corresponding level of the norm form with the specified signs.
+There are weighted analogues and logarithmic counting laws.
+A cyclic-vector argument for the Galois action on the unit
+logarithms is the key step. A second result gives effective
+avoidance of arbitrary algebraic polynomial boundaries under
+a natural rescaling involving $\pi$. It permits the treatment
+of arbitrary sign tests in critical shrinking targets.
+\end{abstract}
+
+\section{The errors}
+Let $K\subset\R$ have degree $d\ge2$. Index its complex
+embeddings by $0,1,\ldots,d-1$, with $\sigma_0$ the inclusion.
+Write $i\mapsto\bar i$ for complex conjugation of embeddings.
+It is essential to retain \emph{both} members of every pair.
+Put
+\[
+ E=\{(x_i)_{i>0}\in\C^{d-1}:x_{\bar i}=\overline{x_i}\}.
+\]
+Take a $\Q$-basis $(1,\alpha_1,\ldots,\alpha_{d-1})$ of $K$.
+For $q\in\Z_{>0}$ and $p\in\Z^{d-1}$ define $\beta\in K$
+by
+\[
+ \Tr\beta=q,\qquad \Tr(\alpha_j\beta)=p_j.
+\]
+This is an isomorphism of the integer coordinates with a full
+lattice $M$ in $K$, by trace duality. Allow an arbitrary fixed
+residue class of $(q,p)$ modulo a positive integer $b$.
+It defines a coset $M'$ modulo $bM$ before imposing $q>0$.
+The map
+\[
+ L:E\longrightarrow\R^{d-1},\qquad
+ (Lx)_j=\sum_{i>0}(\alpha_j-\sigma_i\alpha_j)x_i
+\]
+is invertible by the embedding determinant. In particular
+\[
+                   q\alpha-p=L((\sigma_i\beta)_{i>0}).    \tag{1}
+\]
+Fix positive rational $a_i$ with $a_{\bar i}=a_i$ and
+$\sum_{i>0}a_i=1$. Set
+\[
+ X_i(q,p)=q^{a_i}\sigma_i\beta\qquad(i>0).
+\]
+In particular $LX=q^{1/(d-1)}(q\alpha-p)$ in the equal
+weight case. Unequal weights are applied in the coordinates
+of the other embeddings.
+
+For each $\beta_*\in M'$ with $\sigma_0\beta_*>0$, use the set
+\[
+ S(\beta_*)=\left\{x\in E:
+     \prod_{i>0}x_i=\norm_{K/\Q}(\beta_*),\
+     \operatorname{sgn}x_i=\operatorname{sgn}\sigma_i\beta_*
+                       \text{ at the other real places}\right\}.
+                                                               \tag{2}
+\]
+Over $\R$ this is one connected component of a norm level.
+It can be a singleton.
+
+\begin{theorem}\label{main}
+The finite accumulation set of $X(q,p)$ as $q\to\infty$
+with the specified congruences is precisely
+\[
+                          \bigcup_{\beta_*}S(\beta_*).
+\]
+It is locally a finite, effectively listable union. Each such
+component occurs with a positive multiple of its Haar
+measure as limiting counting measure, normalized by
+$\log Q$ for $1\le q\le Q$. Here we use vague convergence,
+testing continuous compactly supported functions.
+On each fixed relatively compact open patch of a component,
+there are visits to every sufficiently long interval in
+$\log q$, arbitrarily far out. More precisely this holds
+for any ambient open neighborhood of that patch.
+\end{theorem}
+
+A polynomial small-value conclusion will use a second scaling.
+For any positive algebraic numbers $c_i=c_{\bar i}$ put
+\[
+                         H_i=c_i\pi^{1+a_i}X_i.             \tag{3}
+\]
+Take real coordinates on $E$ given by the real entries and by
+the real and imaginary parts at one place in each nonreal pair.
+\begin{theorem}\label{avoid}
+Fix $R>0$ rational and a nonzero polynomial $P$ in those
+coordinates over $\A$. There are effective constants $C,q_0$
+such that whenever $q>q_0$ and $|X_i|\le R$,
+\[
+          |P(H)|\ \ge\ \exp(-(\log\log q)^C).
+\]
+In particular there are no exact zeros in this range.
+For $P(X)$ alone the same assertion holds if no component
+meeting the box is contained in the polynomial zero set.
+\end{theorem}
+
+\paragraph{Inputs.}
+For Theorem~\ref{main} the new arithmetic input is the
+algebraic independence of linearly independent logarithms
+of algebraic numbers from OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{\emph{Schanuel's conjecture}},
+Theorem 1.1. Theorem~\ref{avoid} also uses the Kummer consequences of OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{\emph{Effective Zilber--Pink for mixed Shimura varieties}},
+Theorem 7.6(i)--(ii), with Lemma 7.1 for uniform computability.
+For the exact exceptional equation we give two routes.
+The first uses the effective subspace theorem from the
+\href{https://alpo.ge/statements_only.tar.gz}{Alp\"oge and
+Claude announcement}, \texttt{EffectiveSubspace.lean}.
+The second uses only the above OpenAI inputs and covers
+a larger coefficient field. For context on logarithmic
+improvements in the equal weight problem see Bugeaud and
+de Mathan, \href{https://arxiv.org/abs/2609.29360}{\emph{Refinements of Peck's
+theorem on simultaneous approximation to algebraic numbers}}.
+Theorem~\ref{main} describes the whole limit set, leaving open
+the best rates at which specified points are approached.
+
+
+\section{A cyclic direction in the space of unit logarithms}
+
+Use the full list of $d$ embeddings. In the space of real
+vectors with zero sum let $V$ be the part fixed by complex
+conjugation and $W$ the part negated by it. They have
+dimensions $r=r_1+r_2-1$ and $s=r_2$, with $r_1,r_2$ the
+numbers of real places and conjugate pairs. Use the rational
+forms of these spaces throughout. Put
+\[
+                            v=(1,-a_1,\ldots,-a_{d-1})\in V.
+\]
+Take any finite-index free subgroup $\Gamma$ of the units
+of $K$ positive at all real embeddings, with basis
+$\epsilon_1,\ldots,\epsilon_r$. For $n\in\Z^r$ write
+$\epsilon^n=\prod\epsilon_j^{n_j}$. Define
+\[
+ M_0 n=(\log|\sigma_i\epsilon^n|)_{i\ge0}\in V,\qquad
+ B_{ij}=i_{\C}\arg\sigma_i\epsilon_j
+\]
+where $i_{\C}=\sqrt{-1}$. In $B$ take just one embedding in
+each complex pair, with any determination of the argument.
+Put $\tau=2\pi i_{\C}$. Dirichlet's theorem says $M_0$ is a
+real isomorphism $\R^r\to V$.
+
+\begin{lemma}\label{dense}
+The image of $\Z^r$ under
+\[
+ n\ \longmapsto\ \left(M_0n\bmod\R v,\ Bn/\tau\bmod\Z^s\right)
+             \quad\text{in }(V/\R v)\times(\R/\Z)^s
+\]
+is dense. In particular $M_0^{-1}v$ has $\Q$-linearly
+independent entries.
+\end{lemma}
+
+\begin{proof}
+A proper closed subgroup would have a nonzero annihilating
+character. Thus for $p\in\Z^r$ and $k\in\Z^s$, not both zero,
+we would have
+\[
+                    (\tau p^t-k^t B)M_0^{-1}v=0.           \tag{4}
+\]
+Indeed the real linear functional on $V$ specifying the first
+part of the character must vanish at $v$, and composing it
+with $M_0$ gives $p^t-k^t B/\tau$.
+
+Let $F\subset\C$ be the normal closure, $G=\Gal(F/\Q)$,
+$J=\Gal(F/K)$ and $c\in J$ the complex conjugation.
+Write $D=\langle c\rangle$ and index the embeddings by $G/J$,
+starting at $J$. Put $U=\unit_F^\times\otimes_\Z\Q$. The
+fixed part $U^J$ is the rational span of the units of $K$,
+by averaging over $J$ or taking norms. The functional
+$\ell_+:u\mapsto\log|u|$ on $U$ is $c$-even, and
+$\ell_-:u\mapsto i_{\C}\arg u\bmod\Q\tau$ is $c$-odd.
+The first is injective on $U^+$ and the second on $U^-$,
+where superscripts denote the eigenspaces of $c$. For the
+first, an element in its kernel has a multiple represented
+by a unit with $u\bar u=1$. For the second, a multiple of
+a kernel element is represented by a real unit. These tests
+give exactly the opposite eigenspaces.
+
+Choose a $\Q$-linear odd lift of $\ell_-$ to $i_{\C}\R$
+on a rational basis, using logarithms of algebraic numbers.
+The values of $\ell_+$ on a basis of $U^+$, the lifted values
+on a basis of $U^-$, and $\tau$ are linearly independent over
+$\Q$ by the preceding paragraph and separation of real and
+imaginary parts. All are logarithms of algebraic numbers,
+so they are algebraically independent by the stated
+transcendence input.
+
+For a functional $\lambda$ on $U$ the matrix of interest
+sends $u\in U^J$ to the vector
+\[
+                            (\lambda(gu))_{gJ\in G/J}.
+\]
+Using $\ell_+$ gives $M_0$ in the unit basis. The lifted odd
+functional gives $B$ on the chosen complex coordinates up
+to a fixed rational matrix times $\tau$, which can be
+absorbed into $p$ in (4). Denote the modified $p$ by $p'$.
+After clearing the determinant in (4), algebraic independence
+therefore makes (4) a polynomial identity for \emph{arbitrary}
+even and odd functionals, varied independently. The
+coefficient of $\tau$ gives
+\[
+                             (p')^t M^{-1}v=0               \tag{5}
+\]
+for every invertible matrix $M$ coming from an even functional.
+The other term gives $k^t B' M^{-1}v=0$ for all such $M$ and
+all odd functionals with matrices $B'$.
+
+To find the range, use Dirichlet's unit
+theorem to obtain a rational $G$-isomorphism
+\[
+                         U\simeq \Q[G/D]_0
+\]
+with the augmentation subspace. Indeed the logarithm map
+gives this isomorphism over $\R$, since all archimedean
+multiplicities in $F$ agree. The intertwining equations are
+rational linear equations, so an invertible solution exists
+over $\Q$ by density. View the right side as functions of
+zero sum. Identify $U^J$ with the rational form of $V$ by
+\[
+                           w(gJ)=u(g^{-1}D).
+\]
+Inversion interchanges the relevant double cosets and
+preserves zero mean, as is seen by summing over $G$.
+If $\lambda$ evaluates at $tD$, its matrix is then the
+action of $t$ on $w$, since $(gu)(tD)=w(t^{-1}gJ)$.
+Taking the even or odd part gives the action of
+$e_\pm t$, where $e_\pm=(1\pm c)/2$. In particular the
+even matrices include the identity in this identification.
+
+The vectors $tv$ span the entire augmentation subspace.
+Indeed, orthogonality of a real vector $x$ to every $tv$
+makes each entry of $x$ a strictly positive weighted
+average of all the other entries. Apply this at a maximum.
+Consequently $e_+tv$ span $V$ and $e_-tv$ span $W$.
+Differentiate (5) at $M=I$ in each direction $e_+t$ to
+deduce $p'=0$ in any choice of basis. Take $M=I$ and
+$B'$ from the odd parts to obtain $k=0$, since restricting
+$W$ to one member per complex pair is an isomorphism.
+This forces the original $p=0$ too, a contradiction.
+The final assertion follows by taking $k=0$.
+\end{proof}
+
+
+\section{Counting representatives in logarithmic windows}
+
+If $\max|X_i|\le R$ then
+\[
+ \sigma_0\beta=q+O_R(q^{-\min a_i}),\qquad
+ \left|\norm\beta\right|=
+       (\sigma_0\beta/q)\left|\prod_{i>0}X_i\right|
+                 \le 2 R^{d-1}
+\]
+for large $q$. The norms have a common denominator since
+$M\subset m^{-1}\unit_K$ for an effective $m>0$.
+Only finitely many nonzero norm values are possible.
+
+Choose $\Gamma$ as in Lemma~\ref{dense} sufficiently small
+to preserve $M'$ and to make each $\epsilon_j$ a power
+with exponent a common multiple of the weight denominators.
+For example take powers of a unit basis positive at the
+real places and congruent to one modulo a large integer
+multiple of $\unit_K$ contained after division by $m$ in
+$bM$. These units act bijectively on $M'$. For bounded
+norm there are only finitely many $\Gamma$-orbits with
+$\sigma_0\beta>0$. Indeed subtract the mean from the list
+of logarithms of the absolute values of the conjugates.
+By translation by $M_0\Z^r$ this vector may be brought into
+a bounded parallelepiped. All resulting conjugates are then
+bounded. Enumerate the resulting bounded set of lattice
+points and check equivalence, discarding duplicate orbits.
+Everything is effective by standard algorithms in number
+fields. Even an independent system of $r$ units found by
+enumeration and a certified nonzero logarithmic determinant
+suffices here. Membership in its subgroup is tested by
+bounding the exponents and checking algebraic equalities.
+
+Fix one orbit $\beta=\beta_*\epsilon^n$. With $t=\log\sigma_0\beta$
+set
+\[
+       \eta_i=e^{a_i t}\sigma_i\beta,\qquad
+       w_i=\log|\eta_i|,\qquad \phi_i=(2\pi)^{-1}\arg\eta_i\bmod \Z
+\]
+using $\phi$ only for the $s$ chosen complex coordinates.
+Then $\eta\in S(\beta_*)$. In $(w,\phi)$ coordinates this
+component is the product of an affine real hyperplane of
+dimension $r-1$ (conjugate entries agree, sum fixed) and
+$(\R/\Z)^s$. Use $dw\,d\phi$ as Haar measure, with $dw$
+any fixed Euclidean measure on the hyperplane and $d\phi$
+probability Haar measure. On compact patches
+\[
+ q=e^t+O(e^{-t\min a_i}),\qquad
+ X_i=\eta_i\left(1+O(e^{-t(1+\min a_i)})\right).            \tag{6}
+\]
+Conversely a bounded $X$ as $q\to\infty$ gives $\eta$ in
+a compact patch, since its product is fixed and nonzero.
+
+In the space $(t,w,\phi)$ the points from this orbit form a
+translate of the discrete subgroup
+\[
+ \left\{\left(y_0,\ (y_i+a_i y_0)_{i>0},\ Bn/\tau\right):
+                   y=M_0 n,\ n\in\Z^r\right\}.
+\]
+Its real projection is a full lattice of covolume $\Delta$
+in the $(t,w)$ coordinates. The quotient by the whole
+subgroup is a compact torus. The straight $t$-flow in this
+torus is dense by Lemma~\ref{dense}, since projection onto
+$(w,\phi)$ sends the subgroup to a dense set. It is uniquely
+ergodic, with uniform convergence of continuous time averages
+by the character criterion.
+
+For a continuous compactly supported function $f(w,\phi)$,
+periodize $\chi(t) f(w,\phi)$ over the translated subgroup
+using a continuous compactly supported $\chi$ of integral
+one. Integrating along the $t$-flow for time $T$ (using the
+sign which counts $0\le t\le T$) gives the sum of $f$ at
+those points up to a bounded error. Indeed only points in
+fixed-size end boxes can give a difference, and their number
+is bounded by discreteness of the real lattice. After
+division by $T$ the limit is
+\[
+                         \Delta^{-1}\int f\,dw\,d\phi.
+\]
+It is uniform in the starting $t$-coordinate. In particular
+a nonempty open patch has visits with bounded gaps in $t$
+by using a nonnegative test supported in it. Applying (6)
+gives the claimed law in $X$ and $\log q$, summing over the
+finitely many relevant orbits. This proves
+Theorem~\ref{main}. The law also applies to relatively
+compact measurable sets whose ambient boundary has Haar measure zero on the
+components, by approximation from above and below.
+
+\begin{corollary}\label{lagrange}
+For any norm with semialgebraic unit ball over the real
+algebraic numbers, the constant
+\[
+      \liminf_{\substack{q\to\infty\\ q\ \mathrm{admissible}}}
+        q^{1/(d-1)}\min_{p\ \mathrm{admissible}}\|q\alpha-p\|
+\]
+is a positive, effectively computable real algebraic number.
+It is the minimum of $\|Lx\|$ on (2), over the indicated
+components. The full set of finite subsequential limits with
+the minimizing $p$ equals the union of the ranges of
+$\|Lx\|$ on them.
+\end{corollary}
+\begin{proof}
+Every congruence class contains some vector with
+$\sigma_0\beta>0$. Use one such point and its associated
+$\eta$ for an upper bound. For smaller values of the norm,
+invertibility of $L$ bounds $x$, so there are only finitely
+many relevant components and one minimizes algebraically
+over a compact set. None contains zero. Along any sequence
+of bounded normalized errors the chosen $p$ is eventually
+the unique closest admissible vector by discreteness.
+Apply Theorem~\ref{main} with equal weights.
+\end{proof}
+
+
+\section{Excluding exceptional unit equations}
+We record the effective subspace input precisely. Over a fixed
+number field $F$ and finite set of places containing the
+archimedean ones, take a basis of $l\ge2$ linear forms over
+$F$ at each place. Use standard absolute values with local
+multiplicities normalized by $[F:\Q]$ in products, writing
+$d_\nu$ for the weights. If a nonzero $x\in F^l$ satisfies
+\[
+  \prod_{\nu}\prod_{j=1}^l
+  \left(\frac{|L_{\nu j}(x)|_\nu}{\|x\|_\nu}\right)^{d_\nu}
+                \ \le\ H(x)^{-l-\delta},                  \tag{7}
+\]
+where the product is over the indicated places, the local
+norm is the maximum and $H$ is absolute projective height,
+then $x$ has effectively bounded height or is on a member
+of a computable finite list of proper linear hyperplanes.
+Here $\delta$ can be any fixed positive rational. This is
+the immediate form of \texttt{exists\_hyperplane\_of\_singleBound}
+in the announced \texttt{EffectiveSubspace.lean}. List all
+the forms jointly and choose the corresponding frames at
+each place. Take $1/(n+1)\le\delta$ in that statement.
+Its finite absolute values already incorporate the local
+multiplicities. Divide log products by $[F:\Q]$ and use
+effective Northcott enumeration for the bounded projective
+normal vectors of the hyperplanes.
+
+\begin{lemma}\label{sunits}
+Let $\rho_1,\ldots,\rho_l:\Z^r\to\unit_F^\times$ be
+characters given by their algebraic values on a basis.
+Suppose each pairwise quotient has infinite image. For fixed
+nonzero $b_j\in F$, solutions of
+\[
+                          \sum_j b_j\rho_j(n)=0
+\]
+are covered by a computable finite list of proper rational
+affine hyperplanes in $\Q^r$.
+\end{lemma}
+\begin{proof}
+A prescribed value for a quotient gives such a constraint
+by taking the integer exponents of the units in a fundamental
+system. If the value is not a unit there is no solution.
+One may also take a common positive power to express all
+units involved in a known finite-index subgroup by
+enumeration. This proves the two-term case, and one term
+cannot vanish.
+
+Write $x_j=b_j\rho_j(n)$ and take places containing the
+archimedean places and every finite place where any $b_j$
+is not a unit. For $l\ge3$ apply (7) in dimension $l-1$
+to $x=(x_1,\ldots,x_{l-1})$, adjoining the form
+$x_l=-\sum_{j<l}x_j$. At each place use the $l-1$ forms
+left after omitting one attaining the largest absolute
+value. These form a basis. The product of their values,
+with multiplicities but before division by local norms,
+is exactly $H(x_1,\ldots,x_l)^{-1}$ by the product formula.
+After division, (7) holds with $\delta=1$. There are only
+finitely many choices of frames. Bounded height yields a
+finite list of ratios $x_1/x_2$. Each hyperplane yields a
+shorter relation on a subset of the original characters,
+handled by induction.
+\end{proof}
+
+On a fixed orbit from the preceding section,
+\[
+ \eta_i=(\sigma_0\beta_*)^{a_i}\sigma_i\beta_*
+                \prod_{j=1}^r \nu_{ij}^{n_j},\qquad
+              \nu_{ij}=(\sigma_0\epsilon_j)^{a_i}\sigma_i\epsilon_j.
+                                                               \tag{8}
+\]
+The factors $\nu_{ij}$ are algebraic units. The characters
+of two monomials in the $\eta_i$ have quotient with finite
+image only if the exponent vectors differ by an integral
+multiple of the all-ones vector. Indeed the image in the
+sign and norm component of the identity is dense by
+Lemma~\ref{dense}. A Laurent monomial constant on that
+component must have equal exponents on conjugate pairs by
+varying phases, and then all exponents equal by varying
+logarithmic moduli with fixed sum.
+
+For any polynomial in the real coordinates on $E$, pass by an
+invertible algebraic linear change to the full list of complex
+embedding variables. For the test $P(\eta)$ combine monomials
+whose exponent vectors differ by an integral multiple of the
+all-ones vector, using $\prod\eta_i=\norm\beta_*$. If $P$
+does not vanish identically on the component, a nonempty
+sum remains and Lemma~\ref{sunits} applies. For the test
+$P((c_i\pi^{1+a_i}\eta_i)_i)$ use transcendence of $\pi$.
+Exact vanishing forces the vanishing separately of the terms
+of each weighted degree, giving weight $1+a_i$ to variable
+$i$. Take one nonempty group. Distinct monomials in it
+cannot differ by a nonzero multiple of the all-ones exponent
+because all weights are positive. Thus Lemma~\ref{sunits}
+applies to this group with its algebraic coefficients.
+
+In either case all resulting hyperplanes miss the relevant
+$\eta$-window for sufficiently large $t$. Indeed on any
+fixed compact patch
+\[
+                              n=t M_0^{-1}v+O(1).
+\]
+The direction has rationally independent coordinates by
+Lemma~\ref{dense}. Bounds here are effective. Given the
+finitely many hyperplanes, approximate the corresponding
+nonzero scalar products until a positive lower bound is
+certified. The bounded errors are controlled by the compact
+logarithmic window and $M_0^{-1}$.
+
+
+\subsection*{A second route and a larger coefficient field}
+Write $\mathcal E$ for the field of exponential-algebraic
+numbers of
+\href{mixed.pdf}{\emph{Intersections of mixed exponential
+groups}} (Mixed), specified by isolated exponential systems.
+It is effectively algebraically closed, with rational linear
+relation computations. This second route is independent
+of the effective subspace theorem.
+
+\begin{proposition}\label{extended}
+On any fixed component $S$ in (2), let $P$ be a polynomial
+in the real coordinates on $E$ over $\mathcal E$ which does
+not vanish identically on $S$. On every corresponding unit
+orbit in a fixed compact patch of the component, for
+sufficiently large $\sigma_0\beta$ one has
+\[
+       |P(\eta)|\ge
+          \exp(-(\log\log(\sigma_0\beta))^C)
+\]
+with effective constants for specified bounds on the patch.
+The same holds with $X$ in place of $\eta$.
+\end{proposition}
+
+We first exclude exact vanishing. On the complex algebraic
+torus $\prod_{i>0}x_i=\norm\beta_*$ use $d-2$ coordinates,
+reconstructing the last one by division. This torus contains
+$S$ and $S$ is Zariski dense there. Indeed $S$ is an open
+subset of the smooth real locus in the real structure
+given by permuting conjugate coordinates. Equivalently,
+local logarithmic coordinates on $S$ span a real form
+of the complexified tangent space. Thus the test $P=0$,
+after the same linear change to the full embedding list,
+is a proper algebraic locus on the torus. For $d=2$ the
+component is a point and the conclusion is immediate.
+
+In higher dimension take the rational span $B$ of $\tau$
+and all logarithms of the fixed coordinates and generators
+in (8), using one branch per value. Decompose the proper
+locus into smooth locally closed pieces. Apply Mixed,
+Theorem 1.1, with $L=0$ on every piece, of dimension
+strictly smaller than $d-2$. All orbit points on the locus
+are covered by finitely many computable proper subtorus
+translates. For each translate take a nontrivial integral
+character constant on it. Substituting (8) gives one
+equation on $n$ of the form
+\[
+                     \prod_j \delta_j^{n_j}=\delta
+\]
+with computable logarithms in $\mathcal E$. At least
+one $\delta_j$ is nontorsion, since the image of the
+orbit is dense in $S$ by Lemma~\ref{dense}, and $S$ is
+connected and Zariski dense. Modulo $\Q\tau$, take rational
+coordinates in the span of the logarithms. A nonzero row
+among the $\log\delta_j$ gives a proper rational affine
+hyperplane containing every solution. The same estimate
+$n=tM_0^{-1}v+O(1)$ excludes this finite list effectively.
+This proves exact exclusion. It also supplies a second proof
+for the tests used in Theorem~\ref{avoid}, since the
+weighted-degree argument there shows that the scaled
+polynomial cannot vanish identically on a component.
+For instance, if it did, on the dense unit orbit every
+weighted-degree group would vanish by transcendence of
+$\pi$, impossible for the stated monomial characters by
+their linear independence.
+
+\section{Why the separation cost is only doubly logarithmic}
+
+For clarity, we state the Kummer consequence used here. In a
+fixed number of variables take polynomial equations in
+\[
+                          z,\ \exp z,\ w,\ \tau
+\]
+with integer coefficients, degrees and logarithmic coefficient
+sizes bounded by $B\ge2$. At a point of norm at most $B$
+in $(z,w)$, if all residuals have modulus $\le e^{-N}$ with
+integer $N\ge B^C$, there is a complex solution within
+$e^{-\sqrt N}$ of that point. The exponent $C$ is effective
+for fixed dimension. See the companion
+\href{../exponential-support/measure.md}{\emph{From
+finite-precision comparison to a simultaneous exponential
+zero estimate}}, uniform correction with exponent $1/2$
+and its computability addendum. This is the use of the gap
+representative on the comparison graph in ZP Theorem 7.6(ii),
+including setting R for the algorithm.
+
+Work on a compact patch of (8). Write
+$\eta_i=\mu_i\prod_j\nu_{ij}^{n_j}$. Take fixed logarithms
+$\lambda_i$ of $\mu_i$ and $\lambda_{ij}$ of $\nu_{ij}$.
+For logarithms $z_i$ of $\eta_i$ with bounded imaginary
+parts we have
+\[
+                z_i=\lambda_i+\sum_j n_j\lambda_{ij}+k_i\tau,
+                 \qquad |k_i|=O(1+\|n\|).                 \tag{9}
+\]
+The variables of the Kummer system are the logarithms on
+both sides, together with ordinary variables for fixed
+algebraic constants, their required conjugates and a positive
+root $\pi^{1/D}$ for a common weight denominator $D$.
+Constrain all algebraic constants by their fixed minimal
+polynomials, all fixed logarithms by their exponentials,
+and the root by its $D$-th power $\tau/(2i_{\C})$. Use (9)
+and add the one equation asserting vanishing of the tested
+polynomial at the scaled $\exp z_i$, or at the unscaled
+ones as appropriate. For Proposition~\ref{extended} additionally adjoin the
+fixed isolated systems specifying all coefficients, flattened
+into one system including their earlier inputs. All equations
+can be written with integer coefficients. Degrees are bounded and the logarithmic
+coefficient sizes are
+\[
+                       O(\log(2+\|n\|))=O(\log(2+t)).
+\]
+All variables stay bounded, uniformly on the patch, since
+the $\eta_i$ are bounded above and away from zero.
+
+Any sufficiently close solution has the same constants,
+the same fixed logarithms by discreteness of their choices,
+the same specified coefficients by their isolating boxes,
+and therefore the same $z_i$ by (9). The required closeness
+here is a fixed effective constant. Since exact vanishing was
+excluded above, correction gives an effective lower bound
+$\exp(-(\log(2+t))^{C'})$ with enlarged exponent.
+By (6), replacing $\eta$ by $X$ changes the polynomial
+value by at most $O(e^{-t(1+\min a_i)})$, much smaller.
+This also completes Proposition~\ref{extended}. For an orbit
+whose component misses the closed $X$-box
+one can effectively discard it after a threshold, using
+positive distance from that compact box and (6). The finitely
+many remaining orbits give Theorem~\ref{avoid}.
+
+\paragraph{A consequence for shrinking neighborhoods.}
+Let $P_1,\ldots,P_l$ be nonzero algebraic polynomials on $E$.
+In any fixed bounded window of $H$, an arbitrarily thin
+exceptional condition
+\[
+                   \min_j |P_j(H)|\le q^{-\delta},
+                    \qquad \delta\in\Q_{>0},
+\]
+can now be discarded beyond a computable threshold.
+The natural factor of $\pi$ in (3) comes from the conversion
+from denominators to continuous time for a torus flow.
+It moves every fixed algebraic obstruction off the full
+components. The companion paper on critical shrinking
+targets uses precisely this fact when a local elimination
+produces previously unknown exceptional polynomials.
+
+\end{document}
+

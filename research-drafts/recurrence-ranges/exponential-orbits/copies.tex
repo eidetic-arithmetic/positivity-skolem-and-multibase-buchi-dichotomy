@@ -1,0 +1,1317 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\MSO}{\mathrm{MSO}}
+\newcommand{\WMSO}{\mathrm{WMSO}}
+\newcommand{\FO}{\mathrm{FO}}
+\title{A copy of a sparse set can store a computation\\
+\large Undecidability for the unary range of one simple integer linear recurrence}
+\author{Research manuscript for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give an everywhere positive simple integer linear
+recurrence of order at most nine whose range, as a
+single unary predicate on the ordered natural numbers,
+has undecidable weak monadic second-order theory.
+Allowing negative terms and taking the nonnegative
+range, order eight suffices. Even first-order logic
+is undecidable for the range of one everywhere positive
+simple recurrence of order at most twenty-five. The
+first-order reduction also works with five separate
+nondegenerate predicates, four of order two and one
+of order one. There is no addition or multiplication
+in the signature. The mechanism uses an oscillatory
+range, a dilated copy, and a sequence of reference
+points. A first-order test can match an arbitrarily
+long string across consecutive intervals because
+the entire previous string appears in order in the
+next interval. We use only classical arithmetic
+inputs for the negative results. For simple
+recurrences of order at most two we prove an exact
+threshold in the number of predicates. Every pair
+of ranges has decidable monadic theory, while a
+triple can already have undecidable weak monadic
+theory. For the single first-order example we
+locate the transition from two to three quantifier
+blocks and determine the Turing degree.
+\end{abstract}
+
+\section{The examples}
+
+Throughout $\N=\{0,1,\ldots\}$. For an integer
+sequence $s$ put $[s]=\{s_n:n\in\N\}\cap\N$. A
+simple linear recurrence has distinct characteristic
+roots in its minimal recurrence. It is nondegenerate
+if no quotient of distinct nonzero roots is a root
+of unity. All the integer sequences below have
+monic integral annihilating polynomials. Write
+$\alpha=3+4i$, and set
+\[
+             U_n=2\cdot5^n+\alpha^n+\bar\alpha^n,\qquad
+             V_n=\alpha^n+\bar\alpha^n .
+\]
+The phase $\alpha/5$ has infinite order, since the
+only roots of unity in $\Q(i)$ are $\pm1,\pm i$.
+In particular $U_n>0$ for all $n$.
+
+\begin{theorem}\label{main}
+Each of the following is a fixed structure.
+\begin{enumerate}
+\item In $(\N,<)$ add the five unary predicates
+\[
+  \{5^n:n\in\N\},\quad
+ [V_{2n}],\quad [V_{2n+1}],\quad
+ [5V_{2n}],\quad [5V_{2n+1}].
+\]
+Its first-order theory is undecidable. Each sequence
+is nondegenerate, of order at most two.
+\item Let $s$ be the single sequence
+\[
+              (s_{3n},s_{3n+1},s_{3n+2})
+                           =(U_n,5U_n,5^n).
+\]
+Then $(\N,<,[s])$ has undecidable weak monadic
+second-order theory. This positive sequence has
+annihilator
+\[
+                    (X^3-5)(X^6-6X^3+25).
+\]
+\item Put $R=125$, $\gamma=\alpha^3=-117+44i$ and
+$T_n=\gamma^n+\bar\gamma^n-R^n$. Let
+\[
+              (s_{3n},s_{3n+1},s_{3n+2})
+                           =(T_n,R T_n,650 R^n).
+\]
+Then $(\N,<,[s])$ has undecidable weak monadic
+second-order theory. This signed sequence has
+annihilator
+\[
+                    (X^2+5X+25)(X^6+234X^3+15625).
+\]
+\item Put $D=16$. Form the single sequence with
+successive blocks of five terms
+\[
+    D U_n,\quad D U_n+2+(-1)^n,\quad
+    5D U_n,\quad 5D U_n+3+(-1)^n,\quad D5^n .
+\]
+Its range on $(\N,<)$ has undecidable first-order
+theory. This positive sequence has annihilator
+\[
+               (X^5-5)(X^{10}-6X^5+25)(X^{10}-1).
+\]
+\end{enumerate}
+The annihilators are square-free. In each case the
+halting problem reduces effectively to the indicated
+theory. For the monadic cases it suffices to have
+first-order logic with fixed residue predicates.
+\end{theorem}
+
+The distinction between an ordered range and a graph
+of the sequence is important. The formulas below
+cannot request the value at an index or name the
+index producing a value. Even the dilation map
+between the two copies is absent from the signature.
+The monadic examples use only residue predicates in
+addition to the order and the single range. The
+first-order examples require no such predicates.
+
+For the background problem see Berth\'e et al.,
+\href{https://arxiv.org/abs/2405.07953}{\emph{On the
+Decidability of Monadic Theories of Arithmetic
+Predicates}}, Section 6, and Nieuwveld and Ouaknine,
+\href{https://arxiv.org/abs/2507.16581}{\emph{On
+Expansions of Monadic Second-Order Logic with
+Dynamical Predicates}}, especially their discussion
+of nondegeneracy. Their single-predicate theorem
+for two simple nonreal dominant roots is compatible
+with all four examples. The interleaved single
+sequences here are degenerate. For related positive
+results see the companions
+\href{sorted.pdf}{\emph{Sorting oscillatory recurrences}}
+and \href{insertions.pdf}{\emph{Mandatory readings and
+free insertions}}. The free insertion hypothesis
+can fail when another reading goes through zero
+at the same phase. Here the failure enables exact
+transmission of an arbitrary finite string.
+
+
+\section{Writing finite strings at prescribed scales}
+
+Use an algebraic $a$ on the unit circle of infinite
+order, $R>1$, and one of
+\[
+     P(z)=z+z^{-1},\quad 2+z+z^{-1},\quad z+z^{-1}-1 .
+\]
+Consider $A_n=R^n P(a^n)$. The zeros on the circle
+are roots of unity and each can be approached through
+positive values. We only use instances with integral
+readings. We color positive readings by their index
+modulo a given integer $b>0$. If several readings
+give the same point, keep all the colors present
+at the point. The strings constructed below have
+a unique contributing index at every specified
+position.
+
+\begin{lemma}[Prescribed initial strings]\label{plant}
+Fix $t>0$ and a positive integer $m$. For some
+$\epsilon>0$ with $1+\epsilon<R$, the following holds.
+At each of the $m$ reference points
+\[
+                     tR^{k+j},\qquad 0\le j<m ,
+\]
+prescribe any finite list of pairwise disjoint open
+subintervals of $(1,1+\epsilon)$ and one color per
+interval. There are arbitrarily large integers $k$
+for which, for each $j$, the normalized readings
+\[
+           \frac{A_n}{tR^{k+j}}\quad(n\ge0)
+                  \quad\text{in }[1,1+\epsilon]
+\]
+are exactly one per prescribed interval, with the
+requested colors and no others.
+\end{lemma}
+
+We include a proof inspired by the sorting argument
+of Nieuwveld and Ouaknine. The only deep arithmetic
+input needed here is the classical lower bound for
+linear forms in logarithms of algebraic numbers
+(Baker's theorem). It gives, for any of the finitely
+many roots of unity $\zeta$ used below,
+\[
+             |a^r-\zeta|\ge c(2+|r|)^{-C}\qquad(r\ne0).      \tag{1}
+\]
+Indeed take the logarithms on fixed branches and
+include the integral period needed to reduce the
+imaginary difference. It has size $O(1+|r|)$ and
+the reduced difference is nonzero. Constants can
+change at each use. In particular, for a zero $w$
+of $P$,
+\[
+        |P(a^n)|\ge c(2+n)^{-C}\quad(n>0),\qquad
+        |P(a^r w)|\ge c(2+|r|)^{-C}\quad(r\ne0),              \tag{2}
+\]
+by factoring the polynomial on the circle.
+
+We record two elementary estimates. On the circle
+with normalized arclength $\mu$,
+\[
+                \mu\{|P|\le\eta\}\le C\eta^{1/2}.
+\]
+The sets here are bounded unions of arcs, by the
+explicit form of $P$. For $s\in[X,2X]$ in any fixed
+residue class modulo $b$, the distribution of $a^s$
+has discrepancy $O(X^{-\nu})$ on arcs for some
+$\nu>0$, also for the inverse rotation and uniformly
+in a fixed or moving translate. For instance the
+geometric sum for the $r$-th nonzero mode is bounded
+after averaging by $C |r|^C/X$ by (1). Apply the
+Erd\H{o}s--Tur\'an inequality to frequencies through
+a sufficiently small positive power of $X$.
+We need this error only for $O(\log X)$ tests at a time.
+
+\begin{proof}[Proof of Lemma~\ref{plant}]
+We can restrict to $k\equiv0\bmod b$. On putting
+$z=a^k$ and $n=k+h$, the reading divided by $R^k$
+is exactly
+\[
+                         F_h(z)=R^h P(a^h z).
+\]
+There is a fixed lower bound $h_0$ below which no
+$F_h$ can enter the union
+\[
+            J=\bigcup_{j=0}^{m-1}
+                 [tR^j,tR^j(1+\epsilon)] .
+\]
+We take $\epsilon\le1$. For $h>D$ the sum of circle
+measures of the events $F_h\in J$ is at most
+$C R^{-D/2}$, by the sublevel estimate. As
+$\epsilon\downarrow0$ the sum over \emph{all}
+$h\ge h_0$ tends to zero by dominated convergence,
+since $P$ is nonconstant with finite level sets.
+Choose $\epsilon$ making it smaller than $1/4$.
+For any sufficiently large initial $D$, the open
+set $O$ on which $F_h$ avoids $J$ for $h_0\le h\le D$
+therefore satisfies
+\[
+                         C_*R^{-D/2}<\mu(O)/10,               \tag{3}
+\]
+with $C_*$ fixed sufficiently large for the following
+exclusions. Use finite unions of open arcs throughout.
+
+For each requested letter take an interior point $y$
+of its prescribed interval after multiplication by
+$tR^j$. Given the current $O,D$ satisfying (3),
+we will shrink the patch and increase the cutoff so
+this letter appears with no additional readings of
+$J$ up to the new cutoff. Choose a zero $w$ of $P$
+and approach from the positive side. For large $s$
+there is a $w_s$ on the circle with
+\[
+           P(w_s)=R^{-s}y,\qquad |w_s-w|\le C_y R^{-s/2},
+\]
+since a zero is simple or quadratic. At $z_s=a^{-s}w_s$
+the shift $s$ reads exactly $y$. For all
+$C_1\log s\le h\le s^2$ with $h\ne s$, (2) applied
+to $r=h-s$ gives
+\[
+             R^h |P(a^{h-s}w_s)|>\max J+1
+\]
+for sufficiently large $C_1$ and $s$. First use
+the inverse power bound on $P$ and subtract the
+Lipschitz error of replacing $w$ by $w_s$, then
+multiply by $R^h$. The same estimate with a smaller
+strict margin persists on an arc of radius $R^{-2s}$
+about $z_s$, on which the selected reading stays
+inside its interval.
+
+Take $s\in[X,2X]$ of the requested residue. Require
+$a^{-s}w$ in a finite union of closed arcs within
+$O$ of total measure greater than $\mu(O)/2$, and
+exclude
+\[
+           |P(a^{h-s}w)|\le 2(1+\max J) R^{-h}
+                    \quad(D<h\le C_1\log(2X)).
+\]
+The total proportion excluded is at most
+$C_*R^{-D/2}+o(1)$ by the sublevel and discrepancy
+bounds. Thus (3) permits such $s$ arbitrarily large.
+The shift from $a^{-s}w$ to the proposed arc is
+exponentially small compared with these last margins.
+Take the new cutoff $D'=s^2$ and the new patch an
+open subarc of radius $R^{-2s}/2$ about $z_s$.
+It satisfies (3), lies in $O$, and protects all
+prior choices. This proves the insertion step.
+The order of inserting the letters can be arbitrary,
+since each has its own prescribed interval.
+
+Finally on the resulting $O$ choose $k\in[X,2X]$
+of residue zero with $a^k\in O$. By (2), for
+$h>C_2\log X$ there is no reading in $J$ for
+large enough $C_2,X$. Indeed when $h\le2X$ the
+factor $R^h$ beats the inverse power of $4X+2$,
+and when $h>2X$ it beats an inverse power of
+$2h+2$. For $D<h\le C_2\log X$ the same discrepancy
+and sublevel estimates as above exclude at most
+$C_*R^{-D/2}+o(1)$ of the candidate residue class.
+By (3) there are arbitrarily large choices remaining.
+The shifts planted are the only readings in $J$,
+and $n=k+h$ has the specified residue. This proves
+the lemma.
+\end{proof}
+
+
+\section{Checking a computation in the order alone}
+
+Suppose we have unary predicates $A_0,A_1$ for
+the even and odd indices contributing positive
+readings of Lemma~\ref{plant}, the two predicates
+$B_e=R A_e$ for $e=0,1$, and the reference predicate
+$C=\{tR^j:j\ge0\}$. In our uses $t,R$ are positive
+integers. Write $A=A_0\cup A_1$, $B=B_0\cup B_1$.
+A row is the interval from a member of $C$ inclusive
+to the next exclusive. Being such an interval is
+expressible by order and membership alone. The
+mathematical fact supplying the reduction is
+\[
+           B\cap [tR^{j+1},tR^{j+2})
+              =R\big(A\cap [tR^j,tR^{j+1})\big),              \tag{4}
+\]
+with every color preserved. This order isomorphism
+need never be defined in the language.
+
+Fix a deterministic universal machine with one
+semi-infinite tape, and give each possible cell
+label a distinct integer $r=1,\ldots,r_0$.
+A label contains a tape symbol and optionally
+one head and control state. Encode one label by
+$0^r1$ and a nonempty row of labels by consecutive
+such strings followed by one extra $1$.
+Read the $A$ positions in order within a row, using
+their colors as bits. Take the initial string through
+the first adjacent pair $11$ in this \emph{restricted}
+order. Require this pair to exist, the bits used to
+be unambiguous and the resulting prefix to have
+the displayed form. For example one can choose
+two consecutive positions carrying ones, require
+that no such pair occur earlier, require a nonempty
+initial zero run, and test every zero run before
+the last bit against the fixed finite list of lengths.
+All tests are first-order, as is the identification
+of every cell by its final one, excluding the extra
+terminal bit. Use the same reading for $B$ where
+needed. Once a terminal pair has been read, later
+positions in this stream have no effect. By (4)
+the $B$ reading is exactly the preceding $A$ reading,
+including its cutoff.
+
+For an input to the machine ask for a finite consecutive
+sequence of rows with the following properties.
+\begin{enumerate}
+\item Each $A$ reading is a legal configuration
+with exactly one head. The first row is the initial
+configuration with the given input followed by blanks,
+and the last has an accepting state.
+\item In every row after the first, the $B$ cell
+positions and $A$ cell positions are disjoint and
+strictly alternate in their joint order, beginning
+with $B$ and ending with $A$.
+\item At every such pair of successive $B,A$ cell
+positions, the new $A$ label obeys the transition rule
+applied to the old $B$ label and its two neighbors
+in the $B$ cell order. Use boundary flags at the
+ends, and forbid an attempted move beyond the
+selected tape segment.
+\end{enumerate}
+Here and throughout the alternation requirement
+concerns \emph{cells}, not individual bits. Each
+bullet is first-order. Two reference points delimit
+the tested interval, universal quantification checks
+all consecutive reference pairs inside, and first,
+last, successor and predecessor in any specified
+finite suborder have first-order definitions. The
+given input is a fixed finite list in the formula.
+The transition rule is a fixed finite table. By (4)
+and alternation the cell counts agree and each new
+cell is matched to the correct old cell. Thus any
+satisfying interval certifies a genuine accepting
+computation. No choice of an incorrect matching
+is possible.
+
+Conversely, suppose the machine accepts in $m$ rows.
+Choose any common tape width $w$ large enough for
+this run. Use Lemma~\ref{plant} with $b=2$ and
+choose $\eta>0$ so small that the following points
+lie strictly inside $(1,1+\epsilon)$:
+\[
+                  p_{ji}=1+\eta\left(i+\frac{j}{m+1}\right),
+      \qquad 0\le j<m,\quad 1\le i\le w .                     \tag{5}
+\]
+Place the final one of cell $i$ of row $j$ inside
+a small open interval about $p_{ji}$. Take all
+intervals small enough that for each $j\ge1$ the
+previous and current lists strictly interleave as
+required, uniformly in these choices. The finitely
+many zero bits preceding each such one and the
+final extra bit have ample room in the remaining
+open gaps of their own row. Allocate disjoint open
+intervals for them too. The lemma realizes these
+strings as exact initial strings in the rows.
+Multiplication by $R$ preserves normalized position,
+so (5) gives the alternation for the copied $B$
+strings. All later readings are immaterial. This
+proves the reduction.
+
+In particular this argument works for $V$ in
+Theorem~\ref{main}(1) with $a=\alpha/5$, $R=5$,
+$t=1$, and $P=z+z^{-1}$. The even and odd
+subsequences have the conjugate roots $\alpha^2$,
+$\bar\alpha^2$ whose ratio has infinite order.
+It also works for $U$ with $P=2+z+z^{-1}$ and
+the same $a,R,t$, and for $T$ with
+$a=\gamma/125$, $R=125$, $t=650$ and
+$P=z+z^{-1}-1$. We recover their predicates next.
+
+\section{Folding the colors into one sequence}
+
+\subsection{Positive terms and order nine}
+
+For $n\ge1$, $U_n\equiv1\bmod5$. Indeed $V$ has
+recurrence $V_{n+2}=6V_{n+1}-25V_n$ and $V_1=6$.
+Also $U_0=4$. Thus no $U_n$ is divisible by five
+and every $5U_n$ is divisible by five but not by
+twenty-five. Both are even and the powers of five
+are odd. On $[s]$ in part (2) the three predicates
+are therefore distinguished by fixed residue tests.
+Further
+\[
+ U_n\equiv 2\cdot5^n+2(-1)^n
+       \equiv\begin{cases}4& n\text{ even},\\0& n\text{ odd}
+                    \end{cases}\pmod8.
+\]
+For the first congruence use $\Re(\alpha^n)\equiv
+(-1)^n\bmod4$. Multiplication by five preserves
+these two residues. This supplies the requested bits
+without any assumption of injectivity. Each fixed
+residue test is expressible in weak monadic logic
+by cyclic labelling of a finite initial interval.
+The displayed annihilator in part (2) follows by
+applying the common recurrence on the three
+progressions, with the variable $X$ replaced by $X^3$.
+
+\subsection{Removing one root}
+
+For $T$, again $T_n\equiv1\bmod5$ for all $n$,
+using $T_0=1$ and $V_{3n}\equiv1\bmod5$ for $n>0$.
+The positive $RT_n$ have exact $5$-valuation three.
+The reference points $650R^n$ have valuation $2+3n$,
+never zero or three. These three tests on the union
+therefore need only residues modulo $625$. To read
+the bit use reduction modulo $13$. In the Gaussian
+integer ring modulo $13$, $\gamma\equiv5i$ has
+square one, while $R\equiv8$ has square minus one.
+Thus $T_n$ has residues $1,5,3,8$ as $n\bmod4$
+runs from zero to three. For $RT_n$ first multiply
+the residue by the inverse of $R$. This decodes
+all five predicates.
+
+The part of the interleaving coming from the real
+powers has successive values $R^n(-1,-R,650)$.
+Upon division at position $h$ by $5^h$ this becomes
+the periodic list
+\[
+                            (-1,-25,26)
+\]
+of mean zero. Only the two nontrivial cube roots
+of unity occur in this periodic coefficient.
+Consequently this part is annihilated by $X^2+5X+25$.
+The other part uses $\gamma,\bar\gamma$ on the
+three progressions and is annihilated by
+$X^6+234X^3+15625$. This proves part (3).
+
+\subsection{Pure first-order tags}
+
+For part (4), at each underlying coordinate $x$
+coming from $U,5U$ or the powers of five we have
+the position $Dx$ in the predicate and at most
+one other position $Dx+d$ with $1\le d\le4$.
+Indeed the three underlying classes are disjoint
+and bits within each are unambiguous by the
+residue calculation in part (2). Distinct coordinates
+cannot interfere. Identify the positions $Dx$ by
+the absence of a predicate member among the preceding
+four positions. This is a first-order test since
+ordinary successor is definable from order, and
+$Dx$ itself is required to be present. The offset
+to any next member within four positions is $3,1$
+for even and odd $U$, and $4,2$ for even and odd
+$5U$. No such member means a power of five.
+The induced order on these representatives is
+precisely the required order of occupied coordinates.
+The reduction uses only this order. Reading the
+annihilators on the five progressions gives the last
+polynomial in Theorem~\ref{main}. This finishes
+its proof. \qed
+
+
+\section{Sharp logical thresholds for the positive example}
+
+We sharpen part (4), in its original signature of
+order and one unary predicate. In a prenex formula
+$\Sigma_j$ denotes at most $j$ alternating quantifier
+blocks starting existentially, and $\Pi_j$ starts
+universally. Denote by $\FO^j$ the fragment allowing
+at most $j$ variable names, with reuse.
+
+\begin{theorem}\label{sharp}
+For the fixed positive recurrence in Theorem~\ref{main}(4)
+the following hold.
+\begin{enumerate}
+\item The $\Sigma_2$ and $\Pi_2$ theories are decidable.
+The $\Sigma_3$ theory is recursively enumerable complete.
+Hardness already holds for
+$\exists^*\forall^c\exists^1$ with an absolute constant
+$c$.
+\item The two-variable first-order theory is decidable.
+Three variables suffice for undecidability.
+\item The full first-order, weak monadic and monadic
+second-order theories all have Turing degree $\mathbf 0'$.
+\end{enumerate}
+\end{theorem}
+
+We prove more than finite-factor decidability on
+the way. On any fixed number of consecutive geometric
+intervals we can decide arbitrary regular tests on
+the ordered list of colors. Undecidability arises
+when the number of consecutive intervals in one
+test is unbounded.
+
+\subsection{A uniform cutoff for gaps}
+
+Use the ordered set of underlying coordinates
+\[
+                \{U_n,5U_n,5^n:n\ge0\}.
+\]
+Give each its label among the five in part (4).
+By Section 4 these labels are unambiguous.
+For any positive integer $H$, beyond a computable
+cutoff all distinct readings, including two from
+the same source at different indices, have distance
+greater than $H$. We give details to keep this
+part independent of recent arithmetic results.
+
+By (2) any two close large readings have indices
+$n,m$ with $h=|n-m|=O(\log(2+\min(n,m)))$.
+Indeed their logarithms are their indices times
+$\log5$ with errors $O(\log(2+n))$, $O(\log(2+m))$,
+which first gives comparability. Divide their
+difference by $5^l$, $l=\min(n,m)$. The result
+is a Laurent polynomial of degrees between $-1$
+and $1$ at $z=(\alpha/5)^l$, with coefficients
+in $\Q(i)$ of logarithmic heights $O(1+h)$.
+It is not the zero polynomial. For the two
+oscillating readings an identity of constant
+terms would require their real scaling factors
+to agree, and equality of the coefficients of $z$
+would further require $(\alpha/5)^h=1$. Thus
+$h=0$ and the readings are the identical occurrence.
+The purely geometric case and the mixed case are
+immediate.
+
+After multiplication by $z$, each root $\xi$ of
+the resulting polynomial has bounded degree and
+logarithmic height $O(1+h)$, by the elementary
+polynomial height bounds. Equality to $z$ is
+impossible for large $l$ because
+$h_{\rm Weil}(z)=l h_{\rm Weil}(\alpha/5)$ grows
+linearly with positive slope. For each nonzero
+$\xi$, the effective linear forms in logarithms
+estimate with one varying algebraic number gives
+\[
+         |z-\xi|\ge
+              \exp(-C(1+h)\log(2+l)).
+\]
+Indeed it suffices to consider $\xi$ close to the
+unit circle. Use the complex principal logarithms
+of $\xi$ and $\alpha/5$, and a multiple of
+$\log(-1)$ to reduce the difference. The logarithms
+are bounded, the integer coefficients are $O(1+l)$,
+the field degree is bounded and just one logarithmic
+height can grow. This is the Baker--W\"ustholz
+bound with a fixed number of logarithms. Omit
+a zero logarithm if necessary. The leading
+coefficient is at least $\exp(-C(1+h))$ in modulus.
+Multiplying the bounds and restoring $5^l$ proves
+the effective gap assertion. Fixed small indices
+are handled using (2).
+
+In particular for any chosen cap on distances between
+successive predicate members, we can take a computable
+row cutoff such that the only within-cap gaps there
+are the internal offsets of the five tags, if they
+are within the cap. For the arguments below take
+the cap at least four. Beyond a single fixed cutoff
+there is also no equality between two different
+$U$ readings after normalization to their geometric
+rows, \emph{however distant the rows}. Indeed
+$U_n/5^j=U_m/5^{j'}$ forces $j=j'$ by the
+five-adic valuations, and then the gap assertion
+excludes different indices. A $U$ reading cannot
+lie at a reference point.
+
+\subsection{A finite number of rows}
+
+For $k$ sufficiently large and a fixed $l\ge1$,
+consider rows
+\[
+                [5^{k+j},5^{k+j+1})\qquad(0\le j<l).
+\]
+We include also the previous row $j=-1$. Make one
+word $W_l(k)$ of all $U$ readings in these $l+1$
+rows, ordered by their \emph{normalized} position
+$U_n/5^{k+j}$ in $[1,5)$. Each letter specifies the
+row $j$ and bit $n\bmod2$. There are no ties by the
+preceding argument. The actual five-label word on
+the $l$ original rows is obtained as follows. At the
+start of each row output a reference label. Scan
+$W_l(k)$, keeping the letters of that row and the
+previous one, with labels $A$ and $B$ respectively.
+Concatenate in row order. This fixed list of scans
+takes inverse images of regular languages to regular
+languages. Store simultaneously the transformations
+of a finite automaton under each scan and compose
+at the end.
+
+\begin{lemma}\label{finite}
+There is a common computable cutoff $k_*$ such that
+for each fixed $l$ every word $W_l(k)$ with $k\ge k_*$
+and every word obtained from it by inserting arbitrary
+letters of its alphabet occurs as some $W_l(k')$
+at arbitrarily large $k'$. For any regular language
+one can decide whether it contains any $W_l(k)$ with
+$k\ge k_*$, uniformly in $l$ and the language.
+\end{lemma}
+\begin{proof}
+Take the cutoff above, with $k_*\ge2$. Here
+$a=\alpha/5$, $P(z)=2+z+z^{-1}$. Write $z=a^k$,
+$h=n-k$ and use $F_h$ as in Lemma~\ref{plant}.
+The window for $F_h$ is $J=[5^{-1},5^l]$,
+with changes of row at the powers of five. A
+fixed lower bound $h_0$ suffices, with $k_*+h_0\ge1$
+after enlargement.
+
+For any actual $k\ge k_*$, the strict order and
+row tests on the finite list in the window persist
+on an open phase patch about $a^k$ through each
+finite shift cutoff $D$. For large $D$ the patch
+can be taken of inverse polynomial length in $D$
+with constants allowed to depend on $k,l$.
+Indeed (2) at $n=k+h$ makes all sufficiently
+large $h$ miss the window with an inverse power
+margin on $P$ before multiplication by $5^h$.
+The finite remaining tests, including the strict
+normalized order, have fixed nonzero margins.
+Thus (3) can be imposed. To insert a letter of
+row $j$ choose a small interval of normalized
+positions within the desired gap, and multiply
+by $5^j$ to get its target interval for $F_h$.
+Use the insertion step and final exclusion of
+Lemma~\ref{plant}, with the whole compact window
+$J$ as the forbidden region for other returns,
+keeping $k'\equiv k\bmod2$ and adjusting planted
+residues accordingly. Keep all old readings in
+small neighborhoods preserving their normalized
+order relative to the chosen intervals. Those
+steps used only (3), boundedness of the window
+and the selected zero estimates. This proves
+the first assertion.
+
+For decision run a search for an actual word in the
+language. In parallel, for successive $D$ consider
+each parity of $k$ and the finite list $h_0\le h\le D$
+on the entire phase circle. Require the same strict
+row tests, sorting only points in the window and
+requiring strict normalized order. Partition into
+the open sign arcs and test if \emph{any} expansion
+by arbitrary letters belongs to the regular language.
+This is finite real algebraic decision and ordinary
+finite automata reachability. If this is impossible
+for one $D$, no actual word passes, since all
+actual words retain these mandatory readings and
+can only add others.
+
+We prove termination in the remaining case. Suppose
+there is a passing expansion at every finite stage.
+Take a large integer $H$. For any phase $z$, at
+most one $0\le h\le H^8$ has
+$|P(a^h z)|<e^{-H}$. Otherwise two phases lie within
+$e^{-H/2}$ of $-1$, violating (1) upon taking their
+quotient. At a passing point for stage $H^8$,
+choose $D=H^2$ or $H^4$ so that
+\[
+                     D<h\le D^2
+\]
+contains no such shift. A passing expansion still
+exists after dropping all letters from shifts
+above $D$, since the dropped letters themselves
+can be inserted. Preserve the stage-$D$ strict
+tests and stay within $e^{-2D}$ of the chosen
+point. There is an arc doing this of length
+at least $\exp(-C_l D)$. Indeed each endpoint of
+the strict sign arcs at stage $D$ solves a nonzero
+polynomial of degree at most two in $z$ with
+Gaussian rational coefficients of logarithmic
+height $O_l(1+D)$, obtained by clearing $z^{-1}$
+in a comparison. Ignore identities outside the
+tested list. Distinct such endpoints have distance
+at least $\exp(-C_l D)$ by the algebraic height
+bound in bounded degree. Intersect the component
+containing the point with the indicated small
+neighborhood, using either side as available.
+The whole-circle case is immediate.
+
+On this arc no shift in the empty band can enter
+$J$, by the uniform Lipschitz bound and $D\ge H^2$.
+Thus we have a patch satisfying (3) at cutoff
+$D^2$. Restrict it, if needed, to a fixed fraction
+of its length on which there is room for the
+desired normalized insertions. To justify the
+size here one may instead first select the passing
+finite expansion on the entire sign arc, and
+take the middle half of the protected subarc.
+Each required normalized gap is then uniformly
+positive by compactness. If fixed target intervals
+do not fit a whole moving gap throughout this
+subarc, the following observation gives a further
+controlled shrink. Choose the middle point.
+Each relevant difference at it is bounded below
+by $\exp(-C_l' D)$ after choosing the point in
+the middle half a distance $\exp(-C_l' D)$ from
+all roots of the finitely many comparisons. There
+are $O_l(D^2)$ roots and their nonzero leading
+coefficients are bounded below by $\exp(-C_l'D)$.
+Factor the polynomials to obtain the bound, increasing
+the constant. The derivatives on the circle are at
+most $\exp(C_l'D)$. Hence a subarc still of length
+$\exp(-O_l(D))$ keeps, inside every gap, a fixed
+open interval for the new letters. Arbitrarily many
+distinct target subintervals can be placed in each
+such interval. Inequality (3) survives at cutoff
+$D^2$. Now plant this expansion exactly as before.
+It occurs at arbitrarily large $k$ and the positive
+search terminates. This proves the lemma.
+\end{proof}
+
+
+\subsection{Two quantifier blocks}
+
+Write $w$ for the binary membership word of the single
+predicate in part (4). Both letters occur infinitely
+often, runs of ones have length at most two, and runs
+of zeros have unbounded length. The last assertion
+follows from the gap estimate. All these properties
+refer to the full membership word, before any gaps
+are suppressed.
+
+Consider a sentence with existential variables followed
+by $r$ universal variables. Enumerate the order,
+identifications and bits of the existential witnesses.
+In each open gap they leave, including the prefix and
+the infinite suffix, it suffices to know the list of
+scattered subwords of length at most $r$. Indeed
+one can then check every order and equality pattern
+of the universal variables and every possible list
+of their bits, including coincidences with the
+existential witnesses. The suffix always contains
+every scattered subword. In finite gaps the list can
+be tracked by a finite automaton whose state only
+grows under inclusion. Each path after deleting
+self-loops has bounded length. Thus each possible
+final list gives a finite union of expressions
+\[
+                E_0^* e_1 E_1^* \cdots e_a E_a^* ,
+              \qquad E_i\subseteq\{0,1\},\
+                       e_i\in\{0,1\}.                         \tag{6}
+\]
+This also covers the empty gap. Concatenate such
+expressions with the specified existential bits.
+We must test whether some finite prefix has one of
+the resulting forms, with an arbitrary subsequent
+tail. Sentences with no existential variables have
+the direct scattered-subword test.
+
+Split at every free gap $\{0,1\}^*$. The resulting
+pieces must occur in order without overlap, with
+the first anchored at zero if there was no initial
+free gap. Test them greedily by the earliest possible
+end, which leaves all later options available. For
+a piece, replace $1^*$ by its possible lengths
+$0,1,2$ since longer runs never occur. Every remaining
+alternative has a fixed bounded number $q$ of ones,
+and each intervening, initial or final zero run has
+either a fixed length or a fixed lower bound. This
+includes alternatives of length zero. An anchored
+test is decidable by reading through the next $q+1$
+ones. A search beyond a given position for a piece
+of zeros alone is immediate by unbounded gaps.
+
+For the remaining unanchored test use the $q$ consecutive
+predicate members and also their predecessor and
+successor. It suffices to know consecutive distances
+capped at one more than all fixed requirements plus
+a constant, including the room for initial and final
+zeros. Choose a computable row cutoff after the given
+position where all gaps between the tags exceed this
+cap. All within-tag distances and counts are known
+from the five labels. The $q+2$ consecutive predicate
+members span at most $q+2$ rows, since every row
+contains a reference point. View rows of the coded
+predicate as intervals $[D5^j,D5^{j+1})$ with $D=16$.
+Tags never straddle such boundaries. Looking for
+the desired capped pattern within $q+2$ whole rows
+is a regular test on their label word, by expanding
+each tag to one or two members and inserting capped
+distances between tags. Lemma~\ref{finite} decides
+this test. Check occurrences beginning earlier by
+direct inspection through the first $q+2$ members
+past the cutoff, allowing the first member to have
+no predecessor. This handles also a long initial
+zero stretch crossing the cutoff. Once existence
+is known the earliest end is found by simulation.
+This proves $\Sigma_2$ decision, and complementation
+proves $\Pi_2$ decision. Fixed named positions can
+be included uniformly. For instance in a $\Sigma_2$
+sentence name an initial segment by existential
+variables and require its start and all adjacencies
+by universal tests. Dualize for $\Pi_2$.
+It follows by enumeration of the first witnesses
+that the $\Sigma_3$ theory is recursively enumerable.
+
+\subsection{Checking the entire interval by local rules}
+
+We give a second computation encoding. This time
+\emph{all} labels between successive reference points
+will participate. The goal is that errors can be
+detected by a contiguous pattern of bounded length
+in the five-label word. We first explain the freedom
+available for the construction.
+
+Take any finite run of $l$ transitions. Use the
+$l$ rows and one preceding row in Lemma~\ref{finite}.
+A word $W_l(k)$ describes one finite list of already
+present bits in these $l+1$ rows, sorted by normalized
+position. The lemma permits arbitrary insertions in
+this list. Consequently we can realize any rectangular
+array of prescribed bits with $l+1$ rows, read
+\emph{by columns from left to right, and within each
+column in increasing row order}, provided the
+existing list is a subsequence with its row labels.
+This column order implies that in the unnormalized
+merged word, between two successive reference
+positions in each of the $l$ checked rows there
+is a strict alternation
+\[
+                  B,A,B,A,\ldots,B,A .
+\]
+Indeed the $B$ bits come from the preceding row,
+and the ordering places each such bit just before
+the matching current bit in the two-row projection.
+Here only the relative order within the common
+normalized coordinate matters.
+
+To absorb the existing list, allow a free bit in
+the encoding of each tape cell. There is no constraint
+on its value in any row. Take enough blank tape
+cells at the right of the run, one distinct additional
+cell per existing letter of $W_l(k)$. Assign each
+such letter to the free bit of its indicated row
+in the corresponding additional cell, increasing
+the cell position strictly for each letter. In the
+prescribed column order this realizes the existing
+list as a subsequence, whatever its bits or row
+labels. Thus all the compulsory data, even in the
+initial and final configurations, can be used as
+part of the freely chosen padding. The choice of
+width is made after the finite compulsory list
+is known.
+
+For clarity, the following are details of a finite
+set of local checks. Use a fixed universal machine,
+allowing at least one step before acceptance. Each
+cell has a symbol including its tape symbol, optional
+state, a flag for its side of the head, a row type
+and an initial-input flag when appropriate.
+\begin{enumerate}
+\item Use a constant length binary code for each
+cell, including the free bit. Start with $110$ and
+then give each of a fixed number of data bits as
+the bit followed by zero, including the free bit in
+this convention. Thus the adjacent $11$ occurs
+only at starts. Invalid data strings are forbidden.
+For each row between two reference positions require
+nonempty bit pairs $B,A$ with this alternation, and
+parse the two bit strings into aligned cells.
+These are bounded checks. At the beginning require
+a code start in both strings. At each start require
+a valid complete block followed by the end or the
+next simultaneous start. Check both strings at once
+using at most two code lengths and the adjacent
+boundary if one is reached. This forces a full
+parsing by induction.
+\item Require the flags left, head, right to have
+first flag left or head, last flag right or head,
+and adjacent pairs among left-left, left-head,
+head-right, right-right. Only a head has a state.
+Thus each decoded configuration has exactly one
+head. Require the row type to be constant by adjacent
+checks. The types are initial, working and accepting.
+The accepting type requires an accepting head.
+The initial type requires the initial head on the
+first cell and an initial segment carrying input
+symbols, followed only by blanks. Use adjacent
+input flags forbidding return to the input segment
+from the blank part. We use nonempty inputs and
+at least one trailing blank.
+\item Require that each triple of neighboring old
+cells and the corresponding central new cell obey
+the transition rule, using the left and right
+boundary conventions of Section 3. Ignore the free
+bits. These are tests on a bounded number of successive
+bit pairs. Initial and final types and the specified
+input are required at the exposed ends of the whole
+region. In particular the first old row has the given
+input prefix and a blank flag on the next cell, and
+the last new row has accepting type. These end tests
+use a prefix of length bounded in terms of the
+input and a suffix of constant length. The constant
+row type makes it enough to test the final type at
+one end cell.
+\end{enumerate}
+Each of the local requirements, apart from the end
+tests, is imposed by excluding finitely many contiguous
+patterns of a fixed bounded length. This includes
+short or empty rows and incomplete blocks next to
+a boundary. The tested region starts and ends at
+reference labels, includes at least one intervening
+row and has no partial row at its ends. For internal
+reference positions check the rules on each side.
+The code tests ensure that the head and transition
+tests can use bounded offsets from a recognized
+start. The list of excluded patterns is independent
+of the input. Across rows (4) identifies an entire
+new string with the next old one. Hence the local
+rules are sound. The free-bit construction gives
+completeness for any accepting run.
+
+
+\subsection{Three blocks in the original signature}
+
+Here is the accounting of quantifiers. Each occupied
+coordinate in part (4) is a tag, either a singleton
+or two predicate members at distance one through
+four. Consecutive tags have between them a distance
+greater than four. The representative of a tag is
+its first position. A particular contiguous pattern
+of a fixed number of tags can be witnessed by
+existentially choosing their predicate positions
+and one neighboring predicate position on each
+side. Require strict increase and no intervening
+predicate member in any indicated gap. For each
+exact short distance include existential witnesses
+for all intermediate positions and exclude further
+intermediate positions by a universal test. For
+distance greater than four include four intermediate
+positions. The same single universal variable can
+check all exclusions. Thus such a witness costs
+$\exists^c\forall^1$ for some constant depending
+only on the pattern. We choose the tested interval
+away from the first tag, requiring a preceding
+predicate member, so there is no missing left
+neighbor. An interval can start arbitrarily late
+by Lemma~\ref{finite}.
+
+Choose the reference endpoints and the required
+initial and final patterns in the first existential
+block, including the extra witnesses for distances
+and adjacent tags. The exclusions for this part
+take one universal variable. Enumerating the finitely
+many choices of free bits or other unspecified data
+in a prescribed input prefix costs only additional
+initial choices, as do any allowed short initial
+patterns. A defect anywhere in the interval is
+the presence of one of the fixed forbidden patterns
+of Section 5, with endpoint restrictions if appropriate.
+The requirement that the represented tags be within
+the endpoints is quantifier free on their witnesses.
+A finite disjunction of these defect tests still
+has the form $\exists^c\forall z$ by padding and
+choosing a selector in the existential block
+(for instance by equality patterns). Here $c$ is
+absolute since the machine is fixed. Excluding defects
+therefore costs $\forall^c\exists z$. Together these
+give precisely the stated prefix after increasing
+$c$ by a constant. This proves the hardness assertion
+in Theorem~\ref{sharp}(1).
+
+\subsection{Variable count and Turing degree}
+
+For two variable names on a labelled order, begin
+by coloring each point by its unary label. At each
+round refine its color by adjoining the set of
+current colors strictly to the left and the set
+strictly to the right. After $r$ rounds, the colors
+of two marked points and their mutual order determine
+the truth of formulas of depth at most $r$ at those
+points. This follows by induction since requantifying
+one variable leaves only the other as a parameter.
+All needed color tables here are computable. Initially
+both colors occur infinitely often. Inductively keep
+a finite prefix and a tail on which the color is a
+fixed function of the original label, each tail color
+recurring infinitely. After both original labels
+have been seen on this tail, the sets to the left
+and right have stabilized forever. The new prefix
+and tail tables are found by finite computation.
+The same recursion gives the sentence test.
+
+For completeness, three names suffice to recover
+the whole first-order theory of an infinite labelled
+word from its three-variable theory. Assign intervals
+a trivial depth-zero type. At depth $r+1$ take the
+set of triples consisting of the depth-$r$ type
+strictly to the left of a point in the interval,
+the bit at the point, and the depth-$r$ type strictly
+to its right in the interval. These are finite tables.
+The realized types are definable with two boundary
+names (one or both absent for unbounded intervals)
+and one splitting name, by reusing the unused name
+in each half. Equality of types implies equivalence
+to that depth by the order game, answering a move
+with a matching triple and playing on the two halves.
+The reduction is effective. For example, after
+determining the type of the entire word at the depth
+of the given sentence, test consistency of its type
+formula with that sentence on an arbitrary binary
+$\omega$-word by the decidable monadic theory of
+$(\N,<)$, quantifying the label predicate. This
+proves part (2).
+
+To see the upper bound in part (3), first replace
+long empty runs for a given deterministic Muller
+automaton by finite runs of the correct length
+residue beyond a fixed threshold, as in
+\href{sorted.pdf}{\emph{Sorting oscillatory recurrences}}.
+The effect on every state and the states visited
+are preserved, by ultimate periodicity of powers
+of the empty-letter transition in a finite monoid.
+The gap estimate permits this replacement outside
+a computable prefix, between every two tags.
+The actual tag types and coordinate residues needed
+are determined by the kind of reading and its index
+residue modulo some integer $b$ after a further
+prefix, since the integer recurrences are ultimately
+periodic modulo any given modulus. Use a common
+multiple including two.
+
+The ordered sequence of tags enriched by these
+residues has a computable recurrent tail. Indeed
+the recurrence proof of Lemma~\ref{finite} works
+without change with indices modulo $b$ in place of
+the two colors, retaining $k\bmod b$ as well.
+This last residue also preserves the reference
+indices modulo $b$. Any finite string in the tail
+can be enclosed in a finite number of rows and
+therefore recurs. The enriched word is computable
+by (2). A finite transducer on it outputs the tags
+and representative gaps, remembering the preceding
+tag and its residue. The acceptance question is
+a Muller test on the enriched sequence, with the
+initial prefix and first gap handled separately.
+On a computable recurrent word, existence of a
+factor in a specified regular language is recursively
+enumerable, and a single occurrence implies arbitrarily
+late starts. The halting oracle thus supplies the
+recurrence criterion of Lemma 1.1 in
+\href{insertions.pdf}{\emph{Mandatory readings and
+free insertions}}. This gives the upper bound for
+full monadic theory. All three theories have the
+matching lower bound by first-order hardness. This
+finishes the proof of Theorem~\ref{sharp}. \qed
+
+
+\section{Two predicates versus three at order two}
+
+We return to arbitrary integer recurrences with rational
+data. The positive part here uses the arithmetic inputs
+of \href{synchronization.pdf}{\emph{When can several
+recurrence clocks be read together?}} and
+\href{insertions.pdf}{\emph{Mandatory readings and
+free insertions}}. In particular those proofs use
+OpenAI's
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{\emph{Schanuel's conjecture}},
+Theorem 1.1, and
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{\emph{Effective
+Zilber--Pink for mixed Shimura varieties}},
+Theorem 7.6 and Lemma 7.1. These inputs are not
+needed for the three-predicate negative assertion.
+
+\begin{theorem}\label{pair}
+The joint unary ranges of \emph{any two} simple integer
+linear recurrences of orders at most two have uniformly
+decidable monadic second-order theory on $(\N,<)$.
+One can include ultimately periodic filters on either
+sequence's indices, with separate range predicates
+for the filters. In contrast, just three unfiltered
+ranges of nondegenerate simple recurrences of order
+at most two suffice for undecidable weak monadic theory.
+\end{theorem}
+\begin{proof}
+For the negative assertion take $[V_n],[5V_n],[5^n]$.
+On the first two predicates the residues modulo eight
+are $2$ and $6$ for even and odd indices respectively,
+since $V_n\equiv2(-1)^n\bmod8$ and multiplication
+by five preserves these residues. Hence we recover
+all five predicates in part (1) of Theorem~\ref{main}.
+
+For the positive assertion call a sequence oscillatory
+if it has a nonreal conjugate pair of roots of modulus
+greater than one with infinite-order phase. All other
+sequences reduce on arithmetic progressions to bounded
+or regular cases or to finitely many nonnegative terms.
+Indeed their unbounded phases are roots of unity and
+one groups equal roots after taking a power. Bounded
+integer recurrences are eventually periodic. When
+neither sequence is oscillatory, Synchronization,
+Corollary 1.2, gives the result. When exactly one is
+oscillatory, apply the mixed range theorem in
+\emph{Mandatory readings and free insertions}.
+To check its condition (6), within any aligned
+growth group the oscillatory labels come from just
+one phase $\xi$ of infinite order. If at one common
+phase point two such shifted readings vanish,
+their unit arguments differ by $\xi^d$ with $d$
+the difference in original indices. A real-part
+test has just two antipodal zeros on the circle.
+Hence $\xi^d=\pm1$, forcing $d=0$. Thus every zero
+is available, and the regular labels have no zeros.
+When both sequences are oscillatory with multiplicatively
+independent growth moduli use the joint sorting
+theorem of \href{sorted.pdf}{\emph{Sorting oscillatory
+recurrences}}.
+
+It remains to consider two oscillatory sequences with
+multiplicatively dependent growth. Write their terms
+as
+\[
+            u_i(n)=2R_i^n\Re(c_i\xi_i^n),\qquad i=1,2 ,
+\]
+where the $\xi_i$ are algebraic of infinite order
+on the circle and $c_i$ are nonzero algebraic numbers.
+Take positive integers $p_i$ with
+$R_1^{p_1}=R_2^{p_2}=R$, increasing both by a common
+factor so the group generated by the joint phase step
+is connected. On $n=p_i l+s$, $0\le s<p_i$, the
+readings have the form
+\[
+                     R^l P_{is}(a^l)
+\]
+on a torus with dense algebraic rotation $a$. Each
+$P_{is}$ is twice the real part of a nonzero algebraic
+coefficient times a character. Merge labels when
+\[
+               P_{is}(z)=R^d P_{i's'}(a^d z)                 \tag{7}
+\]
+identically, keeping the shift and recording both
+sets of index residues. This is effective by comparing
+sup norms and characters. At any zero of one label
+there is no other zero among all shifts of labels
+from the same original sequence, by the antipodal
+argument. Thus each merged family has at most two
+labels. Outside an effective prefix the remaining
+positive readings have no ties and their gaps tend
+effectively to infinity. For example use Lemma 5.1
+of \emph{Mandatory readings and free insertions}:
+its difference argument only needs removal of the
+identities (7). Equivalently, bounded distances force
+aligned indices to differ by $O(\log n)$ by Baker,
+and the difference after division by the smaller
+power of $R$ is a fixed-degree Laurent polynomial
+of height $O(\log n)$ in the one-dimensional case.
+In higher dimension the cited lemma applies directly.
+
+We show that in the sorted list every word of the
+remaining labels with arbitrary aligned index residues
+modulo any fixed $b$ occurs consecutively arbitrarily
+late. In dimension two the two phase coordinates
+are independent, and one can choose zeros avoiding
+all other shifted tests, as in the insertion proof
+of the companion. In detail take the phase in the
+first coordinate giving the chosen zero and in the
+other an algebraic point outside all the other
+zero tests. Such a point exists by the algebraic
+selection argument of Section 4 of that companion,
+or simply by taking a root of unity outside the
+number field of the other zero targets and their
+shifts. Condition (6) there holds for every label.
+The insertion hypothesis proved there allows a
+whole word to be inserted in a single gap.
+
+In dimension one take a circle coordinate $z$, so
+after conjugating coefficients if necessary
+\[
+           P_{is}(z)=2\Re(c_{is}z^{d_i}),
+                                  \qquad d_i>0 .
+\]
+These exponents depend on the original sequence
+and not on the residue. For a label from $i$ with
+$d_i>d_{i'}$ we can choose a zero where no shifted
+test of the other source vanishes. Indeed all $2d_i$
+zeros differ by roots of unity. If two of them
+meet other-source zeros at respective original
+offsets $j,j'$, the ratio of the other two vanishing
+arguments gives $\xi_{i'}^{j-j'}$ times a root of
+unity equal to $\pm1$. Hence $j=j'$. A single
+other-source offset can cover at most $2d_{i'}$
+of our zeros. This proves the choice. For $d_i\le
+d_{i'}$ choose any zero. At most one other-source
+shift vanishes there. If it belongs to an identity
+(7), it has already been merged and no further
+partner can occur.
+
+Write $w$ for the chosen algebraic zero of a label
+$P$, and move to $we^{\pm it}$ in the direction
+giving positive values for small $t>0$. The selected
+test and its possible partner, including the latter's
+relative growth factor, are exactly
+\[
+                     C\sin(d_i t),\qquad
+                     C'\sin(d_{i'} t),\quad C>0
+\]
+for a real nonzero $C'$. Unless the limiting ratio
+is one, a sufficiently short compact interval $J$
+about one excludes the partner whenever the chosen
+value after common scaling is in $J$, for sufficiently
+small $t$. Make the same choice of $J$ for all
+finitely many labels. In case of equal slopes and
+equal frequencies the functions are identical and
+were merged. In the only remaining case
+$d_{i'}>d_i$ and the slopes agree. The partner
+is then \emph{strictly smaller} for small positive
+$t$, by the cubic terms, and their difference is
+bounded below by a positive constant times $t^3$.
+
+Now use the construction of Lemma~\ref{plant} on
+this short interval $J$ with $R$ the common modulus
+and all remaining labels. Here the angular zeros of
+a label need not be roots of unity. They are fixed
+algebraic numbers, so (1)--(2) hold with the obvious
+fixed target quotients wherever there is no exact
+return, by the same linear forms estimate. Initial
+exact zeros on an individual orbit can occur only
+at bounded indices by the infinite-order property.
+At the chosen center for a shift $s$ the estimate
+for $P_{i's'}(a^{h-s}w)$ holds except for the chosen
+shift and its possible single partner. All other
+exclusions in the proof are unchanged, taking finite
+unions for the labels. The partner, if of equal
+slope and different frequency, gives a value below
+the chosen one by at least a constant times $R^{-2s}$
+after scaling, since $t\asymp R^{-s}$. Use arcs
+of radius $R^{-5s}$ instead of $R^{-2s}$ to preserve
+this strict order. The measure condition (3) is
+still preserved with cutoff $s^2$.
+
+Plant the requested string from \emph{right to left}.
+Initially $J$ has no protected readings after the
+initial exclusions, exactly as in the proof of
+Lemma~\ref{plant} upon shortening $J$. At each step
+keep an open gap below the already selected string
+and above all unwanted protected readings of $J$.
+Plant the next letter inside this gap. The only
+new unwanted protected reading possible in $J$
+is strictly below the newly selected letter, leaving
+a smaller open gap. Shrink the arc as just specified
+to make the gap persist on the patch. After the
+finite construction exclude all remaining high
+shifts by the same final estimate. Reading from a
+point in the last gap to the top of $J$ yields
+exactly the requested consecutive string.
+
+Finally, for any Muller automaton compress the
+eventually long blank gaps by their residues modulo
+a finite period. All required values and predicate
+labels modulo the fixed periods are computable from
+the merged label and aligned index residue after
+a computable prefix. Every label of this finite
+alphabet occurs for every aligned residue since
+the relevant rotation has dense powers on every
+progression and the real-part test takes positive
+values. The sorted label word is computable by
+the growth estimates and contains every finite word
+arbitrarily late. A deterministic finite automaton
+on such an input eventually enters a bottom strongly
+connected component and visits all of its states
+infinitely often. To see both assertions, concatenate
+paths sending each outstanding initial state into
+a bottom component, then within a given bottom
+component concatenate paths ensuring a visit to
+all states from each possible start. Each of the
+required finite words occurs arbitrarily late.
+This gives the Muller procedure, with the finite
+transducer for the gap expansion incorporated, as
+in Sorting. This proves Theorem~\ref{pair}.
+\end{proof}
+
+\end{document}

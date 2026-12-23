@@ -1,0 +1,326 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{A bit algorithm for bounded exponential quantifiers in fixed dimension}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Using the Kummer gap input in the companion separation
+paper, we extend its decision theorem to arbitrary Boolean tests
+under alternation. The main additional issues are retaining witnesses
+in open fibers, sampling close sections, and controlling the bits of
+auxiliary Pfaffian formulas. We describe a cylindrical construction
+in the original variable order. This is a theoretical polynomial
+bound with no practical exponent supplied.
+\end{abstract}
+
+\begin{theorem}
+Fix $d$. Consider a prenex real sentence with at most $d$ variables,
+each ranging over a closed rational interval in $[-B,B]$. Its
+quantifier-free part uses arbitrary Boolean combinations of sign
+tests of integer polynomials in $x_1,\ldots,x_d,e^{x_1},\ldots,e^{x_d}$.
+Charge the degrees, coefficient bit lengths, interval endpoint
+bit lengths and formula length to the budget $B\ge2$. Using
+the gap input in \emph{Separating isolated exponential zeros from
+arbitrary components}, truth is decidable in deterministic time
+polynomial in $B$. Moreover a cylindrical tree with signs and
+exact sample descriptions can be produced within this bound.
+\end{theorem}
+
+\paragraph{Scope and dependencies.}
+Use the companion \texttt{separation.tex}, Theorems on local constancy
+transfer and existential decision. Its frontier dependency is the
+Kummer application of OpenAI, \emph{Effective Zilber--Pink for
+mixed Shimura varieties}, December 11, 2026, Theorem 7.6(ii).
+All dimensions below, including
+duplicated variables, are bounded by functions of $d$. Polynomial
+means polynomial for fixed $d$, including in the magnitude of the
+range and the degrees, with no assertion for succinct polynomial
+circuits. Degenerate intervals can be retained as singleton tests
+inside larger boxes by guarding their quantifiers.
+
+The geometric strategy follows Binyamini and Vorobjov,
+\href{https://arxiv.org/abs/2004.06411}{\emph{Effective cylindrical
+cell decompositions for restricted sub-Pfaffian sets}}, especially
+Lemma 18 and Proposition 19 (BV). We supply the construction needed
+for bit complexity. In particular we use an interior maximum
+for fiber cutting, since choosing a frontier point need not give
+a witness in an open set. To handle sections that project from
+different witnesses we test their intersections explicitly.
+No oracle for connected components is assumed.
+
+\section{Operations}
+All auxiliary sets are in bounded rational boxes. Call a set basic
+if it is specified by polynomial-exponential equations and strict
+inequalities as above. Include the signs of all box faces in a
+decomposition into basic sets. We use finite unions and general
+Boolean combinations of such sets, still without quantifiers in
+their descriptions. Projection always retains a witness description
+in the original or an enlarged box. We use standard o-minimal
+dimension and finiteness facts for restricted analytic functions.
+For polynomial bounds on connected components one may use BV
+Fact 17 with the fixed exponential chain, or the elementary
+zero-dimensional bound below.
+
+Here are the operations with polynomial bit bounds. We include
+details of the uniform versions because the derivatives and the
+number of parameters matter.
+\begin{enumerate}
+\item Convert a Boolean combination to basic pieces by enumerating
+realizable sign patterns of the polynomials with the exponential
+coordinates treated as additional independent variables. This uses
+standard fixed-dimensional real algebraic algorithms. Patterns
+empty on the graph do no harm. The existential decision theorem
+can discard empty pieces. Duplicating variables, taking products
+and imposing coordinate equalities all preserve the format.
+
+\item We need weak stratification into smooth basic pieces with
+specified independent equations cutting them out locally, including
+stratification only along fibers with base coordinates as parameters.
+See Gabrielov and Vorobjov,
+\href{https://www.math.purdue.edu/~agabriel/GV02.pdf}{\emph{Complexity
+of Computations with Pfaffian and Noetherian Functions}},
+Theorem 6.2 (GV). Here is a direct version. Given some already
+selected independent equations on a nonzero minor chart, take
+their determinant tangent fields in the remaining free coordinates,
+as in the companion strict-test proof. Use only fiber coordinates
+when requested. Test each further equality by ordered iterated
+derivatives through a polynomial order. This suffices: any finite
+order on the manifold is bounded by cutting to a generic smooth
+curve and applying the counting fact of the companion to the
+resulting isolated intersection. The bound is effective from
+Khovanskii's formula. At a first nonzero order the ordered words
+suffice because the principal symbols span the symmetric power.
+There are polynomially many ordered multi-indices. If all vanish
+the tested functions vanish on the manifold germ and the piece
+is open there. Otherwise split by the first nonzero derivative
+(in increasing total order), retaining the vanishing of every
+previous test. Removing its outermost field gives a new zero
+equation with independent differential. Recurse on all retained
+equalities on the new minor chart, splitting the nonzero tests
+by sign. Depth is bounded by dimension. Degree and bit bounds
+are polynomial since each word uses fixed fields, increasing
+degree additively and log coefficient norm by the field log norm
+plus logarithmic degree cost per step. This also stratifies
+by ranks of specified projections: impose minor conditions on
+each smooth piece, retaining the full-dimensional open subpieces
+and recomputing ranks on lower-dimensional pieces. There are
+only boundedly many dimensions.
+
+\item Ordinary closure and frontier have polynomial descriptions.
+We use the analytic input GV Corollary 4.5 and Theorem 5.2.
+For clarity, for a basic set with equations $f_i=0$ and tests
+$g_j>0$ take even $\kappa$ above the explicit bound there,
+polynomial in the degrees for fixed dimension and chain.
+At center $a$ the test is membership of $a$ in the closure
+of a semialgebraic set in $x$ with conditions
+\[
+   |T_{\kappa^2,a}f_i(x)|\le |x-a|^{\kappa^2},\qquad
+   T_{\kappa,a}g_j(x)>|x-a|^\kappa .
+\]
+Here use Euclidean distance and Taylor polynomials, and include
+both signs of each equation. Include the original point test
+separately if needed. Taylor coefficients are polynomials in
+$a,e^a$ with polynomial degree and bit length by graph
+differentiation. Eliminate the distance quantifiers and $x$
+by fixed-dimensional real algebraic quantifier elimination with
+$a,e^a$ kept independent, then substitute back. The surrounding
+open domain for the exponential chain can be all of real space.
+Take unions for closure, and subtract the original set for
+frontier. This uses only the ordinary closure theorem.
+\end{enumerate}
+
+\begin{lemma}[Finite fibers with witnesses]
+A projection can be represented by a subset of its source with
+finite fibers, in polynomial bit complexity.
+\end{lemma}
+\begin{proof}
+Fiber-stratify. For each positive-dimensional smooth basic fiber
+piece let $P$ be the product of its strictly positive tests (one
+if empty). On every connected component $P$ is positive and
+vanishes on its missing frontier: all equalities persist and at
+least one strict inequality fails there. A component is closed
+in the piece. If $P$ is nonconstant there, its positive maximum
+is attained in the component by compactness of the closure. Its
+critical set there has smaller dimension by real analyticity.
+If $P$ is constant the component is compact and some coordinate
+is nonconstant, so has a maximum with the same property.
+Take the critical sets of $P$ and all fiber coordinates by minors,
+fiber-stratify each and keep pieces of strictly smaller fiber
+dimension than the current piece. In the indicated component
+the desired point cannot lie in a full-dimensional critical
+piece, which would be open there. This keeps witnesses and stays
+inside the original fiber. Iterate down the dimensions.
+\end{proof}
+
+In particular dimensions of projected sets are computable by
+rank stratification and emptiness. The number of points of a
+finite fiber is polynomial, uniformly even at transcendental
+parameters: fiber-stratify it and use the counting fact on the
+independent equations on its zero-dimensional pieces. For an
+entire bounded box one may subdivide into polynomially many
+small boxes or simply use the real exponential Pfaffian chain.
+
+
+\section{Projection and lifting in the original order}
+
+We detail a recursive construction for any family of projections
+to $(x,y)$, where $x$ is the base of dimension $n-1$ and $y$
+is the last retained coordinate. A witness attached to a projected
+set is freshly renamed and never identified with a later choice
+in the original sentence.
+At the top include the full box and both endpoint graphs.
+The recursion produces connected cylindrical cells (continuous
+sections and the bands between them) compatible with every
+projection. We need only a tree and samples, not quantifier-free
+formulas for its cells.
+
+At fixed $n$ work on a stage with union of base images $D$ of
+dimension $k$. For each source first cut to finite fibers over
+$(x,y)$ and rank-stratify for $x$ and $(x,y)$. Every piece then
+immerses into $(x,y)$ by the constant rank theorem. The possibilities
+are the following.
+\begin{itemize}
+\item Base rank below $k$ will be exceptional.
+\item Base rank $k$, dimension $k$: the piece locally maps
+diffeomorphically to its base image. Call it a sheet.
+\item Base rank $k$, dimension $k+1$: the piece maps locally
+to a relatively open region over its base image.
+\end{itemize}
+Add a family of sheets covering the base up to lower ranks by
+cutting the sources to finite fibers over $x$ alone and stratifying.
+Give these auxiliary pieces fixed endpoint height, retaining all
+other data as witnesses. Include both endpoints this way.
+For each dimension $k+1$ piece add its frontier in the full
+source coordinates, stratified and cut to finite fibers over
+$(x,y)$, as further sheets or lower ranks. Its dimension is at
+most $k$ by the frontier dimension inequality. These extra
+sheets control boundaries even when a limiting witness was lost.
+
+Construct an exceptional set $E\subset D$ of dimension less
+than $k$ as follows, always keeping descriptions by projections.
+Intersect the union of exceptions with $D$ at the end.
+\begin{enumerate}
+\item Include lower base ranks and the base images of all sheet
+frontiers. The latter have dimension below $k$.
+\item For every pair of sheets, including a sheet with itself,
+form their fiber product over $x$. Its dimension is at most $k$
+by finite fibers. Stratify and exclude base images of strata of
+dimension below $k$. At remaining intersections the local base
+images agree as germs: a $k$-stratum of the product projects
+immersively to each sheet by injectivity of the base differential,
+hence openly. Repeat with equality of $y$ imposed. This ensures
+that meeting height graphs agree locally as well.
+\item For each sheet and each original projected set impose
+membership of its height point by a fiber product over $(x,y)$
+with the cut source. This is finite over $x$. Stratify and
+exclude base images of lower-dimensional pieces and frontiers
+of the $k$-pieces. This last test keeps track of membership
+even if an open region and the projection of its frontier overlap.
+\end{enumerate}
+Outside $E$ the union of sheet base images is locally a smooth
+$k$-manifold and equals $D$ there. More explicitly, at a good point
+every sequence of sheet witnesses approaching that base has a
+subsequence converging in the bounded closure. The limit belongs
+to the sheet by the frontier exclusions. There are finitely many
+lifts, and the product tests identify their local base germs.
+Lower-rank parts need not persistently stay away if only their
+images were removed; we may and do remove the closures of every
+listed lower-dimensional exception in the ambient base before
+intersecting with $D$. This is implemented by closing its bounded
+witness set before projection. Consequently there is a relative
+neighborhood with precisely this smooth base structure.
+A dimension $k+1$ piece through such a base point projects openly
+into that manifold times the height line by full rank.
+
+Over a connected cell $C$ contained in $D\setminus E$ the distinct
+sheet heights are thus a finite ordered list of continuous functions.
+Local lifts exist by the rank condition, no additional lifts can
+appear by compactness and the frontier exclusions, and meeting
+heights agree locally. Ordering removes any need to choose a global
+label for a lift. Membership in each input projection on a section
+is open and closed on $C$ by test 3: a witness persists by local
+openness (the kernel of the projection differential to the sheet
+has zero retained coordinates, hence is zero by immersion of the
+other factor, and both dimensions are $k$). Any converging sequence
+has a witness by exclusion
+of the frontiers. In an intervening open band only dimension
+$k+1$ pieces can contribute. Their images are open there, and
+a limit missing from a piece must project from its frontier,
+whose heights were included as sheets or excluded. Thus membership
+is constant throughout the connected band. This proves compatibility.
+
+For the exceptional part restrict each input projection to $E$
+by attaching a witness for $E$. Include $E$ times the full height
+interval as well. Repeat at the same $n$ with strictly smaller $k$.
+This is done before computing a single common decomposition of
+the base in dimension $n-1$: collect all stages' base domains and
+exceptions and recurse on those projected sets together, including
+the base box. Each resulting base cell selects one regular stage
+or is outside all inputs. The latter case needs only endpoints
+and the intervening band. The zero-dimensional base is a singleton.
+The dimension descent has bounded depth, witness products have
+bounded arity and all list operations have polynomial cost.
+The number of heights at each sample is polynomial by finite
+fibers. It follows that the total tree size is polynomial.
+
+\section{Sampling and the bit bound}
+
+A sample is represented by a bounded existential system with a
+unique projected coordinate tuple. Its witnesses need not be unique.
+Initially there are no coordinates. Membership of a sample in a
+stage domain or exception is an existential test by attaching its
+witness. To find heights over it, take the union of the stage's
+sheet formulas with the sample constraints. The set of possible
+heights is finite. Bisect the rational height interval, testing
+emptiness and existence of two distinct heights by existential
+queries with duplicated witnesses. Use separate singleton tests
+at dividing points. Keep a height symbolically by its unique
+isolating interval and the formula. To put a rational sample in
+a band, refine neighboring intervals until separated, using an
+intermediate dyadic. These constructions introduce only boundedly
+many extra variables per level, since many alternatives can use
+the same padded witness coordinates.
+
+Here is the necessary quantitative justification for bisection.
+For a bounded basic family of the given polynomial format with
+a finite coordinate projection, any two distinct projected values
+differ by at least $\exp(-B^{O(1)})$. Take witnesses in the
+product, impose their sign patterns, and use the smooth strata
+from Section 1. The difference is constant locally on the real
+stratum, by finiteness. The independent equations cut out a smooth
+complex germ there. The constancy extends to this germ by real
+analytic coordinates and uniqueness of holomorphic extension.
+Apply local constancy transfer to those equations and the difference,
+as in the critical-value proof of the companion paper. A negligible
+nonzero difference on scales $u=B^j$ with $j$ tending to infinity
+would equal its value at the gap representative, impossible.
+All witness coordinates are bounded by the polynomial budget.
+For a union use the pair of pieces containing the witnesses.
+Importantly this argument is applied to the original stack at
+the current sample, before including any trial bisection
+endpoints. Endpoints of the whole height interval are already
+sections. Thus only polynomially many bits are needed at this
+level, and the new sample has polynomial size by fixed-depth
+induction. Bisection can stop by the two-height test without
+knowing the separation exponent.
+
+At the leaves test the original signs by existential queries
+on the samples. Collapse the tree in reverse quantifier order,
+using disjunction for existential and conjunction for universal
+quantifiers. Each child section or band is nonempty over every
+point of its parent, so the resulting truth values are constant
+on parent cells. This completes the proof.
+
+\paragraph{What is and is not effective.}
+The existential algorithm relies on the existence of fixed powers
+in the gap argument. The resulting polynomial-time inclusion
+does not give a usable implementation with certified numerical
+cutoffs today. In particular the bit analysis supplies neither
+an unbounded real exponential decision procedure nor a bound
+polynomial in the number of quantified variables.
+\end{document}

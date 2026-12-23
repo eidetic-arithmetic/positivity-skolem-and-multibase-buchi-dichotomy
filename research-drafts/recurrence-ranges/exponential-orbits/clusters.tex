@@ -1,0 +1,795 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\dd}{\mathrm d}
+\title{Arbitrary finite patterns in the range of one recurrence\\
+\large Undecidability in ordered addition at order two}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Take the positive values of a simple integer recurrence.
+Either each multiplicative interval of fixed ratio contains
+boundedly many distinct values, or on one fixed interval
+the rescaled ranges approximate every nonempty compact
+subset in the Hausdorff metric. We give an effective
+criterion. In the second case the range alone makes
+first-order logic over ordered addition undecidable.
+One unbounded existential integer suffices if followed
+by eight bounded variables in three blocks.
+
+This happens for the trace of $(3+4i)^n$, of order
+two, and even for the everywhere positive recurrence
+obtained by adding $2\cdot5^n$, of order three.
+For the two examples the proofs use only classical
+results. The general criterion uses recent arithmetic
+inputs. The logical step works for any predicate with
+the indicated approximation property. It enforces
+exact finite computation grids by local inequalities
+robust to arbitrary small perturbations and duplication
+of the intended points.
+\end{abstract}
+
+\section{A threshold}
+
+Let $\N=\{0,1,\ldots\}$. For $S\subseteq\N$ consider
+\[
+                    (\N,0,1,+,<,S).
+\]
+An order-$d$ integer recurrence here has integer values,
+possibly of either sign, and satisfies a homogeneous
+linear recurrence of order $d$ with rational constants.
+We use the minimal order. The word \emph{simple} means
+that after removal of a finite prefix its power sum
+has distinct nonzero roots with constant coefficients.
+
+\begin{theorem}\label{examples}
+For either of the individual predicates
+\[
+ \begin{split}
+ S_2&=\{(3+4i)^n+(3-4i)^n:n\in\N\}\cap\N,\\
+ S_3&=\{2\cdot5^n+(3+4i)^n+(3-4i)^n:n\in\N\},
+ \end{split}
+\]
+truth of sentences with prefix
+\begin{equation}\label{prefix}
+ \exists x\ \exists y,v\le 2x\
+   \forall p,q,r,s\le 2x\ \exists u,w\le 2x
+\end{equation}
+and quantifier-free matrix is recursively enumerable
+complete. The second sequence is strictly positive.
+Over $(\Z,0,1,+,<)$ one can take the full signed range
+of the first, restricting tests to nonnegative arguments.
+For order one the full first-order theory is decidable.
+\end{theorem}
+
+Each bounded variable in \eqref{prefix} ranges from
+zero to the displayed bound. Thus this is a fragment
+of ordinary first-order logic with prefix
+$\exists^3\forall^4\exists^2$. The matrix can have
+numerals of arbitrary size. In contrast, arbitrary
+existential tests with these predicates, including
+negative occurrences, are decidable by the companion
+\href{sparse-images.pdf}{\emph{Addition with images
+of exponential maps}}.
+
+There are no indices available to the logical test.
+The order-two statement is sharp for integer sequences
+allowing signs. The later companion
+\href{power-threshold.pdf}{\emph{One quantifier
+alternation with two power predicates}} shows
+that $2^n+3^n$ also gives undecidability, hence
+order two suffices even with strict positivity
+and strict increase. Its proof uses a different
+source of arbitrarily small differences.
+
+\subsection{Geometry of the range}
+
+Say that $S\subset\N$ has the following approximation
+property on $[a,b]$, $0<a<b$. For every nonempty
+finite $F\subset(a,b)$ and $\epsilon>0$ there are
+arbitrarily large real $L$ such that
+\begin{equation}\label{pattern}
+             \dd_{\rm H}\big(L^{-1} S\cap[a,b],F\big)
+                                       <\epsilon ,
+\end{equation}
+where $\dd_{\rm H}$ is Hausdorff distance and the
+set on the left is required to be nonempty.
+In words, every target is approached and every actual
+point in the window is near a target. There is no
+bound on the number near one target. By finite
+approximation this is equivalent to the same assertion
+for every nonempty compact subset of $[a,b]$.
+
+\begin{theorem}\label{logical}
+For any $S$ with \eqref{pattern} on some interval,
+the halting problem reduces to \eqref{prefix}.
+If membership in $S$ is computable, this fragment
+is recursively enumerable complete.
+\end{theorem}
+
+\begin{theorem}\label{dichotomy}
+For the nonnegative value set of a simple integer
+recurrence, or any finite union of such sets,
+the following alternatives are exhaustive,
+exclusive and effectively distinguished.
+\begin{enumerate}
+\item For each $C>1$ there is a uniform bound on
+$|S\cap[X,CX]|$ for $X\ge1$.
+\item Property \eqref{pattern} holds on some fixed
+interval. In fact one can take $L=e^k$ with positive
+lower density of suitable integers $k$ for each
+fixed $F,\epsilon$. The fragment \eqref{prefix}
+is recursively enumerable complete.
+\end{enumerate}
+\end{theorem}
+
+The test for the second case is the presence on
+some arithmetic progression of an exponential
+leading term whose normalized value approaches
+zero through positive values. Section~\ref{arith}
+gives the precise form. Thus even one exceptional
+progression determines the answer to this geometric
+question about the union. We do not assert that
+the first case by itself determines logical
+decidability.
+
+\section{Finite computation from an approximate pattern}
+\label{logic}
+
+We prove Theorem~\ref{logical}. The idea is to use
+the same difference twice. A pair of sufficiently
+nearby points gives one cell, and its internal gap
+gives the cell's label. Two much larger prescribed
+differences then give the two directions of a
+finite rectangle. The new difficulty is that
+these differences are only approximate.
+
+Fix a deterministic universal machine on a one-sided
+tape whose acceptance problem on unary inputs $1^m$,
+$m\ge2$, is recursively enumerable complete. Its
+accepting state can idle. Forbid moves off either
+end of a proposed finite tape. All labels below
+are from one fixed finite alphabet. They include
+left, right, initial and final boundary flags.
+Each carries a tape symbol possibly marked with
+a head and state, and copies of the symbols
+including head data of its immediate left and
+right neighbors, with an outside symbol on the
+corresponding boundaries. This gives the usual
+local test of a machine transition from three
+symbols to one.
+
+\subsection{Forcing a rectangle}
+
+We give the geometric rules abstractly first.
+Fix horizontal and vertical spacings $H,V>0$,
+$V\ge 2H$, and set
+\[
+                          \eta=\frac{1}{100(m+1)}.
+\]
+There is a finite family of records, each with
+an anchor on the real line and one label. Allow
+repeated anchors. Impose the following rules.
+\begin{enumerate}
+\item Two anchors differ in absolute value by
+at most $\eta H$ or by at least $H/2$. In the
+first case their labels agree.
+\item For a directed difference $d$ between
+anchors and $D=H,V$, declare an edge of that type
+when $|d-D|<H/10$. Every such edge must satisfy
+$|d-D|\le\eta H$.
+\item Each record has an outgoing horizontal
+edge unless flagged right, when it has none.
+Similarly it has an incoming horizontal edge
+precisely off the left boundary, an outgoing
+vertical edge precisely off the final boundary
+and an incoming vertical edge precisely off the
+initial boundary.
+\item The initial and final flags agree across
+horizontal edges. The left and right flags agree
+across vertical edges. No record has both left
+and right flags or both initial and final flags.
+\end{enumerate}
+Closeness in the first rule is an equivalence
+relation. Indeed, along two close steps the
+distance is still less than $H/2$. Edges are
+independent of representatives, since after
+changing both representatives the error is
+at most $3\eta H<H/10$. On the classes, each
+edge type gives a partial injection, because two
+possible images or preimages have distance at
+most $2\eta H$.
+
+The classes with their horizontal edges form
+disjoint finite paths. The same is true vertically,
+since the edges strictly increase anchor position.
+If a horizontal path is not final, every vertex
+has a vertical image. These images form an entire
+horizontal path in the same order. Indeed, on
+a horizontal edge the difference between the two
+images differs from $H$ by at most $3\eta H$,
+so gives a horizontal edge. The left and right
+flags are preserved. The same argument holds for
+vertical preimages of a noninitial path. Thus
+vertical adjacency of paths is itself a partial
+injection and has no cycle, by strict increase
+at the left endpoints. Every component is exactly
+a rectangle. There is no need to exclude the
+presence of other components.
+
+Test horizontal consistency of neighboring symbols
+and the local transition at every vertical edge.
+In a final row require that any head be accepting.
+On each initial row require an initial head at
+the left end only. Let $x$ be a particular anchor
+flagged left and initial. Require the underlying
+symbol at every initial anchor $p$ to be one for
+\begin{equation}\label{input}
+                       2(p-x)<(2m-1)H
+\end{equation}
+and blank otherwise, requiring blank at a right
+endpoint. The component of $x$ starts with exactly
+the requested input. For the $j$th site from $x$,
+counting from zero, the distance lies between
+$j(1-\eta)H$ and $j(1+\eta)H$ using $x$ itself
+for the first site. For $j\le m-1$ this is below
+$(m-1/2)H$, and for $j\ge m$ it is above. The
+right endpoint therefore forces at least $m+1$
+sites. The same classification holds for close
+duplicates at the first site. Induction on rows
+now gives one head per row and a genuine accepting
+run. The requirements on any other components
+cannot invalidate this implication.
+
+\subsection{The actual formula}
+
+Choose a rational $0<\theta<1$ and a real
+$\xi\in(a,b)$ with $(1+\theta)\xi<b$.
+For each label $\sigma$ fix an open interval
+$I_\sigma$ with rational endpoints inside
+$(1/200,1/50)$, with disjoint closures. Use
+$1/100$ in the interior of the interval for the
+initial leftmost label. This label is fixed,
+since $m\ge2$, the first two symbols are ones,
+and neither width nor height is one.
+
+Use the first three variables of \eqref{prefix},
+requiring $x\ge2$, $y>x$ and $v\ge2H$, where
+\[
+                         H=100(y-x),\qquad V=v.
+\]
+A record of label $\sigma$ is an ordered pair
+$(p,q)$ with
+\[
+    p,q\in S,\qquad x\le p<q\le(1+\theta)x,\qquad
+                          (q-p)/H\in I_\sigma .
+\]
+Its anchor is $p$. Require $(x,y)$ itself to be
+a record of the initial leftmost label. All these
+are quantifier-free tests by clearing denominators
+and moving negative terms to opposite sides.
+
+Use the universal variables for two arbitrary
+records $(p,q)$ and $(r,s)$. All the preceding
+rules except existence of neighbors use only
+one or two records at a time. In particular each
+forbidden edge is checked by this universal test.
+For existence use $r=0,1,2,3$ as four possible
+requests at $(p,q)$, one for each direction.
+Whenever a neighbor is required, the final
+$(u,w)$ must be a record giving that edge in the
+requested direction. This use of $r$ is independent
+of the pair tests. All four choices occur since
+$2x\ge4$. In the absence of a request the final
+pair can be arbitrary. Every record is in the
+quantified range. Thus \eqref{prefix} suffices.
+
+\subsection{Realizing a run}
+
+Suppose the machine accepts. Choose a rectangular
+run with $W\ge m+1$ columns and $T\ge2$ rows,
+padding by blanks and an accepting idle step if
+needed. In the real interval $(a,b)$ choose
+anchors
+\[
+             \xi+jh+td,\qquad
+             0\le j<W,\quad 0\le t<T,\qquad d=(W+2)h,
+\]
+where $h>0$ is sufficiently small that all the
+anchors with their labels fit strictly below
+$(1+\theta)\xi$. For each anchor add its partner
+at distance $\gamma_\sigma h$ to the right,
+with $\gamma_\sigma\in I_\sigma$ and
+$\gamma_\sigma=1/100$ for the initial leftmost
+label. This is the finite set $F$ in \eqref{pattern}.
+
+Choose an approximation with $L$ sufficiently
+large and error sufficiently small. Take $x$
+the smallest actual integer in the cluster at
+the first anchor, $y$ any integer in its partner
+cluster and $v$ a nearest integer to $Ld$.
+Then $H/L$ is arbitrarily close to $h$, and
+the whole tested interval divided by $L$ is
+inside $[a,b]$. It includes every cluster.
+The valid records are precisely pairs from a
+single intended anchor cluster and its partner.
+Distances inside a cluster are too small for
+a label, and distances between different cells
+are too large. All desired labels persist by
+openness of their intervals. At the ideal anchors
+each directed difference in units of $h$ is an
+integer. The only differences one and $W+2$ are
+the intended horizontal and vertical steps,
+respectively. All tests therefore survive a
+sufficiently small error, including the stronger
+$\eta H$ requirements. This gives the witnesses.
+
+Only $\theta$ from the interval is needed as a
+fixed rational constant in the reduction. For
+a computable predicate, enumeration of the
+unbounded $x$ followed by finite tests gives
+recursive enumerability. This proves
+Theorem~\ref{logical}. \qed
+
+\section{The arithmetic criterion}\label{arith}
+
+We use the arithmetic setup of the companion
+\href{insertions.pdf}{\emph{Mandatory readings and
+free insertions}} (Insertions), Sections 3--7.
+We do not assume its condition (6) separating
+the zeros. For clarity we specify the inputs
+and the modifications to its argument.
+
+Split each recurrence into finitely many arithmetic
+progressions so that, after combining identical
+terms and discarding bounded progressions, the
+remaining sequences are grouped as
+\begin{equation}\label{normal}
+       u_{ij}(n)
+          =R_i^n\big(P_{ij}(\alpha_i^n)+O(\kappa^n)\big),
+           \qquad R_i>1,\quad 0<\kappa<1 .
+\end{equation}
+Here $i$ indexes groups, $j$ sequences within a
+group. The algebraic numbers $R_i$ for distinct
+groups are pairwise multiplicatively independent.
+The vector $\alpha_i$ has algebraic coordinates
+and dense powers in a torus $G_i=(S^1)^{d_i}$,
+possibly trivial. The $P_{ij}$ are nonzero
+real-valued Laurent polynomials with algebraic
+coefficients on these tori. Indeed, taking powers
+aligns multiplicatively dependent growth rates.
+Within each group take a further common power
+killing the finite component group of the joint
+phases and use monomial coordinates. On a residue
+where a top layer cancels start with the largest
+surviving layer. Equivalently first split all
+progressions to kill the phase component groups
+of all roots, and then align rates and kill any
+new joint components. These operations are
+effective by multiplicative relations and Smith
+reduction. A bounded progression contributes
+only finitely many values, effectively by
+repetition of a consecutive state.
+
+For the general theorem we use the following
+facts from Insertions and
+\href{synchronization.pdf}{\emph{When can several
+recurrence clocks be read together?}}. Their
+arithmetic inputs are OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{\emph{Schanuel's conjecture}},
+Theorem 1.1, and
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{\emph{Effective
+Zilber--Pink for mixed Shimura varieties}}, Theorem
+7.6 and Lemma 7.1, through the arithmetic decision
+and chamber bounds of the cited companions. We
+use also the classical theorem of Laurent on
+finitely generated subgroups of tori.
+\begin{enumerate}
+\item For fixed algebraic $w\in G_i$, the zeros of
+$P_{ij}(\alpha_i^r w)$ on $r\in\Z$ are effectively
+finite. Finiteness follows from Laurent, since an
+infinite arithmetic progression of zeros would
+force vanishing throughout the connected torus.
+The effective version is the integer zero-set
+procedure of Synchronization. Off these zeros
+\begin{equation}\label{lower}
+     |P_{ij}(\alpha_i^r w)|
+                      \ge \exp(-(2+\log(2+|r|))^C)
+\end{equation}
+for a computable constant, by the chamber bound
+as in Insertions (7).
+\item Put $\rho_i=\log R_i$ and for $k\in\N$ write
+\[
+        n_i=\lfloor k/\rho_i\rfloor,\quad
+        f_i=\{k/\rho_i\},\quad z_i=\alpha_i^{n_i}.
+\]
+As $k$ varies the tuple $(f_i,z_i)_i$ is uniformly
+distributed with independent uniform and Haar
+coordinates, by Insertions (9). In detail, writing
+$\alpha_{ij}=\exp(2\pi i\theta_{ij})$ for the
+coordinates of $\alpha_i$, the rates
+$1/\rho_i,\theta_{ij}/\rho_i$ are independent
+together with one over $\Q$. Multiply a putative
+relation by $2\pi i\prod_i \rho_i$. The identity
+would be polynomial by Schanuel in independent
+bases of the real logarithms and the imaginary
+logarithms including $2\pi i$. Reduce modulo
+each linear form $\rho_i$ in turn. The other
+forms are nonproportional, so the coefficients
+in that group vanish by independence of its
+angles with one. Now use equidistribution and
+the translation by $-\theta_{ij} f_i$ to obtain
+$z_i$.
+\end{enumerate}
+
+A progression as in \eqref{normal} will be called
+oscillatory when
+\begin{equation}\label{osc}
+     \{P_{ij}=0\}\cap \cl\{P_{ij}>0\}\ne\varnothing
+                               \quad\text{on }G_i .
+\end{equation}
+This is an effective real algebraic test. A
+progression failing it has $P_{ij}\le0$ throughout,
+or $P_{ij}$ is bounded away from zero on the
+positive side everywhere, by connectedness.
+In the former case only finitely many nonnegative
+readings occur by \eqref{lower} at $w=1$. In the
+latter, readings are between positive multiples
+of $R_i^n$ on a tail, hence give bounded occupancy
+of every $[X,CX]$ for fixed $C$. Also for every
+progression the absolute values eventually exceed
+$R_i^{n/2}$ effectively, by the same bound.
+Thus the range has computable membership. It
+remains to prove \eqref{pattern} when any one
+progression satisfies \eqref{osc}.
+
+\subsection{Controlling the omitted shifts}
+
+For scale $L=e^k$ the normalized leading readings
+at a shift $h$ from $n_i$ are
+\begin{equation}\label{shifts}
+                      R_i^{h-f_i}P_{ij}(\alpha_i^h z_i).
+\end{equation}
+We work inside $[1,2]$. Only $h$ above a fixed
+lower bound matter by boundedness. For fixed
+shifts the actual normalized readings differ
+from \eqref{shifts} by $o(1)$ as $k\to\infty$.
+For all sufficiently late $k$, even with shifts
+unbounded above, a reading entering $[1,2]$
+requires
+\begin{equation}\label{danger}
+               |P_{ij}(\alpha_i^h z_i)|\le C_0 R_i^{-h}
+\end{equation}
+by \eqref{lower} and domination of lower layers.
+We can take $C_0$ any fixed sufficiently large
+constant.
+
+We recall the estimates of Insertions (11)--(12).
+The upper density in $k$ of any interference from
+$h>D$ is at most $C_1 e^{-cD}$. More precisely
+for a fixed positive-measure product restriction
+of the $f_i$ to intervals and the $z_i$ to boxes
+$O_i\subset G_i$, the conditional upper density
+of interference by $h>D_i$ in any group is at most
+\begin{equation}\label{conditional}
+                  \sum_i C_1 e^{-cD_i}/\mu_i(O_i),
+\end{equation}
+where $\mu_i$ is normalized Haar measure. Here
+interference means a reading entering the
+window, tested by \eqref{danger} only over the
+possible shifts. We give the details relevant
+to the proof below.
+
+The Haar measure of $|P|\le u$ is $O(u^\nu)$ for
+some $\nu>0$ by the semialgebraic sublevel bound
+for a nonzero Laurent polynomial on a connected
+torus. This also follows by covering with charts
+where some directional derivative of fixed order
+is bounded away from zero and using the one
+variable sublevel bound on lines. For $X\le k\le2X$
+the possible positive $h$ are $O((2+\log X)^A)$
+for a fixed $A$, by \eqref{lower}. Each $n_i$
+is repeated a bounded number of times, so we
+can dominate counts by a constant times counts
+over consecutive $n_i$ in an interval of length
+comparable with $X$. For the fixed algebraic
+rotation, a test of Lipschitz norm at most
+$(2+\log X)^B$ has averaging error
+$O((2+\log X)^{-B'})$ for arbitrary fixed $B,B'$,
+uniformly in translations. Indeed convolve with
+product Fej\'er kernels of order $(2+\log X)^E$
+for large fixed $E$. The first-moment estimate
+gives error $O((2+\log X)^{B-E}\log(2+\log X))$.
+The geometric sum on each nonconstant mode is
+bounded in average by a power of $2+\log X$
+divided by $X$ by Baker's theorem on fixed
+algebraic logarithms and density of the rotation.
+There are only polylogarithmically many modes.
+
+Use a Lipschitz majorant for each sublevel,
+with transition of width $(2+\log X)^{-B''}$
+in $|P|$ for sufficiently large $B''$. Summing
+over the possible $h>D$ gives the unconditional
+estimate up to $o(1)$ on dyadic intervals, hence
+also for upper density. For any fixed finite
+range of shifts, independence of all groups
+gives the conditional estimate directly by
+bounding each sublevel's measure relative to
+its own box $O_i$. The remaining tail has upper
+density tending to zero by the unconditional
+estimate, also after division by the fixed
+positive density of the product. This proves
+\eqref{conditional}. The argument on a single
+rotation works also in reverse, with any fixed
+starting phase, for shifts between $D$ and a
+fixed power of $2+\log X$.
+
+\subsection{Choosing one interval for all patterns}
+
+Fix a progression satisfying \eqref{osc} and
+suppress its group index. Write $P$ for its
+polynomial, $R$ for its modulus, $\alpha$ for
+its rotation and $P_j$ for all the polynomials
+of that group. Choose an algebraic point $w$
+in \eqref{osc}, possible by real algebraic
+geometry. Take a real analytic semialgebraic
+arc $w(t)$ through $w(0)=w$ on which $P(w(t))>0$
+for small $t>0$, reparametrizing by a power if
+needed.
+
+The set
+\[
+           E=\{(j,r):r\in\Z,\ P_j(\alpha^r w)=0\}
+\]
+is finite. It includes the intended polynomial
+at shift zero. For each of its members consider
+the extended-real limit
+\begin{equation}\label{companions}
+           c_{jr}=\lim_{t\downarrow0}
+                      R^r\,\frac{P_j(\alpha^r w(t))}
+                                      {P(w(t))}.
+\end{equation}
+It exists by semialgebraicity, with value zero
+allowed for an identically zero numerator. At
+least one value is one. Other positive finite
+values can force additional readings at a
+comparable scale. Choose a closed interval
+$[a,b]\subset(1,2)$ of positive length so short
+that
+\[
+                  c[a,b]\cap[a,b]=\varnothing
+\]
+for every positive finite $c\ne1$ among
+\eqref{companions}. The cases $c=1$ are precisely
+why \eqref{pattern} allows duplication.
+
+At the same time require $[a,b]$ to avoid the
+baseline readings \eqref{shifts} of every group
+at $z_i=1$ and $f_i=1/2$. There are only finitely
+many in $[1,2]$, by \eqref{lower}. Thus such an
+interval exists. This choice depends on the
+sequences but not on the pattern or its accuracy.
+All choices can also be made effectively using
+the finite shift procedures, semialgebraic curve
+selection, and algebraic comparisons.
+
+Fix the desired finite $F\subset(a,b)$. Give
+each of its members a disjoint open subinterval
+of $(a,b)$ about it of diameter less than the
+desired error. We will obtain a reading in each
+subinterval and no reading in the rest of $[a,b]$.
+For now keep each $f_i$ fixed at $1/2$.
+
+\subsection{Inserting the targets}
+
+Begin with a sufficiently large cutoff $D_i$ in
+each group and an open box $O_i$ about its
+baseline phase. Require all shifts through $D_i$
+to miss $[a,b]$ there. Further require
+\begin{equation}\label{budget}
+                   C_2 e^{-cD_i}<\mu_i(O_i)/(10g)
+\end{equation}
+for $g$ the number of groups, with $C_2$ enlarged
+to cover \eqref{conditional} and the inverse
+rotation estimate, decreasing $c>0$ as needed.
+These choices are compatible. Indeed the baseline
+has only finitely many zero shifts and all large
+positive shifts have absolute leading values
+greater than three by \eqref{lower}. The latter
+are protected through $D_i$ by phase perturbations
+of size $\exp(-(2+\log(2+D_i))^{C'})$ for a
+sufficiently large constant, using the Lipschitz
+bounds before multiplication by $R_i^h$. The
+finitely many remaining strict conditions persist
+on a fixed open neighborhood.
+
+In the chosen group abbreviate $D_i,O_i,f_i$
+by $D,O,f$. Assume all desired conditions for
+previously treated targets are protected in $O$
+through $D$, with every other reading through
+$D$ outside $[a,b]$. To insert the next $y\in F$,
+choose a large positive shift $s$. Solve near
+$t=0$ for
+\begin{equation}\label{insert}
+               R^{s-f}P(w(t_s))=y,\qquad
+                  z'=\alpha^{-s} w(t_s).
+\end{equation}
+The arc gives a solution with
+$|w(t_s)-w|\le e^{-c_0s}$ for some $c_0>0$ by
+finite order of vanishing. At the finitely many
+shifts $h=s+r$ with $(j,r)\in E$ the readings
+converge to $c_{jr} y$ in the extended real line
+by \eqref{companions}. Thus for all large $s$
+each lies strictly outside $[a,b]$ or inside the
+reserved interval of $y$. The intended reading
+is exactly $y$.
+
+For the other pairs with
+\[
+                         (2+\log s)^B\le h\le s^2
+\]
+we have $|P_j(\alpha^{h-s}w)|\ge
+\exp(-(2+\log(2+s^2))^C)$ by \eqref{lower}.
+Subtract the Lipschitz error $O(e^{-c_0s})$
+before multiplying by $R^{h-f}$. For fixed
+sufficiently large $B$ the absolute readings
+exceed three. These conclusions, including
+all exceptional shifts from $E$, persist on
+a box about $z'$ of radius $e^{-C_3 s}$ for
+sufficiently large fixed $C_3$. For shifts up to
+$s^2$ outside the exceptional list we again use
+the error before multiplication. For the finitely
+many exceptional shifts the multiplier is only
+$O(R^s)$.
+
+To protect the intermediate range choose
+$s\in[X,2X]$ with $\alpha^{-s}w$ in a compact
+subbox of $O$ of measure greater than $\mu(O)/2$.
+Exclude
+\[
+          |P_j(\alpha^{h-s}w)|\le C_4 R^{-h},
+              \qquad D<h\le (2+\log(2X))^B ,
+\]
+for all $j$, with $C_4>4R$. The inverse rotation
+estimate proved above bounds the excluded proportion
+by $C_2e^{-cD}+o(1)$. Thus \eqref{budget} and
+equidistribution provide such $s$ arbitrarily
+far out. For these shifts the exponentially
+small displacement and radius in \eqref{insert}
+are negligible compared with $R^{-h}$ throughout
+the intermediate range. The new box lies in $O$,
+so all earlier conditions persist. Take the new
+cutoff $s^2$. The box has measure at least
+$e^{-C_5s}$, hence \eqref{budget} holds again.
+
+Repeat for each target. After finitely many
+steps, shrink the boxes to compact subboxes
+losing less than half their measures. The strict
+conditions on the finitely many protected shifts
+persist if each $f_i$ varies in a sufficiently
+small interval about $1/2$. They hold also for
+the actual readings at all sufficiently large
+$k$ in this product by \eqref{normal}. By joint
+equidistribution the product has positive density.
+By \eqref{conditional} and \eqref{budget}, at a
+positive lower density of its visits no later
+shift interferes. This proves \eqref{pattern}.
+The two alternatives of Theorem~\ref{dichotomy}
+are exclusive since one can ask for arbitrarily
+many separated targets. Theorem~\ref{logical}
+now finishes the proof. \qed
+
+\section{The two low orders}
+
+For Theorem~\ref{examples} let $\alpha=(3+4i)/5$.
+It has modulus one and is not a root of unity,
+since its trace $6/5$ is not an algebraic integer.
+The leading polynomials for the two sequences are
+\[
+                      z+z^{-1},\qquad 2+z+z^{-1}.
+\]
+Their accessible zeros are $\{i,-i\}$ and
+$\{-1\}$ respectively. Neither is attained by
+a nonnegative power of $\alpha$. The second
+polynomial is $|1+z|^2$ on the circle, giving
+strict positivity. The displayed orders follow
+from distinctness of the roots and linear
+independence of their power sequences.
+
+Here is why these examples need none of the
+recent arithmetic inputs. For either individual
+range take $L=5^k$ in place of $e^k$ in the proof
+of \eqref{pattern}. There is just one phase
+$\alpha^k$, $n=k$, $f=0$ throughout. Use zero
+in place of $1/2$ when choosing the baseline.
+Equidistribution is ordinary irrational rotation.
+The lower bound \eqref{lower}, at $1$ and at the
+chosen zero $w$, follows from Baker's theorem
+even with polynomial loss. Indeed factor the
+polynomials over the algebraic numbers and bound
+the distance of $\alpha^r$ to each fixed algebraic
+unit-circle target by a nonzero linear form in
+fixed logarithms, subtracting the nearest multiple
+of $2\pi i$. The only exceptional shift at $w$
+is zero. The Fej\'er estimate and the insertion
+argument above therefore apply unchanged. This
+proves the hardness and gives computable membership
+for each example.
+
+More generally, an integer recurrence of order two
+with nonreal roots $\lambda,\bar\lambda$ has a
+decidable full theory of this kind if $|\lambda|
+\le1$ or $\lambda/|\lambda|$ is torsion. Otherwise
+\eqref{prefix} is recursively enumerable complete
+for its nonnegative value set, and also with the
+signed predicate on the integers. In the negative
+case the preceding classical argument applies with
+$R=|\lambda|$, $\alpha=\lambda/R$ and
+$P(z)=c z+\bar c z^{-1}$, $c\ne0$. Its two zeros
+are antipodal algebraic points, so no nonzero
+rotation power can connect them. There can be
+at most one zero along the baseline orbit and
+it is harmless. For effective computation such
+an exact equality $\alpha^r=\beta$ with $\beta$
+fixed algebraic gives $|r|h(\alpha)=h(\beta)$
+in absolute logarithmic height and $h(\alpha)>0$.
+Thus the exceptional index can be bounded.
+
+In the bounded case the value set is finite by
+integrality and the recurrence. In the torsion
+case take an even power $b$ killing the phase.
+The progressions have a common rational ratio
+$|\lambda|^b$ since $\lambda\bar\lambda\in\Q$.
+A nonzero integer-valued infinite geometric
+progression forces the rational ratio to be an
+integer, by denominators. For ratio at least
+two the progressions are regular predicates
+in this base, because each is a fixed multiple
+of its powers, with signs handled separately.
+This gives full decision by automatic arithmetic.
+The same argument treats every order-one
+recurrence, taking absolute base and splitting
+parity for a negative ratio. This completes
+Theorem~\ref{examples}. \qed
+
+\section{What the logical test recovers}
+
+A test of equality to a sparse value sees only
+one integer. Two nearby values give a label
+stable under perturbations. A second, larger
+difference gives adjacency, and approximate
+commutativity of the two adjacency operations
+forces an exact discrete computation. The
+distinction between a label and all its nearby
+realizations is essential when two returns to a
+zero have the same leading effect.
+
+For the displayed low-order examples the order
+alone with these unary predicates can even have
+decidable monadic theory, by Insertions. Another
+companion, \href{copies.pdf}{\emph{A copy of a sparse
+set can store a computation}}, studies correlated
+readings in the absence of addition. For the low-order
+examples, \href{residuals.pdf}{\emph{One oscillation
+stores a register machine}} removes the final
+existential block at the price of more universal
+variables. It uses exact recovery of spectral
+components from the range. The present argument
+needs only the approximation property. Whether
+that property alone forces a two-block lower
+bound remains open.
+\end{document}

@@ -1,0 +1,806 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\e}{\operatorname{Exp}}
+\title{Semialgebraic reachability for commuting semisimple dynamics\\
+\large A decision procedure for real and integer times, with drift and rotations}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a decision procedure for arbitrary Boolean sign
+conditions on finite sums of exponentials of complex affine
+linear forms in any number of real and integer variables.
+Additional linear restrictions, including nonnegative time,
+are allowed. The coefficients can be exponential-algebraic.
+Applications include semialgebraic reachability between sets
+for commuting diagonalizable matrices, mixed continuous and
+discrete dynamics, and multivariate positivity for simple
+exponential sums. A logarithmic projection theorem deals with
+intersections where density does not suffice. At infinity
+we replace the fastest radial variables by independent
+variables. A local closure test gives a semialgebraic
+target for the remaining variables, and a linear test
+determines when a projected hit can be lifted arbitrarily
+far in the required directions.
+\end{abstract}
+
+\section{Statement}
+Write $\E$ for the complex field obtained from algebraic
+numbers by adjoining isolated solutions of polynomial
+systems in $z,\exp z$ and extra ordinary coordinates, with
+finite iteration and algebraic closure. Use exact branch
+encodings as in the companion papers
+\href{../exponential-support/support.pdf}{\emph{The minimum
+implicit exponential system behind a number}} and
+\href{mixed.pdf}{\emph{Intersections of mixed exponential
+groups}} (Mixed). Put $\F=\E\cap\R$. The computations include
+ordinary algebraic inputs. The algorithms are recursive.
+We give no useful running time bound.
+
+\begin{theorem}\label{main}
+There is an algorithm for the following problem, with
+all finite dimensions part of the input. Given finitely
+many complex affine forms $f_i(t,n)$ over $\E$, determine
+whether for some $t\in\R^p$, $n\in\Z^q$ the tuple
+\[
+                       (\exp f_i(t,n))_i                     \tag{1}
+\]
+satisfies a specified semialgebraic condition over $\F$
+in its real and imaginary parts. Arbitrary additional
+Boolean linear conditions over $\F$ on $(t,n)$ are allowed.
+One can decide whether any specified real affine expression
+in the parameters is unbounded above on the solutions.
+In a positive existence instance one can compute a witness
+with $t\in\F^p$.
+\end{theorem}
+
+The domain can in particular be a rational polyhedron
+with integral restrictions on selected coordinates.
+The decision problem for integer variables alone is
+included even for arbitrary algebraic bases, since one
+can use logarithms. Conversely, to express integrality
+using real variables, impose $\exp(2\pi i t_j)=1$.
+A real affine inequality $f>0$ is equivalent to
+$\exp(f)>1$. These observations do not allow multiplication
+of two time variables or polynomial dependence on a time
+outside the exponentials.
+
+\begin{corollary}\label{mat}
+Given pairwise commuting real matrices over $\F$, each
+diagonalizable over $\C$, one can decide reachability
+between arbitrary semialgebraic sets over $\F$ under
+\[
+          x\longmapsto
+          \exp(t_1A_1)\cdots\exp(t_p A_p)
+                                D_1^{n_1}\cdots D_q^{n_q}x ,
+                     \qquad t_i\ge0,\quad n_j\in\N .
+\]
+One can test arbitrary semialgebraic conditions on the
+entries of several such products, sharing parameters,
+and decide unboundedness in time. This includes emptiness
+and universal threshold questions for commuting
+diagonalizable stochastic transitions. It also applies to
+fixed products in a prescribed order without commutation,
+provided each powered matrix is diagonalizable.
+\end{corollary}
+\begin{proof}
+Diagonalize each matrix. Split off $n_j=0$ for singular
+matrices. On positive powers zero eigenvalues contribute
+zero and all other eigenvalues use fixed complex logarithms.
+The entries are sums of products of (1). Eliminate the
+initial state by real quantifier elimination. Commutation
+is used to replace arbitrary words by products in count
+variables. For a fixed order expansion of the matrix
+product suffices.
+\end{proof}
+
+For example, the theorem decides whether a multivariate
+sum $\sum_i c_i\prod_j\alpha_{ij}^{n_j}$ ever has negative
+real part on $\N^q$, without restrictions on the number of
+competing moduli or arguments. Repeated characteristic roots
+that supply factors such as $n_j$ are outside the theorem.
+
+\paragraph{Dependencies and organization.}
+The arithmetic inputs are OpenAI's
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{\emph{Schanuel's conjecture}},
+Theorem 1.1, and
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{\emph{Effective Zilber--Pink for mixed Shimura varieties}}
+(ZP), Theorem 7.6, including setting R and Lemma 7.1.
+We use the finite covering theorem of Mixed, which also
+uses Ax, and the chamber and germ results of the companion
+papers on real exponential decision. Below we specify the
+extensions to bounded angular arguments, fixed implicit
+coefficients and recursive bounds. We first give the
+reduction in the group of logarithms.
+
+\section{Two decision problems}
+Let $r,d\ge0$ and write
+\[
+ G_{r,d}=\R_{>0}^r\times\T^d,\qquad
+ \e(x,\theta)=(e^x,e^{i\theta}),\qquad \T=S^1 .
+\]
+Products, exponentials and logarithms on vectors are
+coordinatewise. In this section the affine map
+\[
+              (x,\theta)=b+A t+B n,\qquad
+                    t\in\R^p,\quad n\in\Z^q                 \tag{2}
+\]
+has coefficients in $\F$. Call $x$ the radial logarithms.
+There is no restriction on the lifted angles $\theta$.
+Let $S\subset G_{r,d}$ be semialgebraic over $\F$. A hit
+means that $\e(x,\theta)\in S$. The primary problem is
+whether there is any hit. Splitting real and imaginary
+parts of the exponents reduces the existence question
+of Theorem~\ref{main} to this problem.
+
+The auxiliary problem takes in addition a nonempty list
+of affine real forms $J=(J_i)$ over $\F$ on the parameters.
+We produce one of the following outcomes:
+\begin{enumerate}
+\item There is a sequence of hits on which $x$ stays bounded
+and $a=\min_i J_i\to+\infty$, with $\|(t,n)\|=O(a)$.
+\item We give a computable $C>0$ such that every hit satisfies
+\[
+                         \min_i J_i\le C(1+\|x\|).           \tag{3}
+\]
+\end{enumerate}
+We use sup norms. The two outcomes are incompatible. Their
+exhaustiveness, with the linear bound and the size control
+in the first outcome, will be proved as part of the algorithm.
+It is important that only the radial logarithms occur in (3).
+
+We induct on $r+d$. In the same dimension we solve the
+primary problem before the auxiliary one. Both use the
+following reduction.
+
+\subsection{Removal of deficient pieces}
+Write $L_\R$ for the image of $A$. A smooth real piece
+of the target is transverse when its tangent in real log
+coordinates plus $L_\R$ gives the entire $\R^{r+d}$.
+Use complex torus coordinates for the complexification
+of $G_{r,d}$, with $x_j$ logarithms on the first factors
+and $i\theta_j$ on the remaining ones. As in Mixed, take
+a finite effective partition into real smooth pieces,
+relatively open in smooth real loci of their irreducible
+complex Zariski closures. An open transverse part is
+separated and the smaller sets restratified as needed.
+On any remaining deficient piece the complex logarithmic
+tangent plus the complexification of $L_\R$ in these
+coordinates is generically deficient. Indeed rank minors
+vanish on a Zariski dense subset.
+
+Apply the finite covering theorem of Mixed to the complex
+stratum. Include the entries of the complex logarithmic
+offset and integral steps in the rational span of fixed
+logarithms. All hits on the piece lie in the resulting
+finite list of proper subtorus translates. Their equations
+on the real group have the form
+\[
+             M_1 x=c_1,\qquad M_2\theta=c_2+2\pi k ,
+                                                  \quad k\in\Z^l,
+                                                               \tag{4}
+\]
+by taking log moduli and arguments of the monomial
+equations. Here the $M_i$ are integral and $c_i$ have
+entries in $\F$. At least one matrix is nonzero. Use Smith
+normal form on each separately, splitting the angular
+conditions into finitely many choices modulo $2\pi$.
+Inconsistent equations are discarded. A unimodular
+monomial change on each factor then fixes at least one
+coordinate and leaves the rest free. Equation (4) is
+imposed on the parameters by real linear elimination,
+rational basis expansion of coefficients and integral
+linear solution as in Mixed, equation (5). Thus all
+solutions are parametrized by new unrestricted real and
+integer variables through an affine map over $\F$.
+In the remaining coordinates we obtain a problem of the
+same kind in strictly smaller dimension.
+
+This reduction works also for the auxiliary problem:
+carry the $J_i$ through the substitution. On a fixed
+translate the old and new radial logarithms are affine
+linear functions of one another. The size of the old
+parameters is bounded by a constant times one plus the
+size of the new ones. Thus either outcome transfers, with
+a computable adjustment to (3). A finite union uses the
+first outcome if any branch has it and otherwise the
+maximum of the bounds. We may henceforth treat a single
+everywhere transverse piece.
+
+\subsection{Solving the auxiliary problem at a transverse piece}
+Suppose the primary problem has been solved in this
+dimension. If there is no hit, take $C=1$. Otherwise
+test for a joint real vector $v\in\R^{p+q}$ in the
+kernel of the radial part of $[A\ B]$ on which the
+linear parts of all $J_i$ are strictly positive.
+
+If no such vector exists, the linear alternative gives
+nonnegative weights summing to one for which the combined
+linear part is in the row span of the radial map. Thus
+a convex combination of the $J_i$ is affine in $x$.
+This supplies a computable (3). If there is such a vector,
+start from any hit. Add arbitrarily large positive integral
+multiples $Nv$ with the integer slots rounded, along a
+sequence for which the rounding errors and the angle
+increments modulo $2\pi$ tend to zero. Such a sequence
+exists by simultaneous recurrence on a compact torus,
+applied to the integer slots of $v$ and the angular
+increments divided by $2\pi$. The new group points tend
+back to the hit. By transversality a further change of
+the real parameters tending to zero brings the points
+onto the piece, by the local submersion theorem. Each
+$J_i$ increases linearly with $N$, while $x$ stays
+bounded. This proves the first outcome with the asserted
+size control. This step includes zero-dimensional groups.
+
+\subsection{Closing the parameter image for the primary problem}
+At a transverse piece we can close the additive image
+in (2), including all $2\pi$ angular periods before
+taking closure. Indeed any hit of the closure is approached
+by group points, which can be brought onto the piece by
+small changes in $t$ by the same submersion. This argument
+is for the primary problem only.
+
+Here are effective details. In a real vector space the
+annihilator of $A\R^p+B'\Z^{q'}$ in the real dual consists
+of rows $v$ with $vA=0$ and $vB'$ integral, where $B'$
+includes the periods and the characters use $\exp(2\pi i v)$.
+The possible integral rows $vB'$ are computed by real
+elimination followed by rational basis expansion and
+integer linear algebra. Thus the annihilator is a vector
+space plus the integer span of finitely many lifts independent
+modulo that space. Taking the annihilator again gives the
+closure, by the character theorem for real vector spaces.
+By solving the corresponding linear equations one obtains
+a presentation
+\[
+                  b+A' t+B'' n                                \tag{5}
+\]
+with all columns of $[A'\ B'']$ jointly real independent
+and all entries in $\F$. The new integral parameters
+range freely, and the real image still contains $L_\R$.
+For a point with angular lift in $[-\pi,\pi]^d$, the
+unique parameters of (5) satisfy
+\[
+                     \|(t,n)\|\le C_0(1+\|x\|) .                \tag{6}
+\]
+Use a left inverse. Every group point has such a lift
+since the periods were included. In particular any
+computably bounded radial search reduces to a finite
+list of integer tuples and bounded real existential tests.
+We establish their decidability below. This proves the
+primary assertion when $r=0$.
+
+\section{A chamber estimate with parameters}
+We give the analytic tool used for $r>0$. All finite
+presentation formats in this section are specified. In a
+box of bounded side lengths use Boolean sign conditions
+polynomial in real variables and the functions $e^{s_j}$
+for radial arguments $s_j$, and $\sin\theta_j,\cos\theta_j$
+for bounded angular arguments. Angular boxes can be
+subdivided into a fixed number of rational intervals.
+Also allow ordinary variables $y\in(0,1]^l$, $l>0$, used
+only polynomially. Take the coefficients to be fixed
+elements of $\F$ together with rational numbers of bit
+length at most $D$. The format includes dimensions, degrees
+and numbers of tests. It can include rational parameters
+in polynomial expressions with the fixed coefficients.
+Take $D\ge2$ also bounding the bit lengths of rational
+box endpoints and the magnitudes of the radial arguments
+on the box. Bounds on angular arguments are fixed.
+
+\begin{lemma}[Chamber]\label{cham}
+For each such format there are computable positive integers
+$H,C$ so that the following holds. Orient every pair
+$\{\lambda,-\lambda\}$ of nonzero integral rows of norm
+at most $H$, taking one row per pair. Put
+\[
+ \mathcal C_D=\{y\in(0,1]^l:
+              \lambda\cdot(-\log y)>D^C
+                              \text{ for all oriented rows}\}.
+                                                               \tag{7}
+\]
+If the projection of the sign set to $y$ meets $\mathcal C_D$,
+there is a continuous section into the set on all of
+$\mathcal C_D$. The choice of $H$ is independent of coefficient
+heights, box centers and $D$. Bounded existential tests
+of this format are decidable, also without $y$.
+\end{lemma}
+
+\begin{proof}
+We specify the ingredients from the companion
+\href{../exponential-support/growth.pdf}{\emph{Integer
+normals at infinity}} (Growth),
+\href{../exponential-support/unbounded.pdf}{\emph{Unbounded
+real exponential decision}} and
+\href{../exponential-support/separation.pdf}{\emph{Separating
+isolated exponential zeros}} (Separation).
+The chamber proof in the unbounded decision paper cuts the
+projection to finite witnesses in the given set, then
+stratifies into smooth pieces of constant rank. Pieces
+projecting with rank below $l$, and frontiers of full
+rank pieces, have thin images. The finite-witness cut
+is made inside each smooth basic fiber piece. Maximize
+the product of strict tests on a component. A positive
+maximum is attained within the piece, since the product
+vanishes on the missing boundary in the compact box.
+Take critical loci of smaller dimension. If the product
+is constant on a component, that component is compact,
+and use coordinate extrema instead in positive dimension.
+Include the lower dimensional strata and repeat. Thus
+every image point is retained. Full rank pieces give
+local diffeomorphisms after this cut.
+
+These are operations on bounded semi-Pfaffian sets.
+The weak stratification, rank and closure constructions
+used in Growth and the companion \texttt{alternation.tex},
+Section 1, apply here with computable formats.
+In particular the local Taylor test for closure is
+Gabrielov--Vorobjov, \emph{Complexity of Computations
+with Pfaffian and Noetherian Functions}, Corollary 4.5
+and Theorem 5.2. For angles use $\tan((\theta-c)/2)$
+on short intervals with slack around the closed interval,
+with fixed rational $c$ near its middle. Clear the
+positive denominators and use the constants $\exp(ic)$
+in $\E$. All derivatives are polynomial in the local
+chain. In holomorphic equations one may equivalently
+use $e^{i\theta}$ and its inverse, clearing nonvanishing
+denominators near the box. This gives a fixed format for
+each of the thin images, independent of the coefficient
+bits and radial arguments.
+
+The short normal theorem of Growth gives an effective
+$H$ for all of them. To see the scope of that theorem,
+its geometric proof uses real analytic resolution on a
+compact box and a uniform count of local complex branches
+via Khovanskii's bound on real Pfaffian systems. Here the
+same count applies: on a small complex polydisc after
+recentering, both types of exponentials use
+$\exp(\Re z)$ and $\tan(\Im z/2)$ with $z$ a complex
+linear argument and the center removed. Thus the real
+chain degrees in the doubled system are uniformly bounded.
+Neither the resolution nor the arithmetic estimates are
+needed to compute the normal size from the branch count
+and the dimension induction there.
+
+For clarity we detail the arithmetic part, including
+computability across formats. Any strictly positive
+extremal coordinate on the closure of a bounded witness
+set here, attained as a minimum, is bounded below by
+\[
+                              \exp(-D^{C_1})                 \tag{8}
+\]
+for a computable exponent depending on the fixed data.
+The same applies to an attained positive maximum. Take
+the closure before projection by the Taylor test. Stratify
+and take a smooth basic piece through an extremizer with
+independent defining equations, appending the minors
+for criticality of the coordinate on that piece. The
+coordinate is constant on the corresponding complex
+solution germ. Indeed the independent equations define a
+smooth complex manifold there, and the differential
+of the coordinate vanishes on its tangent spaces along
+the critical locus. Restrict to the smooth parts of
+the components of that locus and use continuity.
+
+If (8) fails for every standard exponent, use the
+finite-precision comparison argument at infinite scale
+$u=D^j$ for an infinite violating $j$. All degrees are
+fixed and all coefficient bit lengths are subpower.
+Include the fixed constants by an isolated complex
+presentation as in Mixed, Section 3. Use a Kummer slot
+for each argument $s$ or $i\theta$ and include the
+ordinary variables as free coordinates. If necessary
+use extra slots with linear equations to identify
+arguments. The nonangular exponential arguments have
+size at most $D$ and the angular ones are bounded.
+The frame data are moderate, including inverse endpoints,
+and loop corrections are bounded. ZP Theorem 7.6(ii)
+gives a nearby representative on the graph with gap.
+All linear identifications persist. The fixed constants
+are pinned by their equations and isolation. By the
+local constancy transfer theorem of Separation, the
+coordinate has exactly the same value at the two
+points. This contradicts gap for a negligible nonzero
+coordinate. The transfer applies with these linear
+arguments as in its leaf counting lemma, or by naming
+each argument as a separate exponential coordinate.
+Auxiliary fixed constants can be retained as extra
+pinned coordinates. The complex germ in those coordinates
+projects to a point by isolation.
+
+For the recursive exponent use the finite theory of
+ZP Sections 7.2--7.3 for products of the fixed Kummer
+system, as in Mixed. The analytic statements needed in
+addition can be taken as fixed true sentences. More
+explicitly, weak stratification and the Taylor closure
+test, the local isolated-root count, the holomorphic
+finite cover and trace identities and coefficient and
+radius bounds in the unfolding and jet lemmas of
+Separation are uniform finite-dimensional facts,
+with the dimensions, degrees and orders quantified.
+For the present application one can even restrict those
+lemmas to fixed format: the orders, ranks and number of
+successive projections in the germ transfer are then
+bounded by standard constants. The proof of that transfer
+uses finitely many projection steps in these models.
+The graph and lifting hypotheses are exactly the fixed
+Kummer ones of Mixed. As in its division-point proposition
+put the fixed presentation, including bounds on isolation
+and size, in the standard input and state (8) as an
+implication for instances satisfying the presentation.
+This does not require assuming any lower bound on extremal
+values. Failure for all standard exponents in a countably
+saturated model of this one finite theory gives the
+contradiction just proved in setting R. ZP Lemma 7.1
+gives the recursive exponent. This use of the model-wise
+input is essential to the asserted uniform algorithm.
+
+For a thin image minimize $\rho$ on the closure of its
+full witness presentation with $0<\rho\le1$ and
+$y^\lambda\le\rho$ for each oriented row. Clear
+monomial denominators before taking the closure.
+If nonempty the minimum is positive by curve selection
+and the short normal theorem: an arc reaching zero in
+all the ratios would have coordinate orders strictly
+positive on every oriented row. Apply (8) with this
+fixed enlarged format. Thus no exceptional image meets
+(7) for large enough computable $C$. Over (7) each
+full rank piece is proper relative to the chamber by
+exclusion of its frontier. A nonempty piece there gives
+a covering of the chamber. The latter is convex in
+logarithms, so one sheet gives the assertion.
+
+Finally for bounded decision split into conjunctions
+of equalities and strict tests on a closed box. If
+feasible, the minimum slack among strict tests, capped
+at one, has positive maximum on the closed equality
+set. By (8) applied with an extra coordinate for the
+slack we can require a computable positive rational
+slack without changing feasibility. For a system of
+weak tests and equations on a closed box minimize the
+maximum violation (absolute error for equations and
+positive part of the deficit for inequalities). If
+positive it has a lower bound by (8), using the
+semialgebraic graph of the maximum and a rational
+upper bound of polynomial bit length. A finite grid
+and interval evaluation using computable derivative
+bounds approximate this minimum more accurately than
+half that gap. This proves decidability.
+\end{proof}
+
+\section{Replacing the fast coordinates}
+Use (5), denoting its free real image by $L'$. We
+construct a finite list of lower dimensional auxiliary
+problems. The crucial feature is that the local limit
+operation in these problems keeps the integer parameters
+fixed.
+
+\subsection{A single stage}
+Change radial coordinates by
+\[
+                       x=P s+Q w,                             \tag{9}
+\]
+with $[P\ Q]$ integral and invertible over $\Q$, where
+$\dim s=j$, $\dim w=l=r-j>0$. Choose signs to make $w$
+positive in the range under consideration. Write
+$u=(s,\theta)$ and let $V$ be the projection of $L'$
+to these coordinates after (9). Choose a linear lift of
+$V$ in $L'$ with fast component $D_0:V\to\R^l$. Thus
+\[
+              (u,w)\longmapsto (u+\delta,w+D_0\delta)
+                        \qquad(\delta\in V)                    \tag{10}
+\]
+is always allowed with fixed integer parameters of (5).
+
+In the target replace $e^{-w}$ temporarily by independent
+$y\in(0,1]^l$. Since (9) is integral this gives a
+semialgebraic condition
+\[
+                           R(\e(u),y)                           \tag{11}
+\]
+by Laurent monomial substitution, with $\e(u)=(e^s,e^{i\theta})$.
+The true test is $R(\e(u),e^{-w})$.
+Consider its detached form (11) together with
+\[
+           u\in b_u+B''_u n+V
+\]
+and a closed rational box of side lengths at most one
+in $u$, using the transformed offset and columns from
+(5). We work in a fixed angular interval containing
+$[-\pi,\pi]$ in its interior, allowing a margin of two.
+Subdivide into short boxes if necessary. Use $H$ from
+Lemma~\ref{cham} for this format, \emph{before} imposing
+additional chamber conditions. Choose orientations as
+in (7), including the positive coordinate rows. Denote
+the resulting finite list by $\mathcal A$.
+
+Define $K\subset G_{j,d}$ by the following local test
+on $z\in G_{j,d}$:
+\[
+ \begin{gathered}
+ \exists\,\delta_\nu\in V,\quad \delta_\nu\to0,\qquad
+                  y_\nu\in(0,1]^l,\qquad
+         y_\nu^\lambda\to0\quad(\lambda\in\mathcal A),\\
+                  R(z\cdot\e(\delta_\nu),y_\nu)
+                                     \quad\text{for every }\nu .
+                                                               \tag{12}
+ \end{gathered}
+\]
+This is effectively semialgebraic over $\F$. Indeed
+introduce $\rho>0$ and the conditions
+$y^\lambda\le\rho$ for all $\lambda\in\mathcal A$,
+clearing denominators. Take closure at
+$(\delta,y,\rho)=(0,0,0)$ \emph{with $z$ held fixed}.
+The coordinate rows force $y\to0$. The local Taylor
+test of Gabrielov--Vorobjov used above works uniformly
+in the real parameters of the coefficients. Here every
+Taylor coefficient at zero is polynomial over $\F$ in
+$z$ in real coordinates after clearing denominators.
+The remaining real algebraic quantifiers can be eliminated.
+Equivalently restrict $\delta$ to a small fixed box and
+use the Pfaffian chain for its exponentials and angles
+at zero. No quantification over the original integer
+parameters occurs in (12).
+
+Our lower dimensional problem uses the projection of
+(5) to $u$, target $K$, and the affine forms
+\[
+                        J_\lambda=\lambda w
+                              \qquad(\lambda\in\mathcal A)       \tag{13}
+\]
+on the same parameters. This is exactly an auxiliary
+problem in dimension $j+d$.
+
+\begin{lemma}[Return from the limit]\label{return}
+If the first auxiliary outcome holds for (12)--(13),
+there are hits of the primary problem with arbitrarily
+large radial logarithms.
+\end{lemma}
+\begin{proof}
+Take the sequence in that outcome and put
+$a=\min_{\lambda\in\mathcal A}\lambda w$. Thus $s$ is
+bounded, $a\to\infty$ and the parameters of (5) are
+$O(a)$. Choose angular lifts in $[-\pi,\pi]^d$ by
+the periods in (5). This does not change $s,w$ and
+the parameters are still $O(a)$ by (6). Place $u$ in
+the interior of a rational box as above of bounded
+endpoint bit lengths, possible from a fixed finite
+cover of a compact set. Consider (11) with its affine
+restriction and this box, using the current $n$. Its
+budget in Lemma~\ref{cham} is $D=O(1+\log a)$ because
+only the bit length of $n$ enters. By (12) it meets
+the chamber, so there is a continuous section $u'(y)$
+defined throughout (7).
+
+Choose a fixed radius $b_1$ large enough that
+$\|D_0(u'-u)\|\le b_1$ throughout the box when
+$u'-u\in V$. For all sufficiently large $a$, every
+$\widetilde w$ in the closed cube of radius $b_1$
+about $w$ satisfies $e^{-\widetilde w}\in\mathcal C_D$,
+since $a-O(1)>D^C$. The continuous self-map
+\[
+        \widetilde w\longmapsto w+
+                      D_0\big(u'(e^{-\widetilde w})-u\big)
+\]
+of this cube has a fixed point. Equation (10) makes the
+corresponding point an actual hit of (5), with $w$
+changed by a bounded amount. Its radial norm tends to
+infinity by (9). Because the piece was transverse for
+the original parameters, approximation and correction
+give original hits arbitrarily close in group coordinates,
+also arbitrarily close in logarithms locally.
+\end{proof}
+
+\begin{lemma}[Passage to the limit]\label{pass}
+Fix rational $0<\beta<\alpha<1$ with
+$(C+2)\beta<\alpha$ for the exponent of Lemma~\ref{cham}
+at this stage. Suppose a hit of (5), with angles chosen
+in $[-\pi,\pi]^d$ and $T=\|x\|$, satisfies
+\[
+                 \|s\|\le T^\beta,\qquad
+          \lambda w\ge T^\alpha
+                           \quad(\lambda\in\mathcal A).        \tag{14}
+\]
+Above a computable $T_0$ it gives a hit of (12) with
+$\|s_{\rm new}\|\le 2T^\beta$ and all the forms in (13)
+at least $\tfrac12 T^\alpha$.
+\end{lemma}
+\begin{proof}
+Choose a rational box as before around $u$ with endpoints
+of bit length $O(1+\log T)$ by rounding on a fixed mesh.
+By (6) the budget of (11) with its affine restriction
+and this box is $D\le C_2(T^\beta+\log(2+T))$ with
+computable $C_2$. Thus $D^C<T^\alpha$ above a computable
+threshold. The actual $y=e^{-w}$ puts us in (7). Apply
+Lemma~\ref{cham} and let $y$ tend to zero along
+$e^{-\nu w}$, $\nu\to+\infty$. The section has a
+subsequence tending to a point $u_0$ of the closed box
+with $u_0-u\in V$. The section values minus $u_0$ and
+the chosen $y$ witness (12) for $\e(u_0)$.
+Use (10) with $\delta=u_0-u$. Both $s$ and $w$ have
+changed by bounded computable amounts. This proves the
+assertion for large $T$.
+\end{proof}
+
+\subsection{Finitely many stages suffice}
+Start at $j=0$, with $w=x$ up to signs. At any stage
+test all orientations as above, allowing coordinate
+sign changes first. If a short row has small absolute
+pairing with $w$, move that pairing to the slow list.
+More precisely, for each possible nonzero integer row
+of norm at most $H$ make a child stage by adjoining
+the pairing to $s$ and completing it by other coordinates
+of $w$ to a rationally invertible change. Divide the
+new coordinates by a common positive integer so that
+the inverse change is integral. This retains the form
+(9). The number $H$ is chosen afresh at each node
+using (11) and its affine restriction, so this is a
+finite computable tree of depth at most $r$.
+Sign changes and scalings can all be incorporated in
+the finite list. For a given node take $H,C$ large
+enough for all its sign choices, using a common bound
+on the short normals and the finite tolerance estimate
+for the resulting orientations.
+
+Choose rational exponents
+\[
+        0<\beta_0<\alpha_0<\beta_1<\alpha_1<
+                    \cdots<\beta_{r-1}<\alpha_{r-1}<1
+\]
+with $(C+2)\beta_j<\alpha_j$ for every node of level $j$.
+For every sufficiently large $T$ some node admits (14)
+with these exponents. Indeed at a failed node an
+unoriented short row has absolute pairing below
+$T^{\alpha_j}$, including the possibility of zero.
+Pass to its child. All slow coordinates are then
+bounded by $T^{\beta_{j+1}}$ above a computable threshold.
+If all coordinates were moved, (9) would give
+$T\le C_3 T^{\alpha_{r-1}}$ with a fixed computable
+$C_3$, impossible for large $T$. At a successful node
+the coordinate rows guarantee nonzero entries of $w$,
+so choose positive signs and orient the remaining rows
+by their actual pairings. This proves the claim.
+
+\begin{proof}[Conclusion of the induction]
+Apply the auxiliary algorithm in the strictly smaller
+dimensions to all the tests (12)--(13). If any gives
+the first outcome, Lemma~\ref{return} proves a hit.
+Otherwise each gives a computable constant in (3).
+Above a computable bound on $T$, Lemma~\ref{pass} would
+force
+\[
+                   \tfrac12 T^{\alpha_j}
+                            \le C_4(1+2T^{\beta_j})
+\]
+for one of the finitely many stages, impossible. Thus
+there is a computable radial bound and we use the bounded
+search following (6). This proves the primary assertion.
+The transverse argument for the auxiliary problem can
+now use it, completing the simultaneous induction.
+\end{proof}
+
+\section{Unboundedness and witnesses}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Existence was reduced to the primary problem at the
+start. To test unboundedness above of an affine form
+$f$, add one radial coordinate $e^f$ and require $f>0$.
+We describe a slight refinement, since unboundedness
+of \emph{some} radial coordinate need not imply the
+specified one grows.
+
+More generally let $g$ be the minimum of a finite list of
+rational affine forms on $x$, allowing additive constants
+in $\F$. For an empty list set $g=+\infty$. Decide if
+hits exist with $g$ arbitrarily large. Adding the radial
+coordinates of any desired affine functions first reduces
+their simultaneous unboundedness to this question.
+
+Repeat the induction with this primary question. The
+auxiliary alternatives now are
+\begin{enumerate}
+\item for every $M$ there is a sequence as in the first
+auxiliary outcome with $g>M$ throughout (the bounded
+radial region and the implied constant may depend on $M$),
+\item for some $M$ and $C$ the bound (3) holds on hits
+with $g>M$.
+\end{enumerate}
+In this qualitative induction we only have to decide
+which alternative holds. The alternatives transfer
+through (4) since the radial changes have rational
+linear parts. For a transverse piece the test for a
+positive direction in the radial kernel is unchanged.
+In its presence start the recurrence argument from
+any hit with $g>M+1$ if there are hits with arbitrarily
+large $g$. If there are no such hits the second
+alternative is vacuous beyond some $M$. If no direction
+exists the convex bound works without restrictions.
+Closing the group in the primary problem still preserves
+the question by transversality and arbitrarily accurate
+approximation at each point.
+
+At each stage include among the short rows, after clearing
+denominators, the nonzero fast parts of all the forms in
+$g$ under (9). This is done before the finite tolerance
+bound, increasing $H$ as necessary. Discard orientations
+on which one of those rows points negatively. Carry just
+the forms with zero fast part to the projected auxiliary
+problem. Its first alternative gives arbitrarily large
+$g$: choose the slow thresholds larger than required
+by the bounded correction in Lemma~\ref{return}. For
+each fixed threshold the retained $s$ stay bounded
+along the returning sequence and every positively
+oriented fast part tends to infinity. Conversely,
+given hits with $g\to\infty$ for a nonempty list, $T$
+must tend to infinity. Choose a fixed successful stage
+and orientation on a subsequence. No negative fast
+part is possible in (14) since the slow terms are
+$O(1+T^{\beta_j})$. All forms with zero fast part
+still tend to infinity after Lemma~\ref{pass}, whose
+corrections are bounded. The ratio of the minimum of
+(13) to $1+\|s_{\rm new}\|$ tends to infinity. This
+excludes the second auxiliary alternative. For an
+empty list use the existence algorithm already proved.
+This completes the additional induction. When a
+specified form is bounded above, an upper bound can
+also be found by increasing integer thresholds and
+using the existence test.
+
+For a witness to existence enumerate integer parameters
+and compact rational boxes in the real parameters.
+At a hit all angle and radial arguments are finite.
+Locally the feasible set is semi-Pfaffian over $\F$,
+using the same angular charts as in Lemma~\ref{cham}.
+On a nonempty smooth basic stratum given by independent
+equations and strict tests, freeze some coordinates at
+nearby rational values so that the remaining system is
+square and nonsingular. This preserves a point of the
+stratum by the implicit function theorem. The complexified
+equations are polynomial-exponential after clearing local
+denominators and naming the linear arguments. Thus one
+can enumerate nonsingular calls over $\E$ with certified
+isolators, testing reality and all the original conditions
+by exact operations in $\E$. This finds a witness
+whenever one exists.
+\end{proof}
+
+\section{Why very late hits are necessary}
+There is a sharp distinction between the number of steps
+in the dimension induction and the size of the first hit.
+Take independent nonnegative integer parameters
+$n_1,\ldots,n_q$, let $\zeta=(3+4i)/5$, and impose
+\[
+ (1-2^{-B})^{n_1}\le\tfrac12,\qquad
+ 0<|1-\zeta^{n_{j+1}}|\le 2^{-n_j}
+                                      \quad(1\le j<q).
+\]
+Hits exist by irrational rotation. We have $n_1\gg 2^B$
+and the ordinary lower bound for a nonzero linear form
+in logarithms of fixed algebraic numbers gives
+$|1-\zeta^n|\ge (2+n)^{-C}$ for $n>0$. Thus
+$n_{j+1}\ge 2^{c n_j}$ for large $B$, with absolute
+$c>0$. These tests are semialgebraic observations of
+commuting diagonalizable rational matrices. Each new
+clock can cost another exponential even with elementary
+input. The algorithm avoids imposing any common bound
+of small height on witness sizes.
+
+\end{document}
+

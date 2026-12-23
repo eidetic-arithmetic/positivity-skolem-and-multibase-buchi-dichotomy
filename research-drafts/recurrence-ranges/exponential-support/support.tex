@@ -1,0 +1,512 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\td}{\operatorname{trdeg}}
+\newcommand{\acl}{\operatorname{acl}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\om}{\omega}
+\title{The minimum implicit exponential system behind a number}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Using complex Schanuel, we extract from an isolated exponential
+presentation of a number a finite rational vector space intrinsic to
+the value. Its dimension is the minimum total number of exponential
+coordinates. The largest simple factor of a computable rational
+matrix action gives the minimum number that must be solved together.
+For instance, a contraction on a real box gives, for every $n$, a
+single real number requiring width $n$, even with unlimited earlier
+calls of smaller width and arbitrary algebraic operations. We give
+a decision procedure, including for singular isolated input, and
+separate explicit exponentiation and logarithms from implicit inversion.
+\end{abstract}
+
+\section{Model and dependency}
+Throughout we use
+\[
+\tag{S}\td_{\Q}\Q(z,\exp z)\geq\dim_{\Q}\Span_{\Q}(z)
+\]
+for all finite complex tuples. This is exactly Theorem 1.1 of
+OpenAI, \emph{Schanuel's conjecture}, December 11 preprint
+announced \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md}{December 12},
+2026. The corresponding theorem is listed in the
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/formalization.yaml\#L2036-L2038}{public Lean catalogue}.
+We also use
+Ax's differential theorem (J. Ax, \emph{On Schanuel's conjectures},
+1971). The background of predimension, strong extensions and
+exponential algebraic closure is important here. See J. Kirby,
+\href{https://arxiv.org/abs/0810.4285}{\emph{Exponential algebraicity
+in exponential fields}}, especially Sections 4--7. We use ordinary
+absolute differentials, retaining the forms killed in the exponential
+differential quotient.
+
+Start with $\overline{\Q}$ in $\C$. A call of size $m$ chooses an
+isolated complex solution of finitely many polynomial equations in
+\[
+                       z_1,\dots,z_m,\ e^{z_1},\dots,e^{z_m},\ t_1,\dots,t_s
+\]
+over the current field, with the $t$ unrestricted algebraic-system
+variables. Isolation concerns the whole tuple $(z,t)$ in the complex
+topology. Adjoin all displayed values and take relative algebraic
+closure in $\C$. A programme uses finitely many calls and returns a
+finite tuple $x$ from the resulting field. Algebraic operations,
+algebraic root selection and choice among isolated branches are free.
+These are representation costs, not bit costs. Explicit $\exp$ and any
+branch of $\log$ each take one coordinate. Total cost sums call sizes,
+width takes their maximum (zero for no calls). Nested expressions can
+be flattened by naming intermediate variables. There is no oracle for
+choosing a point on a positive-dimensional component.
+
+\section{The part forced by the answer}
+For a finite-dimensional rational space $V\subset\C$, write
+$K(V)=\acl_{\C}\Q(V,\exp V)$ and call $V$ tight if
+$\td_{\Q} K(V)=\dim_{\Q}V$. A rational basis suffices inside the
+closure by clearing denominators.
+
+\begin{lemma}
+Tight spaces are closed under sum and intersection. For tight $U,V$,
+\[
+ K(U)\cap K(V)=K(U\cap V),\qquad
+ \td_{K(U)} K(U+V)=\dim V-\dim(U\cap V).
+\]
+\end{lemma}
+\begin{proof}
+The compositum up to algebraic closure gives $K(U+V)$.
+Subadditivity over the common subfield $K(U\cap V)$ and (S) give
+\[
+ \dim(U+V)\leq\td K(U+V)\leq
+ \dim U+\dim V-\td K(U\cap V)\leq\dim(U+V).
+\]
+A larger intersection field would improve the middle bound strictly
+since $K(U\cap V)$ is algebraically closed.
+\end{proof}
+
+\begin{lemma}
+Programme prefixes generate precisely fields of tight spaces. More
+precisely a call from $K(U)$ with $U$ tight produces $K(V)$ for
+$V=U+\Span_{\Q} z$ tight, with $\dim(V/U)\le m$.
+\end{lemma}
+\begin{proof}
+Choose a basis $b$ of new directions and divide by a common denominator
+so $z_i=u_i+\sum_j a_{ij}b_j$, $u_i\in U$, $a_{ij}\in\mathbb Z$,
+with matrix of full column rank $r$. Substitute these expressions and
+the corresponding Laurent monomials times $e^{u_i}$ in the equations.
+In $\C^r\times(\C^\times)^r\times\C^s$ intersect this algebraic
+set with the analytic graph $Y=\exp B$. The intersection is isolated
+at $(b,\exp b,t)$ by injectivity. Every algebraic component through
+the point has dimension at most $r$ by the local dimension inequality
+for intersection with $r$ analytic equations. Components are defined
+over the algebraically closed coefficient field. Thus the relative
+transcendence degree is at most $r$. By (S) on $V$ the graph values
+alone attain $r$, so $t$ is algebraic over them as required.
+\end{proof}
+
+\begin{lemma}[Transversality]
+For tight $V$ and $F=K(V)$, the map
+\[
+ F\otimes_{\Q}V\longrightarrow\Omega_{F/\Q},\qquad
+ 1\otimes v\longmapsto\om(v)=dv-d(e^v)/e^v
+\]
+is an isomorphism. Every tight extension $U\subset V$ can be
+implemented in a single call of size $\dim(V/U)$.
+\end{lemma}
+\begin{proof}
+Both dimensions equal $\dim V$. If the forms fail to span, a nonzero
+derivation $D:F\to F$ annihilates them in the dual pairing. Put
+$C=\ker D$, $W=C\cap V$. Then $K(W)\subset C$ by the equations and
+characteristic zero. On a basis $v$ of $V$, some $Dv_i\ne0$ or $D$
+would vanish on all generators and their algebraic closure.
+Ax's differential theorem (Kirby, Theorem 5.1) gives
+\[
+ \td_C C(v,e^v)\geq\dim(V/W)+1,
+\]
+contradicting (S) on $W$ and tightness of $V$.
+
+For a complementary basis $b$ modulo $U$ take the algebraic locus of
+$(b,e^b)$ over $K(U)$. It is smooth at this generic point, of
+dimension $r=\dim(V/U)$. Its cotangent space after scalar extension
+identifies with $\Omega_{F/K(U)}$ by the presentation of differentials
+and separability. The $r$ graph forms are a basis there by quotienting
+the preceding isomorphism by the forms for $U$. Hence the graph meets
+the locus transversely. Equations of the locus give the call, even
+using just $r$ equations with independent normals at the point.
+\end{proof}
+
+\begin{theorem}[Minimum total cost]
+For any programme output $x$ there is a unique least tight space $S(x)$
+with $x\subset K(S(x))$ (tuple notation). Every programme for $x$
+spans it among its arguments. The minimum total cost is $\dim S(x)$.
+\end{theorem}
+\begin{proof}
+Choose a minimum-dimensional witness and intersect with any other
+using the first lemma. The prefix bound and transversality give
+opposite cost inequalities.
+\end{proof}
+For example $S(e)=\Q\cdot1$, since $e$ is transcendental.
+Requiring the output itself to occur as an argument changes the
+invariant. The least tight space containing the entries of $x$ is
+$S(x)+\Span_\Q x$, since each added argument already belongs to
+the field and adds at most one transcendence through its exponential.
+For a convention requiring the kernel as well, add $\Q\,2\pi i$
+(the exponential is already algebraic). This relates the construction
+to strong hulls without equating these costs.
+
+\section{A rational module for all intermediate systems}
+Fix a tight presentation $V$, identify forms with $F\otimes V$ by
+transversality, and define the $F$-linear operator $T$ there by
+$T(1\otimes v)=dv$. In particular $(T-I)v=d(e^v)/e^v$.
+Choose a rational basis of $V$ and write
+$T=\sum_j c_j T_j$ with $c_j\in F$ rationally independent and
+$T_j$ rational matrices. Let $R$ be the unital rational algebra they
+generate. Only the rational coefficient span of the matrices matters,
+so the choice of the $c_j$ is immaterial (apply rational linear
+functionals on $F$). The rational support of a list of vectors in
+$F\otimes V$ is the least rational subspace whose scalar extension
+contains them, obtained by the same coefficient extraction.
+
+\begin{theorem}
+The tight subspaces of $V$ are exactly its $R$-submodules. For
+$x\subset F$, $S(x)$ is the $R$-module generated by the rational
+support of the list $dx_i$. The minimum width for $x$ is the
+maximum rational dimension of a simple composition factor of $S(x)$,
+with empty maximum zero. All possible optimal-total-cost programmes,
+at the level of successive argument spaces and omitting empty calls,
+are exactly the strict submodule flags from zero to $S(x)$.
+\end{theorem}
+\begin{proof}
+The differential span of $K(U)$ inside $\Omega_{F/\Q}$ is
+$T U_F+(T-I) U_F$ for $U_F=F\otimes U$. It contains $U_F$,
+and its dimension is $\td K(U)$ by characteristic zero. Equality
+with $U_F$ holds exactly for invariance under $T$, equivalently
+under every $T_j$. For tight $U$, membership of $x_i$ in $K(U)$
+is equivalent to $dx_i\in U_F$ by the same rank criterion applied
+after adjoining $x_i$. This proves the support formula.
+
+Given any competing programme, intersect its prefix spaces with
+$S(x)$. Each increase in dimension is at most the corresponding
+call size. The resulting flag consists of tight spaces and goes all
+the way to $S(x)$. Conversely any such flag is realizable by
+transversality with exactly its dimension increments. At minimum
+total cost no direction could have been lost. Refine any flag to
+a composition series and apply Jordan--Hölder to get the width formula.
+\end{proof}
+
+This gives a stronger exclusion. Let $F_b$ be the field of all
+outputs of width at most $b$. It is algebraically closed by
+concatenation and free algebraic selection. Let $L_b\subset V$
+be the largest submodule with all factors of dimension at most $b$.
+It exists since the condition is closed under sums by the exact
+sequence for a sum. Then
+\[
+ K(V)\cap F_b=K(L_b),\qquad
+ \td_{F_b} F_b K(V)=\dim(V/L_b).
+\]
+Indeed every finite part of $F_b$ is contained in a tight programme
+field of width at most $b$, which can be enlarged to include the
+programme for $L_b$. Its argument intersection with $V$ is then
+exactly $L_b$ by the flag argument. Apply the first lemma and finite
+character of algebraic dependence. This also describes all algebraic
+relations after allowing an unlimited library of smaller systems.
+
+\subsection{Explicit calls and parallel time}
+For one-dimensional increments, explicit exponentiation requires
+$v$ already in the previous field, and logarithm requires $e^v$
+there. These conditions are $T v\in U_F$ and $(T-I)v\in U_F$,
+respectively, at prefix $U$. A parallel round accepts any finite
+number of both kinds with inputs from the preceding field.
+Starting at zero, add the sum of both rational solution spaces
+at every round. Stop at $S(x)$ or at stabilization, working inside
+$S(x)$. This decides explicit constructibility and gives its minimum
+parallel depth even with unlimited auxiliary gates.
+
+Indeed each greedy step is feasible, using bases modulo the old
+space. For a competing round $A\subset B$, work in its final
+tight ambient space containing $S(x)$. Modulo $A$ the operator $T$
+on $B$ acts by zero on the exponential directions and by identity
+on the logarithmic directions. The two rational spans thus split
+the quotient. The image of $B\cap S(x)$ is stable under these two
+projections, since they are $T$ and $I-T$ there and scalar extension
+reflects rational membership. Lift separate rational basis vectors
+of this image to $B\cap S(x)$. Their respective $T$ or $T-I$
+images lie in the scalar extension of $A\cap S(x)$, so they are
+eligible there. Here restriction of the operator is intrinsic by
+the differential formula. Induction shows greedy containment of every
+intersected prefix. For sequential explicit programmes this argument
+retains a subset of the gates by type. On any explicit flag the
+number of logarithms equals the trace of $T$ on $S(x)$, by
+triangularity, and the rest are exponentiations. These counts
+therefore minimize every nonnegative pair of prices simultaneously.
+
+\section{Prescribing the full lattice}
+Take any directed graph on $n\ge1$ vertices. Include all self-loops.
+Choose rational $A=(a_{ij})$ positive on edges, zero elsewhere,
+strictly diagonally dominant, with row sums $s_i=4^{-i}$ for
+$i=1,\dots,n$ (allocate three quarters to the diagonal when there
+are other edges). Define
+\[
+        z_i=\log(2+(Az)_i),\qquad 1/2\le z_i\le1.
+\]
+This is a contraction in sup norm with constant at most $1/8$
+mapping the box into itself. Its unique fixed point is complex
+isolated by the derivative bound.
+
+\begin{theorem}
+The $z_i$ are algebraically independent. In their rational span
+the tight spaces are exactly coordinate subsets closed under following
+outgoing edges. The support of $z_i$ consists of all reachable
+vertices. Its width is the largest size of a reachable strongly
+connected component.
+\end{theorem}
+\begin{proof}
+Let $L$ be the smallest rational linear subspace of $\C^n$ containing
+the column $z$, of dimension $r$. Since $e^z=2\mathbf1+Az$,
+(S) forces $z$ generic on $L$ over $\overline{\Q}$. The affine
+forms $2+(AZ)_i$ restrict to nonconstant polynomials there, and
+are pairwise nonassociate since their constants agree and the
+values of their linear parts lie in disjoint intervals
+$[s_i/2,s_i]$. A nonzero integer relation on $z$ would exponentiate
+to a multiplicative identity among these polynomials by genericity,
+impossible by unique factorization. Thus $r=n$.
+
+Identify rational vectors with coefficient rows. If $U$ is tight,
+the differentials of its arguments already span its full differential
+space by independence. Thus for $u\in U$,
+\[
+            \sum_i u_i A_{i,*}/(2+(Az)_i)\in F\otimes U .
+\]
+Apply any rational functional killing $U$, clear denominators and
+reduce modulo the $i$th linear factor. It follows that $A_{i,*}\in U$
+whenever some $u_i\ne0$. For the union $J$ of these indices, the
+$|J|$ rows are independent by diagonal dominance and $U\subset\Q^J$.
+Hence equality holds and $J$ is outgoing-closed. Conversely closure
+makes all corresponding exponentials polynomial in the same
+coordinates. The flag statement now follows by removing sink
+components successively in the condensation graph.
+\end{proof}
+In particular a directed cycle gives $n$ real numbers jointly
+algebraically independent over $F_{n-1}$. Even the first cannot
+be returned by any finite programme of smaller width. For $n=1$
+the operator is a scalar different from zero and one, already
+preventing explicit construction. More generally no nonempty
+reachable set permits an explicit first step, since both $z$ and
+$2\mathbf1+Az$ are algebraically independent tuples.
+
+
+\section{Certifying the rank without a rational independence oracle}
+
+There is an effectiveness trap. Interval Newton on $e^z=1$ near
+zero certifies a transverse root, but charging one new direction
+would be wrong. Enumerating true relations gives no stopping rule for
+full rank. Here is a second, independent preprint input sufficient
+to repair this.
+
+\paragraph{Input (K).}
+We use a lemma inside OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{\emph{Effective Zilber--Pink for mixed Shimura varieties}},
+December 11, 2026 (ZP below), specifically Theorem 7.6(i),(ii)
+in the Kummer case of Section 10.1. Its final Zilber--Pink
+statement alone is not our input. See the companion
+\texttt{measure.md} for the precision conventions and the separate
+approximation theorem.
+
+Here is the precise specialization. In a countably saturated
+enlargement with infinite scale $u$, low algebraic data have degrees,
+absolute field degree and logarithmic heights bounded by $u^{o(1)}$
+(subpower, bounded by every standard positive power), in fixed
+ambient dimension. Use precision exponent $g=0$, so moderate
+numbers have positive log modulus at most subpower and negligible
+numbers are zero or have nonmoderate inverse. For a moderate point
+of the Kummer comparison graph with extra free coordinates, there
+is a graph point $q$ differing negligibly and having gap:
+every low polynomial negligible there vanishes there. Write $Y$
+for its smallest low algebraic locus and $X$ for that of the base.
+At $q$ the comparison submersion gives
+$\dim Y\ge\dim M_X$, where $M_X$ is the generic Mumford--Tate
+group. Generic Hodge vectors in a fixed tensor construction have
+a basis with rational numerators and denominators bounded by
+$u^{o(1)}$ in the sector marking. We use the last assertion on
+the smooth locus of $X$ at the base of $q$ (smooth by low genericity,
+ZP Lemmas 7.2--7.5). The Hodge vectors are flat in the local marking.
+
+The system is the sum of path systems with Tate lines identified,
+an extension of $\Q(0)^n$ by $\Q(1)$. Equivalently take the
+dual of the common-endpoint extension twisted by $\Q(1)$.
+It has comparison matrix in a path and loop basis
+\[
+             \begin{pmatrix}I_n&0\\ \ell&\theta\end{pmatrix},
+ \qquad y_i=\exp\ell_i,\quad\theta=2\pi i .
+\]
+It is a geometric subquotient as in ZP Section 10.1, extended over
+$y_i=1$. Use this combined quotient itself as the specified system,
+with the level cover and sector conventions of the companion note.
+Its group is in the affine row group
+$\left(\begin{smallmatrix}I&0\\ v&t\end{smallmatrix}\right)$,
+surjecting onto the Tate scalar. If its dimension is below $n+1$,
+the translation kernel is a proper rational vector subspace.
+There is then a nonzero fixed rational vector: annihilate the kernel
+by a nonzero column $m$, and split the resulting extension of
+the trivial line by the Tate line for the quotient torus, by
+semisimplicity. Conversely a fixed vector $(m,b)$ is a Hodge
+vector, so $m\ne0$ for a nonzero one and
+$\ell m+b\theta=0$ by the filtration. Thus in this case (K)
+gives a nonzero relation of subpower integer size by clearing the
+fixed number of denominators.
+
+\begin{theorem}[Short relations at isolated graph points]\label{rank}
+Assume (K). Fix $n\ge1$ and the number of extra coordinates.
+In variables $(Z,Y,W,T)$ of respective lengths $n,n,s,1$, let
+$D$ be a geometrically irreducible variety over $\overline{\Q}$
+of dimension $n+1$, contained in no rational hyperplane
+$m\cdot Z+bT=0$ with $(m,b)\ne0$. Suppose
+\[
+              p=(z,\exp z,w,\theta)\in D
+\]
+is isolated on the indicated graph in a ball of radius $e^{-B}$
+in these coordinates. Take $B\ge2$ integral bounding the norms
+of $z,w$, the degrees and logarithmic heights of defining equations
+and the degree of a common number field. If $(z,\theta)$ is
+rationally dependent it has a nonzero integral relation of norm
+at most $B^C$ for a constant depending only on the fixed dimensions.
+\end{theorem}
+\begin{proof}
+Otherwise by ultrapower take shortest relation size $u$ exceeding
+every standard power of $B$. All the data are low, including this
+relation as a polynomial, since its logarithmic height is $O(\log u)$.
+Mark logarithms on fixed sectors, writing $z=\ell+k\theta$ with
+integer entries of $k$ bounded by $O(1+B)$, hence low even in
+absolute value. Near zero or infinity use the sector charts at
+those ends, including inverse coordinates, which are moderate
+since $|\Re z_i|\le B$. Equivalently the changes between the
+frame and the displayed coordinates and their inverses are low
+rational maps with moderate denominators and moderate inverses.
+All graph coordinates are moderate. A negligible displacement
+therefore gives a negligible displacement in the displayed tuple.
+
+The representative with gap lies on $D$ and satisfies the shortest
+relation, since both are given by low equations. It is within the
+isolation radius and so equals the original tuple in these coordinates.
+On the chosen slightly enlarged sector the frame is then the same.
+The low locus $Y$ of the frame with base and extras has dimension
+at most $n$, because the rational hyperplane cuts $D$ properly
+and the frame coordinates are recovered algebraically (indeed
+by the displayed matrix after subtracting the loop corrections).
+Thus $\dim M_X\le n$. The preceding fixed-vector argument supplies
+a relation of size $u^{o(1)}$ in $(\ell,\theta)$, hence also in
+$(z,\theta)$ after the low integer shifts. This contradicts
+minimality.
+\end{proof}
+
+\paragraph{Effective interpretation.}
+The ultrapower argument alone gives existence. To obtain recursive
+bounds we explicitly assume the setting R version of (K) for these
+fixed Kummer data, including the finite true theory convention of
+ZP Sections 7.1--7.3. The same contradiction works in every
+countably saturated model there for any internal instance violating
+all standard exponents. All fixed data are the standard Kummer
+charts, rational path diagrams and sector markings. The varying
+variety and hyperplane enter only as low equations. Irreducibility,
+dimension, the filtration calculation, the elementary branch
+bounds and linear algebra used here can be included by fixed
+true sentences, universally over the varying inputs. Apply ZP
+Lemma 7.1 with the instance as the quantified record, the bound
+increasing in $C$. This gives a proof search for a standard
+exponent given the finite theory. We make no claim of practical
+bounds or of having extracted a numerical exponent. For a uniform
+algorithm one needs the finite theory and fixed-data certificates
+uniformly, or a supplied bound as in Theorem~\ref{rank}.
+
+\subsection{From an input isolator to the full ideal}
+Use polynomial graph equations over algebraic numbers, a rational
+open box promised to contain exactly one complex solution, and
+named output coordinates (add algebraic equations and refine the
+box as necessary). Flattening a programme preserves local isolation
+since earlier solutions are isolated and later ones isolated after
+fixing the earlier ones. Adjoin the loop $\theta$ explicitly.
+Search in parallel over rational expressions
+\[
+        z_{\rm old}=A Z+c\theta
+\]
+with $A$ integral of full column rank and $c$ rational, including
+zero columns in the sense of an empty basis. Exponentiate using
+Laurent monomials and the known roots of unity $e^{2\pi i c_j}$.
+Keep all auxiliary variables $W$. Enumerate irreducible algebraic
+varieties $D$ of dimension $n+1$ as above on which the substituted
+equations vanish identically, using exact polynomial ideal
+algorithms over $\overline\Q$. Require no rational hyperplane of
+the stated kind, testable by coefficient comparison. Look for a
+certified transverse graph intersection mapping inside the box.
+This is an open numerical search: on a smooth algebraic chart
+choose independent defining equations generating the localized
+ideal, certified by polynomial identities after clearing a
+nonvanishing denominator. Use interval Newton on their substitution
+$Y=e^Z,T=\theta$ with shrinking rational boxes and increasing
+precision. The resulting isolated root has an explicit inner
+isolation radius by the strict interior test. This works also for
+$n=0$ without any rank test.
+
+The rank bound now reduces independence to finitely many nonzero
+tests, each semidecidable by numerical refinement. Accept only if
+all exclude zero. Failed candidates need never terminate. For an
+accepted point (S) forces transcendence degree at least $n+1$,
+so $D$ gives the entire ideal. For existence choose an actual basis
+modulo $\Q\theta$ from the original arguments and rescale to clear
+denominators. The isolation dimension argument with $\theta$
+variable and one additional equation $T=\theta$ gives dimension
+at most $n+1$ for the true locus. Equality follows by (S).
+Transversality follows exactly as before with $\om(\theta)=d\theta$
+and algebraic auxiliary variables. Thus this candidate succeeds,
+even if the original equations had multiple zeros.
+
+All remaining computations use rational linear algebra in the
+coordinate field of the locus. Clear common denominators and reduce
+modulo the ideal, expanding algebraic coefficients in a number
+field basis. This computes rational supports and the matrices
+$T_j$ from implicit differentiation. For clarity, composition
+factors can be found by enumerating rational flags together with
+certificates of simplicity on successive quotients. For a module
+over its faithful image algebra, simplicity is equivalent to zero
+Jacobson radical, simple center and the module being one copy
+of the simple module. In detail the radical is the trace-pairing
+kernel in the regular representation in characteristic zero
+(by scalar extension and the semisimple matrix decomposition).
+Test that the center is a field by factoring a primitive element
+of the reduced center. For a central simple algebra of degree $d$
+over its center, the simple module has dimension $d$ times the
+index over that center. One can avoid computing the index directly:
+enumerate a decomposition into isomorphic simple summands using
+matrix units with division corner. Certify division for a central
+simple corner of degree $e$ by exhibiting local indices with lcm
+$e$ (Brauer--Hasse--Noether). Local index at a place can be tested
+by existence of left ideals of each dimension over the completion,
+a polynomial feasibility test by real or $p$-adic quantifier
+elimination over finite extensions, or ordinary algebra over
+$\C$. At finite places one can express the extension by a defining
+polynomial over $\Q_p$ with a specified factor selected by
+approximations. Only finitely many witnessing places need be
+found by enumeration. These standard algorithms are far more
+than is needed for many sparse examples.
+
+\section{Boundaries}
+The field operations here include arbitrary algebraic selection.
+Compare T. Y. Chow, \emph{What is a closed-form number?},
+\href{https://arxiv.org/abs/math/9805045}{Section 3}, for reduced
+towers, and D. Richardson, \emph{How to recognize zero},
+J. Symbolic Computation 24 (1997), 627--645, for zero recognition.
+Testing one proposed rational relation does not bound all such
+relations. The finite-precision input is confined to the rank
+search, and can be omitted entirely given a certified independent
+presentation and its locus. The explicit cycle examples need only
+(S) and classical mathematics. No conclusion here recovers branch
+data from a finite decimal. Indeed algebraic numbers are dense,
+and affine rational translations and nonzero rational scalings of
+an example preserve its support, giving arbitrary widths in every
+open disc. A real-only isolation promise also differs essentially:
+one real equation can hide many constraints by a sum of squares.
+\end{document}

@@ -1,0 +1,1095 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\dd}{\mathrm d}
+\title{One oscillation stores a register machine\\
+\large A sharp two-block threshold in ordered addition with a single recurrence range}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The nonnegative values of $2\Re((3+4\ii)^n)$ make
+$\exists^{21}\forall^{21}$ recursively enumerable
+complete over ordered addition. For the strictly
+positive sequence obtained by adding $2\cdot5^n$,
+$28$ variables per block suffice. We give a classical
+proof. The order-two result extends to every nonreal
+conjugate pair with infinite-order phase. Even a
+quadratic pair hidden below a larger real root can
+have the same effect. In particular one strictly
+increasing positive sequence of order three suffices.
+
+The main construction stores a predecessor pointer,
+two unbounded integer registers and a state in one
+real part by successive subtractions at different
+scales. An algebraic valuation excludes every exact
+unwanted return to a clock difference. This makes
+it possible to prescribe a finite computation with
+no unintended instructions. Universal tests alone
+can read every instruction because each subtraction
+selects a unique smaller scale.
+\end{abstract}
+
+\section{The result}
+
+Write $[u]=\{u_n:n\in\N\}\cap\N$, $\N=\{0,1,\ldots\}$.
+All sequences are integer valued with rational linear
+recurrence data. We study a single unary predicate
+in
+\[
+                     (\N,0,1,+,<,[u]).
+\]
+In particular the formula cannot request the value
+at an index. Call a recurrence simple if the surviving
+power sum off a finite prefix has distinct nonzero
+roots with constant coefficients. It is nondegenerate
+if no quotient of distinct roots is torsion.
+
+\begin{theorem}\label{main}
+Put $\lambda=3+4\ii$. The following are fixed predicates.
+\begin{enumerate}
+\item For $V_n=\lambda^n+\bar\lambda^n$, the fragment
+$\exists^{21}\forall^{21}$ is recursively enumerable
+complete.
+\item For $U_n=2\cdot5^n+V_n$, the same holds with
+$28$ variables per block.
+\item For every nonreal conjugate pair of order two
+with infinite-order phase, the assertion of part 1
+holds for its integer recurrence.
+\item Let $u$ be simple and nondegenerate. Suppose
+it has infinitely many positive readings and its
+minimal power sum contains the conjugate pair of
+a nonreal quadratic algebraic number with infinite-order
+phase. Some fixed number of variables per block suffices
+for recursively enumerable completeness.
+\end{enumerate}
+For parts 1 and 3 one may take $\exists^4\forall^{21}$
+or $\exists^1\forall^{33}$, and for part 2 one may take
+$\exists^4\forall^{28}$ or $\exists^1\forall^{44}$.
+In the reductions, all variables but one can even
+be bounded by a fixed multiple of that one. The same
+statements hold on $\Z$ with the signed ranges.
+\end{theorem}
+
+In particular one may take the strictly positive
+and strictly increasing sequence
+\[
+                         20^n+2\Re((3+4\ii)^n).
+\]
+Indeed $20^{n+1}-20^n>2(5^{n+1}+5^n)$ and the
+hypotheses of part 4 are immediate. Thus absence
+of cancellations in the leading term does not
+prevent this computation. We will see directly
+that $21$ variables per block suffice here as well.
+
+For order one the full theory is decidable by automatic
+arithmetic in the absolute base of the geometric
+progressions, with bounded cases immediate. The
+purely existential theories in Theorem~\ref{main}
+are all decidable by \href{sparse-images.pdf}{\emph{Addition
+with images of exponential maps}}, using the arithmetic
+inputs specified there. This gives sharpness in
+alternation. The companion \href{clusters.pdf}{\emph{Arbitrary
+finite patterns in the range of one recurrence}}
+gives a different reduction for parts 1--2 with
+prefix $\exists^3\forall^4\exists^2$ and no recovery
+of indices. Here the final existential block is
+removed. We use classical linear forms in logarithms
+and elementary height estimates for the first three
+reductions. We give the effectiveness details for
+the wider class separately.
+
+\section{Reading a clock in the range}
+
+First we explain the exact data that our logical
+construction will use. Fix a nonreal quadratic
+algebraic integer $\lambda$ with $R=|\lambda|$
+and $\alpha=\lambda/R$ of infinite order.
+Its norm is a positive integer and $R>1$ by
+Kronecker's theorem. Set
+\begin{equation}\label{basis}
+            A_n=\lambda^n+\bar\lambda^n,\qquad
+            B_n=(\lambda^n-\bar\lambda^n)/
+                                    (\lambda-\bar\lambda).
+\end{equation}
+Both are rational integers. Any fixed shift on
+the pair $(A_n,B_n)$ is given by a rational linear
+map, since these coordinates specify $\lambda^n$
+in the quadratic field. Negative shifts are
+permitted on a tail.
+
+A clock of arity $d$ will mean a finite family
+of quantifier-free guards on $d$ natural numbers,
+each with a rational linear reading of a pair
+of numbers. Among the tuples satisfying the
+guards the pairs must be exactly
+\begin{equation}\label{clock}
+                   (A_n,B_n),\qquad n\ge n_*,
+\end{equation}
+for a fixed known cutoff $n_*$. Repeated witnesses
+for a pair are immaterial. The symbols allowed
+in the guards are just those of our structure.
+Rational linear expressions of either sign in
+tests always stand for comparisons after moving
+terms and clearing denominators. Finite choices
+of guards in a universal test mean a conjunction
+of implications. All uses of the clock guards below are universal.
+
+Choose a function $G$ on the pairs, the maximum
+of absolute values of finitely many rational linear
+forms, with
+\begin{equation}\label{spacing}
+    G_n=G(A_n,B_n)=R^n g(\alpha^n),\qquad
+    0<c_-\le g(z)\le c_+,\qquad G_{n+1}\ge\rho G_n
+\end{equation}
+for a fixed rational $\rho>1$ and every $n$.
+Indeed the complex coordinate $z$ on the unit circle
+corresponds to the real pair
+$z+z^{-1},(z-z^{-1})/(\lambda-\bar\lambda)$.
+The Euclidean norm of the complex coordinate is
+uniformly approximable on this ellipse by such
+maxima, using finitely many directions and rational
+approximations to their coefficients. Take
+$Rc_-/c_+>1$. The choices are effective by real
+algebraic geometry. Every order or equality test
+between indices in \eqref{clock} now requires only
+a comparison of the corresponding $G$ values.
+The same holds for any fixed integral shifts
+of indices, computed by \eqref{basis}. Increase
+$n_*$ if needed for fixed backward shifts. These are
+piecewise rational linear tests, so no additional
+variables are needed.
+
+\subsection{A classical tool for the low orders}
+
+We give the direct clock constructions. The following
+simple consequence of the Baker--W\"ustholz lower
+bound for complex linear forms in logarithms will
+also be used in the insertion argument. Fix an
+algebraic phase $\alpha$ of infinite order. Let
+$P(z)$ be a nonzero Laurent polynomial of bounded
+degree with coefficients in a fixed number field,
+of logarithmic heights at most $H\ge1$. Then
+\begin{equation}\label{baker}
+ |P(\alpha^n)|\ge\exp(-C H\log(2+|n|))
+                   \quad\text{unless }P(\alpha^n)=0.
+\end{equation}
+Also equality to zero requires $|n|\le C H$.
+Here $C$ is effective for the fixed data.
+Indeed clear negative powers. The roots have bounded
+degree and logarithmic height $O(H)$. Exact equality
+uses $h(\alpha^n)=|n|h(\alpha)$ with $h(\alpha)>0$.
+For a nonzero root near the circle, take the difference
+of the logarithms of $\alpha^n$ and the root on
+fixed branches, subtracting an integral period of
+size $O(1+|n|)$ to give the nearest argument.
+In the linear form on $\log\alpha$, the logarithm
+of the root and $\log(-1)$, only the root can have
+growing height. The logarithms have bounded absolute
+value and the field degree is bounded. This gives
+the stated bound on distance off exact equality,
+omitting any zero logarithm. The leading coefficient
+is at least $\exp(-O(H))$ by height. Multiply over
+the bounded number of roots.
+
+Here is a useful way to recognize relations in a
+short list of readings
+\[
+                       u_n=R^n P(\alpha^n)
+\]
+with fixed algebraic $R>1$ and fixed Laurent
+polynomial $P$ over algebraic numbers. In a relation
+$\sum_{j=1}^t c_j u_{m_j}=0$ with fixed nonzero
+rational coefficients, say a sublist has an
+\emph{identity} if
+\begin{equation}\label{identity}
+               \sum_{j\text{ in sublist}}
+                  c_j R^{m_j}P(\alpha^{m_j} z)
+                         \quad\text{vanishes identically}.
+\end{equation}
+If every index is sufficiently large then the
+relation splits into disjoint nonempty identities.
+
+To prove this, take a minimal vanishing subsum
+and order its indices decreasingly with maximum
+$N$. A proper nonempty initial part has nonzero
+sum by minimality. If its least index is $l$,
+its value divided by $R^l$ is a Laurent polynomial
+at $\alpha^l$ of heights $O(1+N-l)$. By
+\eqref{baker} it is bounded below in absolute
+value by $\exp(-C(1+N-l)\log(2+N))$. Comparison
+with the remaining terms bounds the gap from $l$
+to the next index by $O((1+N-l)\log(2+N))$.
+Inductively the full span is $O((\log(2+N))^t)$.
+At the least index of the full subsum,
+\eqref{baker} now makes exact vanishing impossible
+for large $N$ unless the polynomial is identically
+zero. This is \eqref{identity} after a change of
+variable. All cutoffs are effective.
+
+\subsection{Three positions for the signed order-two range}
+
+Any integer recurrence with a nonreal conjugate pair
+as its two roots has the form
+\[
+           u_n=c\lambda^n+\bar c\bar\lambda^n,
+                   \qquad c\in\Q(\lambda)^\times .
+\]
+The roots are algebraic integers. For example the
+lattice spanned by the integral consecutive state
+vectors is finitely generated and preserved by
+the shift, so its integral characteristic polynomial
+annihilates the sequence. Choose a positive integer
+$p$ with $\alpha^p$ sufficiently near one that
+\[
+                  A_p>R^p+1,\qquad 1<A_p<R^{2p}
+\]
+and there is an open arc where the readings at
+offsets $0,p,2p$ are all positive after normalization
+by their growth factors. Density gives arbitrarily
+large such $p$. For $V$ one can take $p=7$.
+
+Take sufficiently large positive readings $X,Y,Z$
+in the given range satisfying
+\begin{equation}\label{triple}
+                         Z-A_p Y+R^{2p}X=0 .
+\end{equation}
+They must arise at indices $j,j+p,j+2p$ respectively.
+Indeed write $X=u_x,Y=u_y,Z=u_z$. Large values
+exclude the fixed small indices. In \eqref{identity}
+no pair can be an identity because no nonzero
+power of $\lambda$ is real and the three coefficient
+magnitudes are distinct. We get
+\[
+                         \lambda^z-A_p\lambda^y+
+                                           R^{2p}\lambda^x=0 .
+\]
+There is a finite place with $v(\lambda)>v(\bar\lambda)$,
+since otherwise $\lambda/\bar\lambda$ would be a
+unit of modulus one at both embeddings and hence
+a root of unity. Put $a=v(\lambda)>b=v(\bar\lambda)
+\ge0$. As $v(A_p)=pb$, the three valuations are
+\[
+                   az,\qquad ay+pb,\qquad ax+p(a+b).
+\]
+If the last two are equal then $y=x+p$, giving
+$z=x+2p$ as desired. The other possibilities require
+a little care when $b>0$.
+
+In choosing $p$ use the further conditions
+\[
+  2\Re(\alpha^p)>2/R,\qquad
+  \operatorname{dist}(2\Re(\alpha^p),\{R^j:j\ge1\})
+                                  >R^{-p(a-b)/a}.
+\]
+Indeed we may choose a small open arc close to one
+with the indicated distance bounded below, since
+only finitely many $R^j$ are in a bounded interval.
+These conditions hold at $p=7$ for $V$.
+Write $l=z-y-p$ and $d=x-y+p$. Subtracting
+the middle valuation, the other two are
+$al+p(a-b)$ and $ad$. If $d<0$ the first must
+equal the last, giving $l<d<0$. But division of
+the complex identity by $R^p\lambda^y$ gives a
+sum of two terms of magnitudes $R^l,R^d$ equal
+to $2\Re(\alpha^p)$, impossible. If $d>0$ the
+first valuation must equal the middle, so
+$l=-p(a-b)/a$ and $2\Re(\alpha^p)$ is within
+$R^{-p(a-b)/a}$ of $R^d$, again impossible.
+Hence $d=0$, proving the claim.
+
+The two readings $X,Y$ recover the pair
+\eqref{basis} at $j$ by a rational linear map.
+Indeed the two trace forms on the quadratic
+field are independent since $\lambda^p$ is
+nonreal. For a sufficiently late desired index
+$n$, some $j=n+d$, $0\le d\le D$ with fixed
+$D$, gives three positive readings above the
+required cutoff. Use an open arc with all three
+normalized readings bounded below by a positive
+constant and the bounded return times of an
+irrational rotation. The bound can be found by
+testing finite covers. For each possible $d$
+shift back by $d$ using the linear map and impose
+$G\ge G_{n_*}$ for a sufficiently late $n_*$.
+These are the guards of an arity-three clock.
+All witnesses needed at $n$ have size $O(R^n)$.
+
+\subsection{Four positions for the positive ranges}
+
+For $U$ take large readings $X_j=U_{n_j}$,
+$0\le j\le3$, satisfying
+\begin{equation}\label{quad}
+                   X_3-11X_2+55X_1-125X_0=0.
+\end{equation}
+No proper nonempty identity \eqref{identity}
+exists. Indeed at the root five the balance
+is between a sublist on either side of
+\[
+           5^{n_3}+11\cdot5^{n_1+1}
+                =11\cdot5^{n_2}+5^{n_0+3}.
+\]
+There are no base-five carries, and the two
+summands on each side have digit sums one and
+three. A proper identity must pair the equal
+digit sums, impossible at $\lambda$ since
+$\lambda$ has no nonzero real power. Thus the
+entire list is an identity for sufficiently
+large readings. The displayed equality forces
+$n_3=n_0+3$, $n_2=n_1+1$. Indeed $5^a+11\cdot5^b$
+determines $a,b$ from the digits one at $a,b$
+and two at $b+1$, adding in case of coincidence.
+If there are two digits two, they are at $b,b+1$
+and $a=b$. A digit three means $a=b+1$.
+At $\lambda$ we have
+$\lambda^3-125=11\lambda(\lambda-5)$. The
+identity there now gives $n_1=n_0+1$.
+Since $U_n=5^n|1+\alpha^n|^2>0$ and tends
+effectively to infinity by \eqref{baker},
+\eqref{quad} gives all late consecutive quadruples.
+Recover $5^{n_0}=(X_2-6X_1+25X_0)/40$ and then
+$A_{n_0},B_{n_0}$ by rational linear operations.
+This is an arity-four clock, using the cutoff
+as before.
+
+For $u_n=20^n+V_n$ one can just require three
+positive readings with each between $10$ and
+$30$ times its predecessor, above a fixed cutoff.
+The ratio of consecutive readings tends to twenty,
+so this forces consecutiveness. The three distinct
+roots give an invertible Vandermonde system on
+these three readings. Equivalently eliminate
+the root twenty by differences, then use the
+two independent quadratic trace forms. This
+recovers \eqref{basis} and supplies another
+clock of arity three.
+
+\section{A universal test of a descending computation}
+
+Assume for now an arity-$d$ clock as in
+\eqref{clock}. Multiply the coefficients in $G$
+by a fixed positive integer to make every $G_n$
+integral. In addition use the integer reading
+\[
+                      W_n=M B_n
+\]
+for a fixed positive integer $M$ chosen later.
+It may have either sign. Write $\nu(Y)$ for
+the index with
+\begin{equation}\label{floor}
+                     G_{\nu(Y)}\le Y<G_{\nu(Y)+1}
+\end{equation}
+when $Y\ge G_{n_*}$. This is unique by
+\eqref{spacing}. It does not require an existential
+quantifier inside a universal block. After testing
+the lower bound, universally quantify a clock
+tuple with the guard \eqref{floor}. There must
+be at least one such tuple and all such tuples
+give the same coordinates. This convention will
+be used explicitly at each step.
+
+Fix a deterministic two-counter machine whose
+halting problem from input $(r,0)$ is recursively
+enumerable complete, by the classical two-counter
+simulation theorem of Minsky. One may use an
+effective encoding of the simulated input in $r$.
+It has a distinguished initial state entered only
+at the start, with at least one step before halting.
+Each step uses increments, or a zero test and
+conditional decrement. Fix one disjoint open
+interval $I_\sigma$ with rational endpoints
+strictly inside $(1,\rho)$ for every combination
+$\sigma$ of a state and a bit. The bit specifies
+the order of the two counters, with either
+choice acceptable on equality. Choose $e\ge1$
+such that
+\[
+                         (\rho-1)\rho^e>\rho.
+\]
+
+\subsection{The rules}
+
+We first use four existential parameters, each an
+ordinary integer which must be a clock size
+\[
+             G_K,\ G_A,\ G_P,\ G_F,\qquad
+           n_*\le K<A,\quad A+e<P\le F .
+\]
+The notation for their indices is for explanation.
+To check that a parameter $Y$ is a clock size,
+require $Y\ge G_{n_*}$ and equality to $G_i$
+for every clock at $i$ satisfying \eqref{floor}.
+Comparisons with shifts can likewise use the
+clock witnesses at those sizes. The aim is to
+test a finite string of instructions at some
+indices in $[P,F]$, most of which need not be
+used. The index $F$ is required to carry the
+halting instruction.
+
+Call $(n,m)$ selected when
+\begin{equation}\label{token}
+ \begin{split}
+          &P\le n\le F,\qquad A+e\le m<n,\\
+          &G_m\le W_n<G_{m+1},\qquad
+                          G_K\le D=W_n-G_m<G_A .
+ \end{split}
+\end{equation}
+There is at most one such $m$ for each $n$.
+Where selection at $n$ is demanded, require
+$G_{A+e}\le W_n<G_n$ and demand the last
+condition of \eqref{token} at every
+$m=\nu(W_n)$. This is equivalent to selection.
+Only shifts by fixed integers are needed, since
+for example $A+e\le m$ can be checked instead
+as $G_A\le G_{m-e}$.
+
+For every selected $(n,m)$ impose these rules.
+\begin{enumerate}
+\item At every $i=\nu(D)$ require $i\ge K+e$
+and $E=D-G_i\ge G_K$. At every $j=\nu(E)$
+require $j\le i-e$ and
+\[
+                            E/G_j\in I_\sigma
+\]
+for some $\sigma$. This last test is a pair
+of rational linear inequalities for each label.
+The state is the state of $\sigma$. The larger
+and smaller counters have values $i-e-K$ and
+$j-K$, assigned to the two registers by the
+bit. Thus we have recovered, from just $W_n$,
+the address $m$, two counters and the state.
+\item An initial state requires $m=A+e$ and
+counters $(r,0)$. These are clock comparisons
+using shifts by constants, including $r$.
+Every other state requires $P\le m$ and
+selection at $m$ by the test just described.
+\item For a noninitial state at $n$ require
+the configuration there to be the prescribed
+one-step successor of the configuration at $m$.
+Indeed both have decoded counters represented
+by indices with the same $K$ subtracted.
+Comparison to zero and increments or decrements
+therefore require only equality and fixed shifts
+on clock coordinates.
+\item At $n=F$ require a halting state. Also
+require selection at $F$ separately.
+\end{enumerate}
+
+Every lower bound needed to use \eqref{floor}
+has either been imposed or follows from a
+preceding guard. In particular a negative or
+too small residual cannot pass by failing to
+supply a clock witness. Starting at $F$ the
+required predecessors strictly decrease until
+an initial state is reached. Thus these rules
+can only hold for an accepting computation.
+They allow unused indices between the selected
+ones.
+
+\subsection{Number of variables}
+
+All requirements with the four ordinary parameters
+are universal tests on at most seven clocks at a
+time. To check a transition use
+\[
+                       n,m,i,j,m',i',j',
+\]
+where the last three decode the configuration
+at $m$. The test for being selected uses the
+four parameters directly, using $G_{m-e}\ge G_A$
+as above. For the input test one also needs the
+clock at $K$ to compare with $K+r$, but only
+the one configuration. The test demanding
+selection at $m$ uses the clock at $A$ for
+$G_{A+e}$ and a further clock at $m'$ in
+\eqref{floor}, again within seven. The tests
+at $F$ work the same way. Each implication is
+taken for all choices of the corresponding
+finite list of guards. The witnesses for the
+clocks are therefore used only universally, with
+no selection of a preferred representation.
+One universal block of $7d$ variables suffices
+by reusing it across the conjunction. In
+particular the existential block can have just
+four members.
+
+There is also a version with a single existential
+integer. Require the chosen indices sufficiently
+far apart, specifically so that
+\[
+                x=G_F+G_P+G_A+G_K
+\]
+has these successive leading terms under
+\eqref{floor}, subtracting each one in turn.
+Universally read four clocks, testing before
+each that the argument of \eqref{floor} is at
+least $G_{n_*}$, and requiring zero final
+residual. These guards and the index constraints
+read off all four parameters uniquely. One
+universal block of $11d$ variables suffices.
+We will have the required gaps, since $A-K$
+can be arbitrarily large and subsequent selected
+indices can have arbitrarily large gaps. The
+machine always takes at least one transition.
+
+
+\subsection{A larger dominant root and bounded quantifiers}
+
+We record a variant for use when the observed
+terms grow faster than $R^n$. Suppose the same
+clock tuples also give a piecewise rational
+linear integral reading $H_n\ge G_n$ increasing
+with $H_{n+1}\ge\rho' H_n$, $\rho'>1$, and
+every index $n$ has a witnessing tuple with entries
+at most $C H_n$. For the order-two clocks and
+$U$ we may just take $H_n=G_n$. For $20^n+V_n$
+take a fixed multiple of $20^n$, read from the
+same three terms.
+
+Use $H_F$ in place of $G_F$ as first parameter,
+testing $n\le F$ and $n=F$ by $H_n$ instead of
+$G_n$. The verification of that parameter uses
+the same floor test in the $H$ sequence. Require
+the other three parameters to be at most $G_F$
+using its clock. For the one-integer version take
+$x=H_F+G_P+G_A+G_K$, first reading the $H$ floor
+and requiring $x-H_F\le G_F$ before the other
+three floor tests. This extra requirement holds
+for sufficiently spaced choices. All clocks needed
+for the remaining tests then have indices at most
+$F$. For instance tests of a possible predecessor
+are made only after $W_n<G_n$ has been verified.
+If any earlier range constraint fails, the formula
+rejects there.
+
+In the four-parameter version one may thus bound
+every variable after the first by $C H_F$ for a
+fixed sufficiently large $C$. In the packed version
+bound every universal variable by $Cx$. Even the
+first floor test has witnesses in this bound
+whenever its argument is in range. All lower
+range checks are imposed before each use of a
+floor. Thus the bounds do not allow spurious
+acceptance.
+
+\section{Excluding unwanted returns to clock differences}
+
+We must show the logical tests can always be
+satisfied when the machine accepts. The main
+issue is to force no intervening instruction.
+A small value of $W_n$ alone would be easy to
+address by insertion at a zero of the oscillation.
+Here $W_n$ must instead return to a small interval
+near one of an unbounded number of other clocks.
+
+Write
+\[
+      G_n=R^n g(\alpha^n),\qquad W_n=R^n b(\alpha^n),
+       \qquad b(z)=M\frac{z-z^{-1}}{\lambda-\bar\lambda}.
+\]
+The positive function $g$ is the maximum of a
+fixed finite list of real linear forms on the
+circle
+\[
+                       L(z)=c z+\bar c z^{-1}
+\]
+with algebraic coefficients, using both signs
+and omitting the zero form.
+
+\begin{lemma}\label{place}
+We can choose the positive integer $M$ so that
+for all $u\in\Z$ and $q\ge1$
+\begin{equation}\label{avoid}
+               b(\alpha^u)\ne R^{-q}g(\alpha^{u-q}).
+\end{equation}
+For $u\ne0$ the same exclusion holds with any
+one $L$ in place of $g$. For all $u\ne0$ and $q$
+the two sides in \eqref{avoid} differ by at least
+\begin{equation}\label{baker2}
+                       \exp(-C(\log(2+|u|))^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take a finite place on a field containing all
+these numbers with $d=|v(\alpha)|>0$. Such a
+place exists because $\alpha$ has all complex
+conjugates of modulus one and is not a root of
+unity. We have $v(R)\ge d$ by integrality of
+$\lambda$ and $\bar\lambda$. For $u\ne0$
+\[
+          v(b(\alpha^u))=v(M)-v(\lambda-\bar\lambda)-|u|d .
+\]
+For each fixed $L$ and $l\in\Z$ with nonzero
+reading, $v(L(\alpha^l))\le C_0-|l|d$ uniformly.
+Indeed the two terms have different valuations
+except possibly at one integer, and one then
+takes the minimum. At the exceptional integer
+compute the reading directly. Hence every nonzero
+right side, for any branch, has valuation
+\[
+                \le C_0-qd-|u-q|d\le C_0-|u|d .
+\]
+Take $M$ a sufficiently large power of the
+underlying rational prime. The valuations are
+strictly different. At $u=0$ use positivity
+of $g$. This is an effective choice.
+
+For $u\ne0$, \eqref{baker} gives
+$|b(\alpha^u)|\ge(2+|u|)^{-C_1}$, and $g$ is
+bounded. Thus $q>C_2\log(2+|u|)$ gives
+\eqref{baker2} by taking $C_2$ large. For smaller
+$q$ apply \eqref{baker} to the nonzero reading
+of
+\[
+                       b(z)-R^{-q}L(\alpha^{-q} z)
+\]
+on the branch giving $g$. The heights are
+$O(1+q)$, as required.
+\end{proof}
+
+\subsection{The insertion of instructions}
+
+Suppose we have an accepting computation of length
+$T+1$ configurations with $T\ge1$. We construct
+the selected sites at
+\[
+              K+s_0<K+s_1<\cdots<K+s_T,\qquad
+                        P=K+s_0,\quad F=K+s_T .
+\]
+Choose $L$ large and put $A=K+L$. For a configuration
+with larger counter $a$ and smaller $d$, write
+$i=a+e$, $j=d$ for their relative indices. Choose
+$L$ greater than all $i+1$ and large enough for
+the packed global parameters. Choose $\gamma_\sigma$
+in the interior of each interval $I_\sigma$.
+For the moment replace the phase $\alpha^K$
+by a free point $z$ of the circle, dividing all
+sizes by $R^K$. Put
+\[
+        g_h(z)=R^h g(\alpha^h z),\qquad
+        b_h(z)=R^h b(\alpha^h z),\qquad h\ge0 .
+\]
+All the spacing estimates of \eqref{spacing}
+hold uniformly in $z$.
+
+To insert the next configuration let $l=L+e$
+for the initial one and $l=s_{t-1}$ for the one
+at step $t>0$. For this step $l,i,j$ are fixed.
+We seek a new large shift $s=s_t$ satisfying
+\begin{equation}\label{desired}
+             b_s(z)\ \text{very close to}\
+                    g_l(z)+g_i(z)+\gamma_\sigma g_j(z) .
+\end{equation}
+A sufficiently close approximation forces all
+the exact decoding tests. Indeed
+\[
+    g_j<\gamma_\sigma g_j<g_{j+1},\qquad
+    g_i<g_i+\gamma_\sigma g_j<g_{i+1}\le g_L ,
+\]
+where $i-j\ge e$ and $(\rho-1)\rho^e>\rho$.
+Also $g_l+g_L<g_{l+1}$ because $l\ge L+e$.
+All margins for a fixed step are uniformly
+positive by compactness. The prescribed next
+site can be arbitrarily far beyond $l$.
+
+For a candidate $s$ start at $z^0=\alpha^{-s}$.
+There $b_s$ is zero. Choose $z_s$ with
+$b_s(z_s)$ equal to the right side of
+\eqref{desired} at $z^0$, with
+$|z_s-z^0|=O_l(R^{-s})$. This is possible by
+the simple zero of $b$ at one. The resulting
+change of the right side is $O_l(R^{-s})$,
+allowing constants depending on previous choices.
+Thus \eqref{desired} holds to the necessary
+accuracy throughout an arc of radius $R^{-2s}$
+about $z_s$ for all sufficiently large $s$.
+
+We want no other selected sites between these
+configurations. Any unintended selection at
+$K+h$, with predecessor $K+h-q$ at least $A+e$,
+would require for some $1\le q\le h$
+\begin{equation}\label{interference}
+          |b(\alpha^h z)-R^{-q}g(\alpha^{h-q}z)|
+                                       \le C_L R^{-h},
+            \qquad C_L=c_+ R^L .
+\end{equation}
+On the arc just chosen no such event occurs for
+\[
+               (\log(2+s))^3\le h\le s^2,\qquad h\ne s .
+\]
+Indeed apply \eqref{baker2} at $u=h-s$. The
+lower bound is $\exp(-O((\log(2+s))^2))$.
+The uniform Lipschitz error before multiplication
+by $R^h$ is $O_l(R^{-s})$, since $R^{-q}\le1$.
+This proves the assertion for large $s$. At
+$h=s$ the intended predecessor is the unique
+one by the floor test.
+
+For the first instruction take any sufficiently
+large $s=s_0$ and such a protected arc $O$.
+Nothing is checked at $h<s_0$. The cutoff
+$D=s_0^2$ means all instructions or exclusions
+through $D$ from $s_0$ onward hold throughout
+$O$. We can ensure
+\begin{equation}\label{budget}
+                       C'_L R^{-D/2}<\mu(O)/10
+\end{equation}
+for normalized arclength $\mu$ and any fixed
+constant $C'_L$ needed below.
+
+For a subsequent instruction take $s\in[X,2X]$
+with $X$ large. Require $\alpha^{-s}$ in a
+closed subarc of $O$ of measure greater than
+$\mu(O)/2$. Exclude all events \eqref{interference}
+at $z=\alpha^{-s}$ with doubled right side for
+\[
+                D<h\le(\log(2+2X))^3,\qquad 1\le q\le h .
+\]
+Their total proportion is at most
+$C'_L R^{-D/2}+o(1)$. To see this, on each branch
+the real sinusoid $b(z)-R^{-q}L'( \alpha^{-q}z)$
+has amplitude bounded below uniformly, where $L'$
+ranges over the forms defining $g$. For large
+$q$ this follows from the amplitude of $b$, and
+for the finite rest no branch is identically
+zero by Lemma~\ref{place}. The sublevel condition
+therefore lies in a bounded union of arcs of
+measure $O_L(R^{-h})$. The discrepancy of
+$\alpha^{-s}$ on arcs for $X\le s\le2X$ is
+$O(X^{-\delta})$ for some $\delta>0$. Indeed
+\eqref{baker} for $z-1$ bounds the averaged
+nonconstant mode of order $r$ by
+$C|r|^C/X$ using the geometric sum. Apply the
+Erd\H{o}s--Tur\'an inequality to frequencies
+through a sufficiently small positive power
+of $X$. There are only polylogarithmically
+many events and
+$\sum_{h>D} h R^{-h}=O(R^{-D/2})$. This proves
+the stated exclusion bound, of the type used
+in \href{copies.pdf}{\emph{A copy of a sparse
+set can store a computation}}, now for moving
+clock differences.
+
+By \eqref{budget} the required $s$ exist
+arbitrarily far out. The change from $\alpha^{-s}$
+to the new arc is exponentially small in $s$
+and does not consume the doubled margins in
+this intermediate range. The new arc lies inside
+$O$, preserving all earlier data. Take $D'=s^2$,
+for which \eqref{budget} again holds. This
+completes the induction.
+
+Finally take any sufficiently large $K$ with
+$\alpha^K$ in the resulting arc by density.
+All the required readings are actual clock
+readings. No index between $P$ and $F$ except
+the chosen sites can be selected. The universal
+predecessor checks therefore hold, and the
+chosen accepting run supplies a witness.
+No limits of integer witnesses or exchange
+of quantifiers over an infinite tape have
+been used.
+
+\begin{corollary}\label{prefix}
+Given an arity-$d$ clock with the size control
+specified above, hardness holds for $\exists^4
+\forall^{7d}$ and also for $\exists^1\forall^{11d}$,
+even with every variable after the first bounded
+by a fixed multiple of the first.
+\end{corollary}
+\begin{proof}
+This is the construction of the preceding two
+sections. Its only variable input data in a
+machine transition test are fixed shifts from
+the encoded input, evaluated by rational linear
+maps. The proof needs no effective bound on the
+lengths or positions of accepting runs.
+\end{proof}
+
+Thus the stated lower bounds for the low orders
+are proved. For their reductions with all but
+one variable bounded, recursive enumerability
+is immediate, since membership in these ranges
+is computable by \eqref{baker} or ordinary
+growth. For the unrestricted two-block fragments
+one can enumerate the initial existential choices
+and decide the existential question of a violating
+tuple by \href{sparse-images.pdf}{\emph{Addition
+with images of exponential maps}}. Its Theorem 1.1
+uses the arithmetic inputs specified there,
+including OpenAI's Schanuel and effective mixed
+Zilber--Pink theorems. We use that decision result
+only for this unrestricted upper bound, not in
+constructing the low-order reductions.
+
+
+\section{Recovering a hidden pair}
+
+The last assertion of Theorem~\ref{main} needs
+a way to recover a clock even when many exponential
+terms are present and the desired ones are small.
+The following observation is useful independently.
+Take
+\[
+                  u_n=\sum_{j=1}^r c_j\mu_j^n
+\]
+on a tail, with nonzero algebraic coefficients and
+nonzero algebraic integer roots. Assume nondegeneracy
+and at least one root which is not an algebraic unit.
+All statements about unbounded indices ignore
+finitely many initial values.
+
+\begin{lemma}\label{recognize}
+There is an effective length $l$ depending only on
+$r$ with the following property. For any fixed
+positive integer $p$, take $l$ readings $u_{n_t}$,
+$0\le t<l$, all sufficiently large in absolute
+value, with first and last different. Suppose this
+finite string satisfies the recurrence with roots
+$\mu_j^p$, meaning all $l-r$ consecutive equations
+of that recurrence. Then
+\[
+                           n_t=n_0+pt
+                                      \qquad(0\le t<l).
+\]
+\end{lemma}
+
+\begin{proof}
+We use the uniform finite-rank unit equation
+theorem of Evertse, Schlickewei and Schmidt,
+\emph{Linear equations in variables which lie
+in a multiplicative group}, Theorem 1.1. Here
+are the two uniform consequences needed.
+Write $\beta_j=\mu_j^p$.
+\begin{enumerate}
+\item A nonzero sum $\sum_j b_j\beta_j^t$
+has at most $B(r)$ zero indices, independently
+of $p$, the nonzero coefficients used and
+the roots. Indeed take a minimal vanishing
+subsum and divide by one of its terms.
+The tuple of ratios belongs to a multiplicative
+group of rank at most one, retaining the
+coefficients in the equation. Distinct $t$
+give distinct tuples by nondegeneracy.
+Sum the unit equation bound over subsets.
+\item If $\lambda_0$ is a fixed nonzero algebraic
+number and
+\[
+                        \lambda_0^{a_t}
+                              =\sum_j b_j\beta_j^t
+\]
+for integers $a_t$ at more than $B'(r)$ distinct
+indices $t$, only one coefficient on the right
+can be nonzero. Indeed if there are two or more,
+partition the terms including the left side
+into minimal vanishing subsums at each $t$.
+Some part contains at least two terms from the
+right. Normalize by one of these. The ratios
+now have group rank at most two, using $t$
+and $a_t$ as the two exponents. The other term
+from the right distinguishes $t$. Sum the
+uniform bound over possible parts.
+\end{enumerate}
+Choose $l>\max(r+1,(r+1)B(r),B'(r))$.
+
+On all integer tuples $(n_t)_{t<l}$ the recurrence
+equations define a finite union of affine lattice
+cosets. This is Laurent's theorem applied to the
+exponential monomials in the equations. Cosets
+with a fixed coordinate are excluded by taking
+all the readings sufficiently large. In each
+remaining coset choose a lattice direction
+$(d_t)_{t<l}$ nonzero in every coordinate, by
+avoiding finitely many proper subspaces. From
+any solution $(a_t)$ in that coset we obtain
+solutions
+\[
+                           n_t=a_t+d_t m
+                                        \qquad(m\in\Z).
+\]
+Here the exponential expression itself is
+extended to integer indices for this argument.
+
+At position $t$, as a function of $m$ the
+reading has exactly $r$ distinct bases
+$\mu_j^{d_t}$ with nonzero coefficients
+$c_j\mu_j^{a_t}$. For each base occurring anywhere,
+its coefficient string in $t$, filled out by
+zeros, satisfies the tested recurrence. This
+follows by independence of the exponential
+functions of $m$. Each such string is therefore
+a nonzero sum of the $\beta_j^t$ on the interval,
+and has at most $B(r)$ zero positions. If there
+were $r+1$ or more bases, there would be at
+least $(r+1)(l-B(r))>rl$ nonzero entries in
+the array of coefficients. Thus the same
+$r$ bases occur at every position.
+
+Consequently $|d_t|$ is independent of $t$,
+by comparing maximum absolute logarithmic
+Weil height in the lists of bases. The maximum
+height of the original list is positive. Opposite
+signs are impossible since the reciprocal of a
+positive power of a nonunit root is not integral.
+Hence the $d_t$ agree without signs. For each
+$j$ the sequence $\mu_j^{a_t}$ itself satisfies
+the tested recurrence, by the coefficient argument.
+The second unit equation consequence applied to
+one nonunit root shows that its consecutive ratios
+are constant. Since that root is nontorsion,
+$a_t=a_0+dt$ for one integer $d$. The test on
+the endpoints excludes $d=0$. Every $\mu_j^d$
+is then a root of the tested recurrence. By
+distinctness the two lists $\{\mu_j^d\}$ and
+$\{\mu_j^p\}$ agree. Comparing heights and using
+the nonunit root once more gives $d=p$.
+\end{proof}
+
+To make the value threshold effective one can
+enumerate proposed thresholds and test the
+existence of a counterexample with the wrong
+indices by the existential decision theorem of
+\href{semisimple.pdf}{\emph{Semialgebraic reachability
+for commuting semisimple dynamics}}, Theorem 1.1.
+All equations here involve only ordinary algebraic
+exponential monomials on integer tuples and affine
+conditions on indices. Lemma~\ref{recognize}
+guarantees termination. This procedure and the
+effective dominance used next employ OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{\emph{Schanuel's conjecture}},
+Theorem 1.1, and
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{\emph{Effective
+Zilber--Pink for mixed Shimura varieties}},
+Theorem 7.6 and Lemma 7.1, as specified in the
+companions.
+
+\begin{proof}[Proof of Theorem~\ref{main}, part 4]
+Take the roots of the minimal power sum. They
+are algebraic integers by the invariant lattice
+argument of Section 2. A nonreal quadratic root
+$\lambda$ with nontorsion phase is a nonunit,
+since its norm exceeds one. Put
+$S=\max_j|\mu_j|>1$. The leading normalized
+sum $u_n/S^n+o(1)$ is a real trigonometric
+polynomial evaluated on the orbit of the leading
+phases. It is positive on some open part of the
+orbit closure. Indeed, split into finitely many
+progressions giving connected phase groups.
+On each component the leading sum is nonzero
+as a polynomial by nondegeneracy. It has at
+most finitely many exact zero readings by the
+first unit equation consequence, and away from
+them it dominates the lower layers on a tail
+by the gap estimate (7) of
+\href{insertions.pdf}{\emph{Mandatory readings
+and free insertions}}. If no positive patch
+existed, this would contradict the infinitely
+many positive readings.
+
+Take $l$ from Lemma~\ref{recognize}. Choose
+$p$ arbitrarily large with the leading phase
+step to the $p$th power sufficiently close to
+identity. There is a nonempty open patch of
+starts on which the leading normalized readings
+at all $l$ successive offsets $pt$ exceed a
+fixed positive constant. Make $p$ so large
+that on this patch the last actual value exceeds
+the first on a tail, by growth of $S^{p(l-1)}$.
+These choices are effective by multiplicative
+relations, real algebraic tests and search.
+By compactness and minimality on the orbit
+closure, there is a fixed $D$ such that from
+every sufficiently late $n$ some $j=n+d$,
+$0\le d\le D$, begins such a string. As before,
+a finite cover can be found by search.
+
+Now test $l$ positive members of the given
+range, above the cutoff, with unequal endpoints,
+by the recurrence of Lemma~\ref{recognize}.
+Its coefficients are rational since the roots
+are Galois invariant as a list. Every passing
+tuple consists of $u_{j+pt}$, $0\le t<l$,
+for some $j$. The first $r$ readings determine
+each $\mu_i^j$ by Vandermonde inversion, since
+the $\mu_i^p$ are distinct and $c_i\ne0$.
+For each fixed shift back by $d$ we can thus
+recover the coordinates \eqref{basis} at
+$n=j-d$, and also the canonical vector
+\[
+                          (u_n,\ldots,u_{n+r-1}).
+\]
+These are rational linear forms in the tested
+tuple. Indeed the inverse is Galois equivariant,
+with conjugates of the coefficients attached
+to conjugate roots by uniqueness of the power
+sum. The quadratic pair is stable under Galois,
+and both forms in \eqref{basis} are invariant.
+This argument concerns exact linear combinations,
+even if $\lambda$ is far below the leading
+modulus. Impose $G_n\ge G_{n_*}$ as before.
+
+Finally we can obtain the auxiliary growth
+reading $H_n$ required in Section 3. Use the
+canonical vector just recovered. It is $O(S^n)$
+in norm, and a fixed complex linear functional
+on it recovers $\mu_i^n$ for a chosen root of
+modulus $S$. Its absolute value $S^n$ can be
+approximated to any fixed small relative error
+by the maximum of absolute values of rational
+linear forms on that vector. Take finitely many
+directions in the output plane and approximate
+their coefficients using the uniform bound on
+the input vector. Use error small enough that
+successive ratios of these maxima are bounded
+below by a fixed number greater than one.
+Multiply by a fixed integer to obtain $H_n$
+integral and at least $G_n$. It is important
+that we used the same canonical vector for
+every choice of the witnessing tuple. Now
+$H_n\asymp S^n$ and all the required witnesses
+at $n$ are $O(S^n)$ since their offsets are
+bounded. This proves the clock assertion.
+Apply Corollary~\ref{prefix} and the unrestricted
+upper bound there to conclude.
+\end{proof}
+
+\section{Scope}
+
+The construction separates two forms of recovery.
+A short tuple of actual values satisfying the
+recurrence forces a common starting index, even
+when the individual indices have not been named.
+The same tuple then recovers small spectral
+components by exact linear operations. A single
+such component suffices to carry an arbitrary
+finite computation. The operation selecting
+one predecessor by order simultaneously exposes
+the residual holding the two registers.
+
+The quadratic condition in part 4 is used to
+recover a phase and both its real coordinates
+by rational linear forms. A higher-degree
+Galois orbit can mix the desired coordinates
+with other growing terms. The general problem
+of recognizing when a recurrence range admits
+this construction remains open. The bounds
+$21$ and $28$ on the universal variables are
+upper bounds. In particular the case of a
+single universal challenge to an existential
+block is not decided here.
+\end{document}
+

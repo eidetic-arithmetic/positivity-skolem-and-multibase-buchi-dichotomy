@@ -1,0 +1,692 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\G}{\mathbb G_m}
+\newcommand{\E}{\mathcal E}
+\newcommand{\td}{\operatorname{trdeg}}
+\newcommand{\lie}{\operatorname{Lie}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\hfr}{\mathfrak h}
+\title{Intersections of mixed exponential groups\\
+\large From local planes in logarithmic images to an effective finite covering theorem}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $L$ be a complex vector subspace and let $B$ be a finite
+rational span of complex numbers. We study the subgroup
+$\exp(L+B^d)$ in a torus. For exponential-algebraic input we
+obtain an effective dichotomy on strata of algebraic targets.
+A stratum is transverse to $L$, or all intersection points
+on it are covered by finitely many proper subtorus translates
+with specified logarithms in $B^d$. There is no general
+position hypothesis. The main geometric operation is to
+project logarithms along $L$. Maximal affine planes in the
+resulting analytic germs have only finitely many directions,
+all lifted from rational subspaces. The projection that
+identifies a whole plane also isolates the arithmetic data
+that distinguish its translates. We deduce a decision and
+closure algorithm for arbitrary semialgebraic observations
+of commuting rotations with any number of real and integral
+parameters.
+\end{abstract}
+
+\section{The covering problem}
+Write $G=\G^d$ and identify its Lie algebra with $\C^d$.
+Use coordinatewise exponential. A subtorus $H$ will always
+be connected. Its Lie algebra $\hfr$ is the complexification
+of a rational vector subspace. Write $T_z^{\log} W$ for the
+tangent space of an algebraic subvariety translated to the
+identity by multiplying by $z^{-1}$. Put $\tau=2\pi i$.
+
+The field $\E$ consists of values of finite programmes over
+$\overline{\Q}$ adjoining isolated complex solutions of
+polynomial equations in $x,\exp x$ and extra ordinary
+variables, with arbitrary algebraic operations and root
+choices. Each branch is specified by a rational box isolating
+the whole solution over $\C$. See the companion
+\href{../exponential-support/support.pdf}{\emph{The minimum
+implicit exponential system behind a number}} for precise
+encodings and the effective algebraic operations on this
+field. In particular $\E$ is algebraically closed, is stable
+under conjugation, exponential and all logarithms, and
+allows effective ideal and rational linear relation
+calculations for finite tuples. One can take just algebraic
+input in the applications below.
+
+Take a linear space $L\subset\C^d$ defined over $\E$ and
+a finite dimensional rational subspace $B\subset\E$ containing
+$\tau$. In the proof we may enlarge $B$. Let
+\[
+           \Gamma(L,B)=\exp(L+B^d),\qquad
+           \Pi:\C^d\longrightarrow U=\C^d/L.
+\]
+For example, arbitrary products of powers of given points
+of $G(\E)$, multiplied by an arbitrary element of $\exp L$,
+are contained in such a group. The individual parameters
+can be shared among coordinates.
+
+\begin{theorem}[Finite covering]\label{cover}
+Let $W\subset G$ be smooth locally closed and irreducible,
+defined over $\E$. Suppose
+\[
+           T_z^{\log}W+L\ne\C^d
+                         \qquad\text{generically on }W.       \tag{1}
+\]
+One can compute finitely many translates $a_i H_i$ of proper
+subtori with $a_i\in\exp(B_*^d)$, where $B_*\supset B$
+is one computable finite dimensional rational subspace
+of $\E$, such that
+\[
+                      W\cap\Gamma(L,B)\subset\bigcup_i a_i H_i .
+\]
+One can specify the logarithms of all the $a_i$ in $B_*^d$.
+The translates need not be contained in $W$.
+\end{theorem}
+
+For $L=0$ this concerns intersections with a divisible
+finite-rank group. For intermediate $L$ the exponential
+subgroup can be far from closed in either topology.
+The next application addresses even a thin, nonclosed
+semialgebraic target. Let $\T^d=(S^1)^d$.
+
+\begin{theorem}[Several clocks]\label{compact}
+Let $A\in(\E\cap\R)^{d\times p}$, let
+$g_0,\ldots,g_h\in\T^d\cap\E^d$, and let $S\subset\T^d$
+be semialgebraic over $\E\cap\R$. For the set
+\[
+ D=\left\{g_0\exp(iAt)\prod_{j=1}^h g_j^{n_j}:
+                         t\in\R^p,\ n\in\Z^h\right\}
+\]
+one can compute the topological closure of $S\cap D$ as
+a semialgebraic set. In particular one can decide whether
+$S\cap D$ is empty. In a positive instance one can find
+a witness with $t\in(\E\cap\R)^p$.
+\end{theorem}
+
+This includes simultaneous tests on commuting normal
+rotations after joint diagonalization, and reachability
+between two semialgebraic sets by eliminating the initial
+point. The parameters in Theorem~\ref{compact} range over
+whole groups. This matters when a rational relation
+constrains the signs of the times.
+
+\paragraph{Inputs.}
+We use J.~Ax, \emph{On Schanuel's conjectures} (1971),
+in its analytic power series form, OpenAI's
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{\emph{Schanuel's conjecture}},
+Theorem 1.1, and OpenAI's
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{\emph{Effective Zilber--Pink for mixed Shimura varieties}}
+(ZP), Theorem 7.6(i),(ii) for Kummer data, including
+the model-wise setting R and Lemma 7.1 for computability.
+We give the arithmetic specialization below. The
+geometric part uses only Ax. Our algorithms assert
+recursiveness, with no practical bound on the proof search
+in the arithmetic step.
+
+\section{Planes in a logarithmic image}
+Set $m=d-\dim L$. On a neighborhood of each point of $W$
+choose logarithms and form the analytic map
+\[
+                            F=\Pi\log|_W .
+\]
+Its differential is algebraic and independent of the choices.
+Work on a stratum of constant rank $r$. Write $s=\dim W$.
+For a subtorus $H$ of dimension $h$ put
+$p_H=\dim(\hfr\cap L)$ and let $\psi_H:G\to G/H$ be the quotient.
+Quotients will be expressed in integral monomial coordinates
+by extending a saturated lattice basis.
+
+We recall a consequence of Ax that will be used twice.
+For a holomorphic immersion germ $g$ from $(\C^q,0)$ to
+$\C^d$ let $\hfr$ be the smallest complexified rational
+space containing $g-g(0)$ on the germ. If $g-g(0)$ lies
+in a vector space of dimension $a$ then
+\[
+        \dim\overline{\exp(g)}^{\,\mathrm{Zar}}\ge h+q-a.
+                                                               \tag{2}
+\]
+Indeed take monomial coordinates on $H$ and translate to
+zero in logarithms. The $h$ resulting functions are
+rationally independent modulo constants, so together with
+their exponentials have transcendence degree at least $h+q$
+over $\C$ in the field of meromorphic germs by Ax.
+The logarithms account for at most $a$.
+
+\begin{lemma}[Drop of rank]\label{drop}
+Suppose $r<s$ and $r<m$. There exists a positive dimensional
+proper subtorus $H$ such that
+\[
+              \dim\overline{\psi_H W}^{\,\mathrm{Zar}}
+                    <(d-h)-\dim d\psi_H(L).                    \tag{3}
+\]
+Such an $H$ can be found by enumeration.
+\end{lemma}
+\begin{proof}
+Choose a complex point $z$ algebraically generic over $\E$,
+possible since the field is countable. Take the logarithms
+of the fiber germ of $F$ at $z$, of dimension $q=s-r>0$.
+Its differences lie in $L$. With $H$ their rational hull as
+in (2), we may use $a=p_H$ there. The exponential of this
+germ lies in $W\cap zH$. Since $H$ is defined by integers,
+the fiber through $z$ of $\psi_H|_W$ has the generic
+dimension. It follows that
+\[
+       \dim\overline{\psi_H W}^{\,\mathrm{Zar}}
+        \le s-(h+s-r-p_H)=r-h+p_H<m-h+p_H .
+\]
+This excludes $H=G$ and proves the assertion. Search over
+saturated lattices, computing dimensions by elimination.
+\end{proof}
+
+Suppose now $r=s<m$. Then $F$ is locally an embedding and
+defines a smooth analytic image germ $S_z$ at $F(z)$.
+Call a complex linear subspace $P\subset U$ admissible
+at $z$ if the germ $F(z)+P$ lies in $S_z$. This condition
+is independent of the branch of logarithm.
+
+\begin{lemma}[Rational origin]\label{planes}
+Every maximal admissible $P$ at any $z\in W$ is $\Pi\hfr$
+for a rational $\hfr$ as above. There are only finitely many
+such $P$ as $z$ varies. These directions and the constructible
+sets of points where they are maximal are computable over
+$\E$.
+\end{lemma}
+\begin{proof}
+Take the inverse image germ of the plane under the local
+embedding, and take logarithms. With $q=\dim P$ this gives
+an immersion $g$ as in (2). For the rational hull $\hfr$
+of its differences, $\Pi\hfr\supset P$. The differences
+lie in $\hfr\cap\Pi^{-1}P$, of dimension $p_H+q$.
+Thus $W\cap zH$ has local dimension at least $h-p_H$
+at $z$. More explicitly the Zariski closure in (2) is
+irreducible, passes through $z$ and lies in $W\cap zH$
+locally. But the logarithmic tangent space of this intersection
+injects by $\Pi$ into $\Pi\hfr$, of dimension $h-p_H$.
+Consequently it is smooth at $z$ and $F$ maps it onto a
+neighborhood in $F(z)+\Pi\hfr$. By maximality $P=\Pi\hfr$.
+For $q=0$ the conclusion also follows directly.
+
+We detail why a transcendental germ test here is algebraic
+and effective. Cover $W$ by affine open charts on each of
+which $s$ coordinates of $F$ have independent differentials.
+Use these as local coordinates $x$ and write the others as
+$f(x)$. The vector fields dual to $dx$ are regular on the
+chart, as are the entries of $df/dx$. Present a candidate
+plane by columns $(a_j,b_j)$ in these coordinates.
+The $a_j$ must be independent. Extend the coordinate ring
+by their entries and those of $b_j$ as constants for the
+derivations, and put $X_j=\sum_l(a_j)_l\partial_{x_l}$.
+Vanishing of
+\[
+                       X_j f-b_j
+\]
+and all of their iterated derivatives under the $X_i$ is
+equivalent to the germ condition by analyticity. The ideals
+generated by the expressions up to order $k$ form an ascending
+chain. Stop at the first equality of consecutive ideals,
+decidable in this affine ring. The ideal is then stable
+under all $X_i$, so no higher order test is needed.
+Thus admissibility is constructible. Containment of planes
+and quantification over larger planes give constructibility
+of maximality by elimination. Projection to the Grassmannians
+gives a constructible set over $\E$. It is countable by the
+first part, hence finite over $\C$. Zero-dimensional
+elimination computes it, including the relevant point sets.
+\end{proof}
+
+For each resulting $P$ let $\hfr_P$ be the largest rational
+space in $\Pi^{-1}P$. This is computed by rational linear
+relations among the entries of linear equations. Write
+$H_P$ for its subtorus and $\psi=\psi_{H_P}$. We have
+$\Pi\hfr_P=P$ and $H_P\ne G$. Let $W_P$ consist of the
+points where $P$ is maximal. We require one property of
+the image of this set, including at its special points.
+
+\begin{lemma}[Isolation in the quotient]\label{isol}
+One can partition $W_P$ into finitely many smooth locally
+closed strata $V$ so that for $Z=\overline{\psi V}^{\,\mathrm{Zar}}$
+no positive dimensional subtorus translate in $Z$ passes
+through $\psi z$, for any $z\in V$.
+\end{lemma}
+\begin{proof}
+Use ordinary algebraic stratification so that $\psi z$ is
+smooth on $Z$ and $\psi|_V$ is a submersion there. This
+is effective by taking irreducible components, restricting
+to suitable dense opens by generic smoothness in characteristic
+zero and repeating on smaller closed subsets. If a translate
+through $\psi z$ as in the lemma existed, a local analytic
+section through $z$ would lift a neighborhood in it to $V$.
+In $U/P$ the images under $F$ of these lifts fill a germ
+of an affine plane through the class of $F(z)$. Its direction
+is the projection modulo $P$ of the Lie algebra of the
+inverse image subtorus. This is nonzero, since the latter
+is a rational enlargement of $\hfr_P$ and $\hfr_P$ is
+largest in $\Pi^{-1}P$.
+
+At each lift the full $P$-plane germ is admissible. Hence
+at $z$ the larger plane obtained by adding $P$ is admissible.
+For precision, take analytic defining functions of $S_z$
+in a fixed box. Substitute the image of the local section
+plus an independent small variable in $P$. Every coefficient
+in that variable vanishes for every nearby section parameter,
+since the section stays inside the original embedded chart
+and in $W_P$. The functions vanish identically after this
+substitution. Taking a linear local section onto the projected
+plane modulo $P$ gives the claimed larger germ. This contradicts
+maximality.
+\end{proof}
+
+\section{Which translates can occur?}
+
+We first record precisely what is needed about the coefficient
+field. For any finite collection of data in $\E$, including
+the original generators of $B$, choose a rationally independent
+tuple
+\[
+                 b=(\tau,b_1,\ldots,b_{a-1})
+\]
+whose rational span $B_*$ contains $B$ and for which the
+data lie in
+$K=\overline{\Q(b,\exp b)}^{\,\rm alg}\subset\C$ with
+$\td_{\Q}K=a$. We choose it with an isolated presentation.
+Specifically, adjoining extra coordinates $w$ including
+the desired data, the tuple $(b,\exp b,w)$ has an algebraic
+locus of dimension $a$ over $\overline{\Q}$ and is isolated
+on the indicated exponential graph with the Tate coordinate
+fixed. To achieve this, flatten the input programmes, adjoin
+$\tau$ and exponentiate the original generators of $B$ if
+needed. Take a rational basis of the arguments including
+$\tau$, dividing the other basis elements by a common integer
+to make the old arguments integral combinations modulo
+$\Q\tau$. The old exponential readings become Laurent
+monomials times roots of unity. Algebraic root choices and
+the old coordinates can all be retained. Local isolation
+is preserved because the old arguments determine the new
+basis. The dimension equality follows from Schanuel and
+isolation on the graph (intersection with $a-1$ exponential
+equations and one Tate equation). The rational basis and
+the locus are effective by the short relation and isolator
+algorithm in the companion \texttt{support.tex}, Sections
+on certifying rank and computing the full ideal. Enlarging
+the initial data finitely often is harmless. In the covering
+argument one can choose the tuple after the geometric
+computations, which only use projections, stratifications
+and finite algebraic operations.
+
+\begin{proposition}[Isolated division points]\label{division}
+Let $Z\subset\G^e$ be closed over $K$ with its defining
+coefficients among the indicated data. One can compute a
+finite list containing all points of $Z\cap\exp(B_*^e)$
+that lie on no positive dimensional subtorus translate
+contained in $Z$. The output includes logarithms in $B_*^e$.
+\end{proposition}
+
+The proof uses the same mechanism as the companion results
+on small witnesses for Mordell--Lang, here with a transcendental
+but isolated coefficient tuple. We give details of the size
+argument because both rational denominators and unbounded
+radial coordinates are allowed.
+
+\begin{proof}
+Use ZP Theorem 7.6 at precision exponent zero. We recall
+the specialization. At an infinite scale $u$, call sizes
+bounded by $u^{o(1)}$ small. Algebraic equations in fixed
+ambient dimension with small degrees, field degree and
+logarithmic heights are low. Numbers of small positive
+logarithmic size are moderate. A number is negligible if
+zero or its inverse is not moderate. At a moderate Kummer
+graph point, with extra free coordinates, there is a graph
+representative differing negligibly and with gap, meaning
+that every low polynomial negligible there vanishes there.
+At this representative the exact low algebraic locus $Y$
+of the total tuple has dimension at least that of the
+generic Mumford--Tate group of the base low locus $X$, by
+the comparison submersion. One can use ordinary algebraic
+coordinates for the base, periods, and free coordinates
+when computing this dimension.
+
+We detail the Kummer data. For nonzero endpoints $y_j$
+use the level cover $s_j^4=y_j$, the fixed marked sectors
+of ZP Section 10.1 and continued logarithms $\ell_j$.
+Near zero and infinity include the inverse boundary
+coordinates. Take the path extensions with Tate lines
+identified, equivalently the quotient of a direct sum,
+as a system with matrix
+\[
+                 \begin{pmatrix} I&0\\ \ell&\tau \end{pmatrix}.
+\]
+The rank assertions below concern this system, including
+the fixed endpoints $\exp b_i$ for $i>0$ as slots of the
+family. Loop corrections for the fixed slots are bounded
+integers. A bounded number of changes of coordinates by
+these shifts, by the finite level cover and by the frame
+and its inverse preserves the dimensions and the gap
+calculations. See the companion \texttt{measure.md} and the
+Kummer input in \texttt{support.tex}. In particular one
+can choose the moving logarithms with bounded imaginary
+parts, uniformly on the chosen sectors.
+
+For $l$ logarithms in addition to $\tau$, a deficit $c$
+from $l+1$ in the dimension of this group supplies $c$
+independent integral relations of small \emph{absolute}
+size on the logarithms and $\tau$. Indeed the group lies
+in the affine row group and surjects onto the Tate scalar.
+Its translation kernel is a rational vector space of
+dimension $l-c$. On the annihilator of that space the
+extensions of the unit by Tate split for the quotient
+torus by semisimplicity. Thus there are $c$ independent
+fixed rational vectors, and the filtration gives the stated
+linear relations. ZP Theorem 7.6(i) gives a basis with
+small numerators and denominators in the sector marking,
+and the number of denominators is fixed. The marking is at
+a smooth point of the base low locus by low genericity
+at the representative, as in ZP Lemmas 7.2--7.5.
+A fixed shift for the $b_i$ costs only a bounded factor.
+
+Take a putative point $y$ in the proposition and marked
+logarithms
+\[
+                            \ell=Qb,\qquad Q\in\Q^{e\times a}.
+\]
+These expressions are unique for the chosen logarithms.
+Suppose their maximum rational height $u$ (maximum of
+absolute numerators and positive denominators in lowest
+terms, and two) can be infinite. Work first in an
+ultrapower. At this scale $Q$ gives low linear equations,
+even though its entries need not be small. The fixed tuple
+is moderate and pinned by its low defining equations and
+isolation. More generally, for any fixed finite number
+of monomials in $y$ with fixed standard exponent vectors and
+small absolute log moduli,
+include just those endpoints in the Kummer graph together
+with the fixed data. Their continued logarithms are rational
+combinations of $b$ of height at most a fixed power of $u$,
+since the new loop corrections have polynomial size.
+All these coordinates are moderate. On lifting with gap
+the fixed tuple is unchanged by isolation, the rational
+linear equations remain true and hence the monomial
+endpoints themselves are unchanged. In particular every
+low polynomial in these endpoint readings and the fixed
+data has gap.
+
+We show that all $|\log |y_j||$ are small. In each Laurent
+equation of $Z$ group the exponents $v$ into classes by
+smallness of
+\[
+                     |\log |y^{v-v'}|| .
+\]
+Distinct classes are ordered by absolute value, separated
+by a ratio negligible in one direction. Divide the equation
+by a monomial of the largest class. The sum over that class
+is negligible, and vanishes exactly by the preceding gap
+calculation on the ratios. Delete it and repeat. Every
+class thus vanishes separately. If the within-class exponent
+differences over all equations fail to span $\Q^e$, an
+integer cocharacter orthogonal to them sweeps out a positive
+dimensional translate in $Z$ through $y$. This is excluded.
+Inverting a fixed full rank matrix of differences gives
+the claimed small log moduli.
+
+Now use all $e$ slots together. The representative is
+pinned as above. Its group has dimension $a+e-c$, so
+$\dim Y\ge a+e-c$. There are $c$ independent small
+relations
+\[
+                            M\ell+Vb=0 .
+\]
+The matrix $M$ has row rank $c$ by rational independence
+of $b$. Their exponential equations are low monomial
+equations in $y$ and the fixed exponential readings, since
+the exponents themselves are small. In the fiber with
+the fixed data held constant, the logarithms are already
+determined by $Qb$. The monomial equations allow at most
+$e-c$ dimensions for $y$, and strictly fewer at the
+given point if $e-c>0$, since the component through $y$
+is a translate of dimension $e-c$ and is not contained
+in $Z$. This contradicts the lower bound on $\dim Y$:
+the fixed tuple contributes at most $a$ dimensions.
+For precision, compute the fiber dimension at the
+representative by irreducible components or the fiber
+dimension stratification of the low equations. The total
+low locus has dimension at most base dimension plus
+local fiber dimension there, by the dimension theorem
+for fibers. Finite level roots and frame readings add
+no dimension. Thus $c=e$. But $Q=-M^{-1}V$ by independence,
+which makes its rational height small, a contradiction.
+
+We explain uniformity, since the existence of a bound for
+each fixed input would not by itself supply the algorithm.
+Use ZP Sections 7.2--7.3 and Lemma 7.1 with the standard
+record consisting of the isolated presentation above,
+the dimensions, defining equations for the locus and $Z$,
+and rational bounds for the fixed tuple, loop shifts
+and isolation radius. The estimate is an implication for
+all records satisfying the stated hypotheses, including
+rational independence of $b$ and dimension $a$ of the
+given locus. Thus no inference that a nonstandard model
+automatically preserves rational independence is required.
+Use as conclusion a bound by the output integer on the
+height of $Q$ at every point as above. One may require
+only a fixed bound on the imaginary parts in the marked
+slots. Enlarging the sectors changes $Q$ by bounded
+integers in its first column.
+
+In any countably saturated model of the fixed finite
+theory with this standard record, failure for all standard
+bounds gives an instance of infinite height by saturation.
+The preceding argument works in setting R. The systems
+are standard products of the fixed Kummer data with
+Tate, level cover, compactification, path diagrams and
+sector conventions described also in \texttt{flow.tex},
+Section 3. Only the free coordinates and values within
+the charts vary. The necessary additional elementary
+algebraic, analytic, dimension and linear algebra facts
+are uniform true sentences with matrix and list sizes
+quantified and can be included in one fixed finite extension
+as in ZP Section 7.2. The rank condition excluding translates
+can equivalently be expressed by finite partitions of
+monomial supports. No bound for the division points is
+put in those hypotheses. Lemma 7.1 now gives a recursive
+bound by proof search. Clearing or bounding the finitely
+many possible sector shifts and enumerating the rational
+matrices proves the proposition.
+\end{proof}
+
+\section{Proof of the covering theorem}
+We use a second application of the principle of taking
+the smallest rational space, now at an individual point.
+Enlarge $B$ to $B_*$ as above, taking in the coefficient
+field also the strata and quotient equations used in the
+geometric part. All of these objects can be formed before
+the arithmetic step.
+
+\begin{lemma}[The plane supplied by a hit]\label{hit}
+Suppose $F$ is immersive on $W$ and $z\in W\cap\Gamma(L,B)$.
+There is a maximal admissible plane $P$ at $z$ for which
+$\psi_{H_P}z$ lies in $\exp(B_*^{d-\dim H_P})$ in the
+chosen monomial coordinates.
+\end{lemma}
+\begin{proof}
+Choose $\ell=\log z\in L+B_*^d$. Let $H_0$ have character
+annihilator
+\[
+          \{v\in\Z^d:v\cdot\ell\in B_*\}.
+\]
+This lattice is saturated. Write $h_0=\dim H_0$ and
+$p_0=\dim(\lie H_0\cap L)$. The rational rank of $(b,\ell)$
+is $a+h_0$. Schanuel and $\td_{\Q} K=a$ give
+\[
+                       \td_K K(\ell,z)\ge h_0 .               \tag{4}
+\]
+The logarithms lie in an affine space over $K$ of dimension
+$p_0$, by intersecting the specified translate of $L$
+with the linear equations from the annihilator. The point
+$z$ lies in $W\cap zH_0$, a variety defined over $K$ since
+the prescribed monomials have logarithms in $B_*$. Its
+local dimension at $z$ is at most $h_0-p_0$ because $\Pi$
+is injective on the logarithmic tangent space of $W$ at $z$.
+Thus equality holds throughout. In particular $W\cap zH_0$
+is smooth at $z$ with dimension $h_0-p_0$, and its image
+germ contains the whole plane with direction $\Pi\lie H_0$.
+Take a maximal admissible $P$ containing this direction.
+By the definition of $\hfr_P$ we have $H_0\subset H_P$.
+Every character of the quotient thus has logarithm in
+$B_*$ on $z$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cover}]
+Induct on ambient dimension, using dimension of the target
+as a secondary induction in the same ambient space.
+Work on a dense open of constant rank $r<m$. Treat the
+remaining set by a smooth locally closed decomposition and
+secondary induction. The rank upper bound persists because
+the original rank condition is closed on smooth $W$ and
+restricting the tangent space cannot increase the rank.
+
+If $r<s$, use Lemma~\ref{drop}. The quotient target has
+dimension less than the codimension of the projected
+space $d\psi_H(L)$ by (3). Decompose into smooth strata
+and apply the induction in $G/H$. Monomial maps preserve
+membership in the corresponding exponential group.
+Pulling back the resulting proper translates gives proper
+translates with the required logarithms, by a monomial
+section of the quotient.
+
+If $r=s$, compute the finitely many $P$ of
+Lemma~\ref{planes}, their subtori $H_P$ and the strata
+in Lemma~\ref{isol}. By Lemma~\ref{hit} every hit projects
+for at least one such choice to a division point of the
+corresponding $Z$, lying on no positive dimensional
+translate there. Apply Proposition~\ref{division} and
+pull back its finite list. Since $\dim P\le s<m$, each
+$H_P$ is proper. The argument includes $s=0$, and for
+$d=0$ the rank deficit is impossible. These inductions
+are finite. One common $B_*$ can be used throughout by
+taking all geometric data at the start of the arithmetic
+stage.
+\end{proof}
+
+\section{The actual orbit}
+The covering is for a group permitting independent division
+in all the coordinates of $B^d$. We now restore the shared
+integral and real parameters, including their exact periods.
+
+\begin{proof}[Proof of Theorem~\ref{compact}]
+Use induction on $d$. Dimension zero is immediate.
+Translate by $g_0^{-1}$ for the density test. The ambient characters
+that vanish on the identity component of the orbit closure
+have rows
+\[
+      v\in\Z^d,\qquad vA=0,\quad
+           v\cdot\log g_j\in\Q\tau\quad(1\le j\le h).
+\]
+This means the annihilator of the identity component.
+It follows from the character description of closed
+subgroups of a compact torus, or directly from Kronecker's
+theorem. The lattice is computable by rational linear
+algebra in $\E$. If it is nonzero split the $n_j$ modulo
+a common multiple of the finitely many denominators for
+a basis. In each class the orbit lies in a single translate
+of a lower dimensional connected subtorus. Unimodular
+monomial coordinates identify the remaining problem with
+one of lower dimension. Thus assume the orbit is dense.
+
+Partition $S$ into real smooth semialgebraic pieces lying
+in the smooth loci of their irreducible complex Zariski
+closures $W$ with real dimension equal to $\dim_\C W$.
+Here the complexification of $(S^1)^d$ is the torus,
+using $x+iy$ and inverse $x-iy$. These pieces can be
+taken relatively open in the smooth real loci. This
+ordinary real algebraic decomposition is effective by
+real elimination, removing singular loci, intersections
+of distinct components and boundaries, and iterating in
+lower dimension. Equivalently one can enumerate such
+decompositions, certifying smoothness, openness and
+coverage by elimination. The real logarithmic tangents
+are real forms of the complex ones. Separate off the
+open full rank pieces for $L=\operatorname{im}_{\C}(iA)$,
+stratifying the remaining lower dimensional points afresh.
+All operations are over $\E$ and its real part.
+
+If a piece is transverse, every point of it is in
+$\cl(S\cap D)$. Indeed every neighborhood in the piece,
+multiplied by $\exp(iAt)$ with $t$ near zero, contains
+a nonempty open set by the real submersion theorem.
+A point of the dense orbit in this open set can be moved
+back along the same real subgroup to give a hit in the
+neighborhood. Thus we include the closure of the piece
+in our answer.
+
+On a deficient piece apply Theorem~\ref{cover} to its
+complex stratum with $B$ containing the logarithms of
+all $g_j$, including $g_0$. For each of the resulting
+translates write its equations $z^M=c$, with rows of $M$
+a basis of a saturated lattice. Discard $c$ off the
+compact torus. Taking logarithms with imaginary values
+gives the exact linear constraints
+\[
+      M\left(\log g_0+iAt+\sum_j n_j\log g_j\right)
+                              =\log c+\tau k,\quad k\in\Z^{\rank M}.
+                                                               \tag{5}
+\]
+All constants, including the chosen logarithms, are in
+$\E$. Eliminate the real variables $t$ by linear algebra.
+Expanding coefficients of the remaining equations in a
+rational basis gives ordinary rational linear equations
+on $(n,k)$. Smith normal form supplies either inconsistency
+or one integral solution plus an integral basis of the
+homogeneous solution lattice. Back substitution expresses
+$t$ as an affine function of the new integer variables
+and unrestricted new real variables with real coefficients
+in $\E$. Complete $M$ to a unimodular matrix. The remaining
+monomial coordinates now have exactly the form in
+Theorem~\ref{compact} in lower dimension, since exponentials
+of the new constants are again in $\E$. Restrict the
+piece by the translate and use induction. Pull the answers
+back by the monomial chart. A finite union of the resulting
+closures and the transverse closures gives exactly
+$\cl(S\cap D)$.
+
+For a witness on a transverse piece the equations cutting
+out the smooth real locus locally have independent
+differentials on the continuous parameters in suitable
+directions. Around a hit fix the other real parameters
+at nearby rational values. The implicit function theorem
+preserves a hit in the relatively open piece. In local
+coordinates the square nonsingular subsystem is an
+isolated complex exponential call over $\E$ (use inversion
+in place of complex conjugation on the circle). Enumerate
+integer parameters, rational slices and isolators for
+such calls, with interval Newton certification and exact
+tests in $\E$. The zero-equation case uses density and
+rational times directly. This finds a witness, and every
+recursive substitution in (5) preserves the claimed field.
+\end{proof}
+
+\paragraph{Where the two parts meet.}
+Projection along the real-time directions identifies the
+points that continuous adjustment alone cannot separate.
+A maximal plane in a projected target gives an integer
+quotient. In that quotient the same maximality forbids
+every positive dimensional translate through the point
+on the relevant stratum. This is precisely the hypothesis
+that makes the division coordinates bounded. Compactness
+enters only in the last section, to convert transversality
+and density to actual hits. The finite covering theorem
+itself allows arbitrary complex moduli and any number
+of shared or independent parameters.
+
+\end{document}
+

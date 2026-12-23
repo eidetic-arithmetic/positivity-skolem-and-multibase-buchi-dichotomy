@@ -1,0 +1,553 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\eps}{\varepsilon}
+\title{Closing exponential projections at infinity\\
+\large Polynomial-time existence and elementary-time alternation}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The obstruction to extending a bounded decision algorithm is
+not just a large outer witness. Witnesses above neighboring base
+points may leave every bounded set. We reduce all such limits
+to finitely many ordinary closures in which at least one
+exponential has been removed. On a suitable logarithmic chamber
+one can first detach the fastest exponentials, compute an ordinary
+closure, and then restore their exact values by a fixed point
+argument. Together with a Kummer comparison input and Pfaffian
+geometry this gives polynomial time for unbounded existential
+sentences and elementary time for the unbounded first-order
+decision problem at every fixed dimension in the explicit
+coordinate-exponential presentation.
+\end{abstract}
+
+\section{Statements and scope}
+An exponential sign formula here is a Boolean combination of
+signs of rational polynomials in real coordinates and the
+exponentials of some or all individual coordinates. The arithmetic
+budget $B\ge2$ bounds formula length, degrees and rational bit
+lengths. Quantifiers range over the whole real line. A projected
+set is the image of a sign formula by a coordinate projection,
+equivalently an existential description. Dimension bounds count
+the auxiliary variables of this description. All polynomial
+costs and all tower heights in the results below are for a fixed
+bound on the number of variables.
+
+\begin{theorem}[Closure]\label{closure}
+Under the inputs below, the ordinary Euclidean closure of a
+projected set admits an existential description of polynomial
+budget and bounded dimension. It can be produced in polynomial
+time, with fixed dimension-dependent constants. In particular
+this gives the set of finite limiting observations with possibly
+divergent hidden coordinates. No bound on those coordinates
+is assumed.
+\end{theorem}
+
+\begin{theorem}[Decision]\label{decision}
+Under the same inputs, for fixed $d$ there is an integer $h(d)$
+such that a prenex sentence with any quantifier pattern on at
+most $d$ real variables and exponential sign matrix of budget
+$B$ is decidable in deterministic time
+\[
+                      E_{h(d)}(B^{O_d(1)}),
+             \quad E_0(b)=b,\quad E_{j+1}(b)=\exp(E_j(b)).
+\]
+The construction also gives a cylindrical tree of truth values
+with exact sample descriptions. A fixed number of additional
+exponential gates, including nested ones, is allowed after
+naming their inputs by extra variables at the inner end of
+the prefix.
+\end{theorem}
+
+The classical benchmark is Macintyre and Wilkie,
+\emph{On the decidability of the real exponential field} (1996),
+assuming Schanuel. The issue here is the bit bound in a varying
+arithmetic format, including alternations, rather than logical
+decidability alone. We use the geometric machinery of Gabrielov
+and Vorobjov (GV), \emph{Complexity of Computations with Pfaffian
+and Noetherian Functions}, Sections 4--6, the cylindrical strategy
+of Binyamini and Vorobjov (BV),
+\href{https://arxiv.org/abs/2004.06411}{\emph{Effective cylindrical
+cell decompositions for restricted sub-Pfaffian sets}},
+and ordinary o-minimality of the real exponential field.
+For related limits compare A.~Gabrielov, \emph{Relative closure
+and the complexity of Pfaffian elimination} (2003). The proofs
+here use an explicit description of the finite limits that
+keeps the number of witness variables bounded even when degrees
+grow.
+
+The arithmetic input is the graph lifting assertion of OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{\emph{Effective Zilber--Pink for mixed Shimura varieties}},
+Theorem 7.6(ii), applied to Kummer paths as in \texttt{measure.md}.
+Precisely, we use from \texttt{growth.tex} the short normal and
+finite tolerance estimates, the component witness bound and the
+existential decision corollary. Those in turn use
+\texttt{separation.tex}. The logical form of our complexity
+assertion is $\forall d\,\exists$ a machine with the stated bound.
+No numerical size of the fixed gap exponents is given. The
+argument does not assert elementary time uniform in dimension,
+or polynomial costs with respect to binary logarithms of degrees.
+
+\section{A chamber with a continuous choice}
+
+For a bounded sign set $V$ with distinguished coordinates
+$y\in(0,1]^l$, the remaining coordinates will be called the
+fiber coordinates. Use geometric budget $D$ for degree and
+formula length, independent of coefficient size. Use arithmetic
+budget $A\ge D$ also bounding the rational bit lengths of the
+data and box endpoints, and the magnitudes throughout the
+box of all arguments whose exponentials occur.
+In the next lemma $y$ occurs polynomially. For any orientation
+of the nonzero integral rows of sup norm at most $H$, take the
+region
+\[
+       \mathcal C=\{y\in(0,1]^l:
+           \lambda\cdot(-\log y)>A^C
+                         \text{ for every oriented row }\lambda\}.
+       \tag{1}
+\]
+Rows opposite to one another need only be represented once.
+
+\begin{lemma}\label{chamber}
+There is a polynomially bounded integer $H(D)\ge1$, independent
+of all coefficient heights and magnitudes, and a fixed integer
+$C$, such that if the projection of $V$ meets (1), there is
+a continuous section of $V$ over the entire region (1).
+\end{lemma}
+\begin{proof}
+Cut to finite witnesses and rank-stratify as in Section 2 of
+\texttt{growth.tex}. Exclude the projections of pieces of
+rank below $l$ and the projections of the frontiers of all
+remaining pieces. These exceptional sets are thin, and have
+geometric and arithmetic costs polynomial in $D,A$, respectively.
+For this separation of costs, execute derivatives, basic sign
+refinements, closure by Taylor tests and fixed-dimensional
+real algebraic elimination treating the original numbers as
+coefficients. The bounds on degrees and counts are independent
+of the numbers. The bit sizes after specializing rational data
+are polynomial in $A$. The short normal and finite tolerance
+theorems put every exceptional image outside (1) for the
+indicated polynomial $H(D)$ and a sufficiently large fixed $C$.
+Explicitly, in the proof of finite tolerance form the lists
+of orientations using the geometric normal bound at cost $D$,
+then bound the minimum by the arithmetic estimate at cost $A$.
+Only the latter estimate depends on the added box heights.
+It is important to apply these operations to $V$ alone, before
+imposing any chamber inequalities.
+
+A full-rank piece that meets the region maps by a local
+diffeomorphism. Its restriction over the region is proper
+since a convergent subsequence in the compact box cannot
+limit to its missing frontier over that region. The region
+is open and connected in logarithmic coordinates, indeed convex
+there. It is in the interior of the positive unit cube by the
+coordinate rows. The image is open and closed there, and the
+proper local diffeomorphism is a covering. Choose any sheet
+over the contractible region.
+\end{proof}
+
+\section{The reduction at infinity}
+
+Use $u$ for the retained coordinates and $x\in\R^r$ for the
+distinct exponential arguments. Duplicate a coordinate by
+an equality when it plays both roles, so no exponential is
+needed on the $u$ copies. All remaining free witnesses can
+be placed in a compact box by sign and reciprocal charts
+outside $[-1,1]$, using strict inequalities to exclude zero
+reciprocals. Call them $v$. Write the source conditions as
+\[
+                        \Phi(u,v,x,e^x).
+\]
+We seek all finite limits of $u$ on this set. If $x$ stays
+bounded along a subsequence, take the ordinary closure in
+$(u,v,x)$ before projecting. This is a sign formula with
+polynomial cost by the local GV closure procedure, since all
+functions are analytic at every finite point. This step includes
+all actual observations.
+
+We describe the remaining limits, for which we may take
+$\|x\|_\infty\to\infty$. The cases below use finitely many
+rational linear changes and inequalities. The construction
+is allowed to generate redundant cases but every case must
+give genuine limits in the converse direction.
+
+\subsection{Separating the fastest directions}
+At a stage of the construction write
+\[
+                   x=L s+M w,\qquad \dim s=j,\quad
+                   \dim w=l=r-j ,
+\]
+with the combined matrix integral and invertible over the
+rationals. Start with $w=x$. Allow sign changes to make
+$w$ positive when it has no zero component. Temporarily replace
+$e^{-w}$ by independent $y\in(0,1]^l$, so every original
+exponential is a Laurent monomial in $e^s,y$. Clear positive
+denominators and denote the resulting conditions by
+$\Psi(u,v,s,w,y,e^s)$. There is no exponential on $w$.
+Let $H_j$ be the row bound in Lemma~\ref{chamber} for this
+formula with extra rational box restrictions on $u,v,s,w$.
+Choose a common upper bound covering all sign changes at
+the stage. Neither the heights of the box endpoints nor the
+later sector tests are included in the degree calculation.
+
+For each nonzero row $\lambda$ of norm at most $H_j$ one
+possible next stage is to add $\lambda w$ to the slow
+coordinates $s$ and complete by other coordinates of $w$
+to a basis. Rescale all new coordinates by dividing by a
+common positive denominator so the inverse substitution for
+$x$ again has integer matrix. All matrix entries, denominators,
+Laurent exponents and $H_j$ remain polynomial in $B$ by
+fixed-dimensional minors and the fixed number of stages.
+The number of possible choices is polynomial. We use the
+stage only while $l>0$.
+
+Let $C$ work in the lemma for all stage dimensions. Fix
+positive rational exponents
+\[
+      0<\beta_0<\alpha_0<\beta_1<\alpha_1<\cdots<
+                   \beta_{r-1}<\alpha_{r-1}<1,\qquad
+                        (C+2)\beta_j<\alpha_j .
+\]
+Along a subsequence of any escaping sequence, for one of
+these choices of coordinates, and $T=\|x\|_\infty$,
+\[
+   \|s\|_\infty\le T^{\beta_j},\qquad
+   \lambda w\ge T^{\alpha_j}
+               \quad(0<\|\lambda\|_\infty\le H_j)
+                    \tag{2}
+\]
+with orientations chosen to make the values positive.
+Indeed if the fast test fails, pass to a subsequence choosing
+one failing unoriented row with $|\lambda w|<T^{\alpha_j}$,
+and move it into the slow list. Fixed matrix constants are
+absorbed by the next power gap. If all $r$ rows were moved
+the full vector $x$ would have norm $O(T^{\alpha_{r-1}})$,
+a contradiction. Coordinate signs can be made positive at
+the successful stage since the test includes all unit rows.
+
+We may list all realizable strict orientations in polynomial
+time by enumerating sign cells of the hyperplane arrangement
+in $\R^l$ using ordinary fixed-dimensional real algebraic
+algorithms. Keep only orientations positive on the coordinate
+rows after the sign changes. This focuses the construction on polynomially
+many sectors even though the number of rows grows.
+
+\subsection{An ordinary closure with fewer exponentials}
+For a successful stage and orientation form the following
+set $K$ in the variables $(u,v,s,w)$. Adjoin $y\in(0,1]^l$
+and $0<\rho\le1$ and impose just
+\[
+          \Psi(u,v,s,w,y,e^s),\qquad y^\lambda\le\rho
+                         \quad\text{for all oriented rows}.
+                         \tag{3}
+\]
+Clear all monomial denominators. Take the ordinary Euclidean
+closure in this full space, and take its slice at $\rho=0$,
+$y=0$. The coordinate rows are positively oriented so
+$y\to0$ automatically. This slice is $K$. The closure is
+at finite coordinates only, including finite $s,w$.
+Thus it has a polynomial sign description with only the
+$j$ exponential arguments $s$, by GV. Closure is taken in
+\emph{all} variables, not separately in individual fibers.
+
+The output of the stage is the set of finite $u$ limits on
+$K$ with $T=\|Ls+Mw\|_\infty\to\infty$ and
+\[
+       \|s\|_\infty\le 2T^{\beta_j},\qquad
+       \lambda w\ge\tfrac12 T^{\alpha_j}
+                         \quad\text{for all oriented rows}.
+                         \tag{4}
+\]
+These are polynomial conditions for $T\ge1$, after splitting
+the maximum and clearing fixed rational powers.
+
+
+\begin{lemma}[The two directions of detachment]\label{detach}
+The union of the outputs of the stages is exactly the set
+of finite observational limits along escaping arguments.
+\end{lemma}
+\begin{proof}
+First take an actual escaping sequence with converging $u$
+and choose a stage as in (2). Localize $(u,v,s,w)$ at each
+point in a product of closed rational intervals of radius
+$O(1/T)$ with that point in their interiors. The endpoints
+can be chosen of bit size $O_{\Phi,u_*}(\log T)$ by rounding
+on a slightly finer grid, since $u$ converges to $u_*$, $v$
+is bounded and the other coordinates are $O_\Phi(T)$.
+Throughout the proof the original formula and the linear
+substitution are fixed as $T\to\infty$. Only the endpoints
+and the bound for the arguments $s$ grow.
+
+Apply Lemma~\ref{chamber} to $\Psi$ in this box, with no
+inequalities from (3) and no extra exponential on $w$.
+The arithmetic budget $A$ may be taken to be
+$O_{\Phi,u_*}(T^{\beta_j}+\log T)$, since the only magnitudes
+charged are those of $s$. In particular $A^C=o(T^{\alpha_j})$.
+The point $y=e^{-w}$ lies inside the chamber (1), hence the
+projection contains the entire chamber. Let $y$ tend to zero
+along the ray $e^{-tw}$, $t\to+\infty$, with the original
+$w$ as direction. All the ratios of (3) tend to zero.
+Compactness of this one box gives a limit in $K$ within the
+box. Repeating along the original sequence gives points of
+$K$ satisfying (4) eventually, since the change in $T$ and
+in each linear expression is $O_\Phi(1/T)$. The observational
+limit is unchanged.
+
+Conversely take a sequence on $K$ as in (4), and center the
+same kind of boxes on its points. In each fixed box the
+definition of $K$ provides points satisfying $\Psi$ with all
+oriented $y^\lambda$ as small as desired. Hence the projection
+meets (1) and has a continuous section there. For every
+$\widetilde w$ in the closed $w$-part of this box,
+$e^{-\widetilde w}$ belongs to (1) for large $T$, because
+the power margin in (4) dwarfs both $A^C$ and the mesh errors.
+Evaluate the section at this argument and take its $w$ component.
+This is a continuous self-map of the closed $w$ box. Brouwer's
+fixed point theorem gives a tuple in $\Psi$ with
+\[
+                             y=e^{-w}
+\]
+exactly. It solves the original sign conditions, including strict
+inequalities. These actual tuples have the stipulated limit and
+escape. Notice that simply allowing the $y$ variables to vary
+independently would not justify this converse.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{closure}]
+Induct on $r$. If $r=0$ ordinary fixed-dimensional real algebraic
+elimination computes the closure. The part with bounded $x$
+was obtained by ordinary closure before projection. For each
+other stage attach the positive coordinate $t=1/T$ with $T\ge1$.
+Compute recursively the closure of the projection to $(u,t)$
+of the sign conditions on $K$ including (4) and $tT=1$, then
+slice at $t=0$. Only $j<r$ exponential arguments occur, so
+the induction is strict. By Lemma~\ref{detach} the finite union
+is the desired closure. This uses ordinary closure of the joint
+observation set throughout. It does not fix a transcendental
+parameter and invoke an arithmetic bound relative to that
+parameter. Output coordinates in a slice can be fixed by adding
+equalities. All dimensions in each stage are bounded in terms
+of the input dimension. Independent witness lists in a disjunction
+can be padded and reused, so even polynomially many branches
+need no growth of dimension with $B$. Each local operation
+has polynomial costs and the depth is bounded. This proves
+the claim.
+\end{proof}
+
+\section{Deciding existence without expanding the witnesses}\label{poly}
+
+The limit argument has a stronger algorithmic consequence.
+A tower bound for witness size does not set the decision cost.
+
+\begin{theorem}\label{exist}
+For fixed dimension, unbounded existential real exponential
+sentences of the stated format are decidable in deterministic
+time polynomial in $B$, using the same inputs. The same is true
+for universal sentences.
+\end{theorem}
+\begin{proof}
+There are no retained coordinates $u$. Compactify the
+nonexponential variables $v$ as before. We claim that for a
+sufficiently large fixed positive integer $N$ it suffices to test
+the following disjunction, with $Q=B^N$.
+\begin{enumerate}
+\item Test the original conditions with $\|x\|_\infty\le 2Q$.
+\item For each stage and orientation test the sign conditions
+on $K$ together with (4) and $T=\|Ls+Mw\|_\infty\ge Q$.
+\end{enumerate}
+The first test takes polynomial time by bounded existential
+decision in \texttt{separation.tex}. Each of the second tests
+has bounded dimension, polynomial budget and strictly fewer
+exponential arguments. Thus the claim proves the theorem by
+induction, starting with real algebraic feasibility. Dimension
+can grow by a bounded amount at each step. The branching is
+polynomial and the depth is at most the initial dimension.
+Negation treats universal sentences.
+
+Here are the uniformity details for the claim. At each stage
+the geometric cost of the detached formula with extra box
+tests, the matrix norms including inverse norms, and the row
+bounds are all at most $B^p$ for a common constant $p$.
+The same bound holds for coefficient bit lengths before
+localization. Enlarge $p$ to absorb dimension factors.
+For a tuple of norm $T$ in the original arguments, our
+coordinates have size $O(B^p T)$ and the local boxes of
+Lemma~\ref{detach} need just $O(\log B+\log T)$ bits per
+endpoint. This holds even though we will not construct
+these particular boxes in the algorithm. On the boxes from
+either (2) or (4), the arithmetic budget in Lemma~\ref{chamber}
+is at most
+\[
+                   c(B^p+\log T+T^{\beta_j})
+\]
+after increasing $p$ again, because only the $s$ magnitudes
+are charged. For every $T\ge B^N$ its $C$th power is less
+than $T^{\alpha_j}/8$ by taking $N$ sufficiently large.
+Likewise all changes of $T$ and row values across the box
+are $O(B^{2p}/T)$ and can be made less than $1/8$.
+The power gaps are fixed, and there are only boundedly many
+choices of $j$. The argument leading to (2) applies to
+\emph{every single tuple} with $T\ge Q$. At each failed test
+the previous small coordinates and the failing row, after
+rescaling, fit the next bound. If all tests failed one would
+have $T\le B^{O(1)}T^{\alpha_{r-1}}$, excluded by increasing
+$N$. These choices of $N$ require no upper bound on $T$.
+
+Now an actual solution with $T>2Q$ lies in a box to which
+the first half of Lemma~\ref{detach} applies. Send $y$ to
+zero inside this one box. Its limit gives a point of $K$
+satisfying (4) and still having $T\ge Q$, by the slack
+between (2) and (4). Conversely, a point of the second
+test provides a box to which the second half of the lemma
+applies. The self-map there gives an actual solution. The
+recovered tuple need not satisfy (4) or $T\ge Q$, since these
+are auxiliary constraints only. This proves the claim.
+\end{proof}
+
+In this reduction the whole sign formula is transported together,
+including any equalities and strict comparisons among coordinates.
+For example one can compare two uniquely defined numbers,
+even if one has tower height and their relative difference is
+smaller than the reciprocal of another tower, by taking the two
+defining systems with a comparison and applying the theorem.
+The number of named variables must remain bounded. The argument
+does not enumerate all the distinct values of a finite projection.
+That is a separate issue under alternation.
+
+
+\section{From closures to decisions}
+We specify how the unbounded result interfaces with the cylindrical
+proof in \texttt{alternation.tex}, Sections 2--3. This step needs
+more than a bound on a single existential witness.
+
+Transform every quantified variable to the open interval
+$(-1,1)$ by $x\mapsto x/(1+|x|)$, guarding existential and
+universal quantifiers appropriately in $[-1,1]$. Each original
+atom in these coordinates has a projected sign description
+using the original variables as witnesses to the rational
+substitution. Outside the open domain it can be taken false.
+Build a common cylindrical tree for all these projected sets,
+the open intervals and endpoints. Use the following modifications.
+
+\begin{enumerate}
+\item Source variables, including newly introduced witnesses,
+can be unbounded. Use the damped critical-point fiber cutting
+from \texttt{growth.tex}, keeping the retained variables fixed.
+All subsequent smooth pieces in actual source coordinates
+are basic exponential sign sets. Ranks are tested by ordinary
+differential minors as before. Emptiness queries use unbounded
+existential decision. For counting sheets a finite fiber
+still has polynomial cardinality by real Pfaffian bounds on
+independent equations on its smooth zero-dimensional strata.
+The unrestricted real exponential is a global chain.
+
+\item When excluding frontier events, compactify \emph{every}
+unbounded witness coordinate by the same open interval change.
+The image of a source piece in that compactification is an
+existential set. Compute its closure by Theorem~\ref{closure}.
+Its missing frontier also has an existential presentation:
+on the open witness box the original source coordinates are
+uniquely recovered by inverse rational substitutions, so
+nonmembership is simply the negation of the basic piece there,
+with those coordinates attached by equalities. At any outer
+witness endpoint nonmembership is automatic. Intersect these
+tests with the closure. Compactification is a definable
+homeomorphism onto its image and the frontier has strictly
+smaller dimension by o-minimality. This argument is for the
+full compactified source, not the complement of an arbitrary
+existential projection. For closing an already projected
+lower-dimensional exceptional set use Theorem~\ref{closure}
+directly.
+
+\item To recall the geometry, above a base union of dimension
+$k$ cut first to finite fibers over base and last coordinate.
+Pieces of maximal base rank have dimension $k$ or $k+1$.
+Add the compactified frontiers of the latter as potential
+section sources and cut their new presentations to finite
+fibers again. Add endpoint sheets over the base by cutting
+to finite fibers over the base. Exclude lower base ranks
+and missing limits of dimension-$k$ sheets. Form products
+of sheet pairs over the base, and also over the base and
+height together, excluding strata of dimension below $k$.
+Full strata project openly to each sheet by injectivity
+of the base differential. Thus at good points the base
+image germs agree, and heights meeting there agree locally.
+For membership on a sheet use its product over base and
+height with each cut rank-stratified original source, excluding
+lower strata and missing frontiers of the $k$-strata.
+The latter product maps immersively to the sheet since the
+other factor immerses into base and height. This makes
+membership both open and closed along the sheet.
+All frontier exclusions here use the full witness rule in
+item 2. Bounded subsequences in compactifications replace
+bounded subsequences of the original witnesses. A limit at
+infinity has already been included as a frontier event. As
+in the bounded proof take closures of the lower-dimensional
+exceptions, restrict to the base union and repeat on that
+exceptional part at smaller $k$ before recursing once in the
+base dimension on all collected sets. There are boundedly many
+rounds, with polynomially many bounded-arity products.
+Over a good connected base cell the ordered heights are
+continuous, their intervening bands have constant membership
+since every missing limit of an open piece lies on an added
+sheet or an exception, and the tests on the sheets themselves
+were included separately.
+
+\item A sample has an existential description with unique
+projected tuple, not necessarily unique witnesses. We give
+the bit bound for isolating distinct heights over this sample.
+First take any bounded-dimensional sign presentation of budget
+$B'$ with finite projection to one coordinate in $[-1,1]$.
+Two distinct projected values lift to a product of two such
+sets with a strict comparison. The difference is constant
+on each connected component since the projection is finite.
+By the component bound in \texttt{growth.tex}, witnesses
+for this same difference exist in a box of tower height
+bounded by dimension, with top argument polynomial in $B'$.
+On this box apply the bounded finite-projection separation
+argument in \texttt{alternation.tex}, Section 3. Equivalently,
+pass to a smooth real stratum at this witness, extend the
+local constancy to the complex manifold of its independent
+equations and use the Kummer gap transfer. Thus a nonzero
+difference is at least
+\[
+                       \exp(-E_c((B')^{C'}))
+\]
+for constants depending only on dimension. This applies to
+the whole stack over the sample before bisection, including
+the two height endpoints. Bisect with unbounded existential
+queries for one and for two distinct lifted heights in an
+interval, separating midpoints. Isolate each section or take
+a dyadic in each band. There are polynomially many populated
+branches per bisection level in the incoming format and the
+number of levels is bounded by a fixed tower. The retained
+sample description need only keep the final isolating
+intervals or dyadics. Its witness dimension increases by
+a bounded amount per coordinate. At the next coordinate
+the incoming bit cost may itself be a fixed tower, but
+composition of a fixed number of fixed towers is elementary.
+\end{enumerate}
+Each step of the construction has elementary cost for fixed
+initial dimension. Test the signs on the samples and collapse
+the tree from the inside outward using the quantifier at each
+level. Every child cell occurs above each point of its parent,
+so the Boolean result is correct. This proves
+Theorem~\ref{decision}.
+
+\paragraph{An obstruction to a simpler truncation.}
+The sentence $\forall x\in[0,1]\ \exists y\
+(x=0\ \lor\ xy=1)$ is true but fails for every fixed bounded
+choice of the inner range. Even if the initial existential
+height bound is sharp, it cannot simply be applied uniformly
+above all real parameters. The chamber argument addresses
+precisely limits in which information leaves every compact
+part of a witness space.
+\end{document}

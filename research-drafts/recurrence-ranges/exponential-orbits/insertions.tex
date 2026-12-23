@@ -1,0 +1,1311 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathcal E}
+\newcommand{\MSO}{\mathrm{MSO}}
+\newcommand{\cl}{\operatorname{cl}}
+\DeclareMathOperator{\Sym}{Sym}
+\title{Mandatory readings and free insertions\\
+\large Monadic logic for the joint ranges of regular and oscillating recurrences}
+\author{Research manuscript for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Sorted recurrence values can display a rigid quasiperiodic
+order at the same time as arbitrarily long strings of
+apparently unconstrained returns. A late oscillatory term
+can be delayed by cancellation into an earlier gap.
+We prove a decision theorem for this combination. The
+abstract part deals with infinite words assembled from
+increasing amounts of mandatory data and arbitrary
+insertions. A single finite cut in a layered graph gives
+a permutation of its ports that can be routed through
+every later refinement. This reduces unbounded regular
+language questions to bounded windows. In the arithmetic
+part, long intervals of scales free of dangerous near
+returns allow each window to be decided, including the
+state of a finite permutation process. We apply the
+method to joint unary ranges of simple integer linear
+recurrences, allowing coincident growth rates under
+a condition on zeros of the oscillatory leading terms.
+\end{abstract}
+
+\section{What is needed for an infinite word?}
+
+We begin with the recurrence criterion of Sem\"enov
+in a convenient form. We give the argument since the
+type of effectiveness matters. In particular the
+bound is on \emph{starting} positions. We work with
+one-sided words starting at zero.
+
+\begin{lemma}\label{indicator}
+For a computable word $v$ over a finite alphabet the
+following two decision procedures are equivalent, with
+uniform conversions.
+\begin{enumerate}
+\item Decide monadic second-order sentences about its
+labelled order.
+\item Given a regular language of nonempty finite words,
+either report occurrences in $v$ at arbitrarily large
+starting positions, or give an integer beyond which
+no occurrence starts.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The first procedure tests the existence of an occurrence
+past any given bound and its unbounded version. For
+the converse use a deterministic Muller automaton on
+$v$, with finite state set $Q$. A word acts on $Q$ by
+a transformation whose rank is its image size. Compute
+the smallest rank $r$ attained by factors starting
+arbitrarily late. Compute a cutoff excluding lower ranks.
+These are regular tests.
+
+Consider a factor $ab$ with $a$ nonempty of rank $r$,
+$b$ arbitrary, and put $T=a(Q)$, writing $a(q)$ for
+the state obtained by reading $a$ from $q$. Give this
+factorization the score
+\[
+       \sum_{q\in T}
+          |\{\text{states visited on reading } b
+                    \text{ from }q\}|,
+\]
+including the starting states. Thresholds on the score
+with an existential choice of cut are regular. Find
+the greatest score $s$ attained arbitrarily late and
+a further cutoff excluding any higher score. Find
+one such factorization of score $s$ after both cutoffs
+by simulation. The sets of states it records can
+never grow if $b$ is prolonged, since the score is
+already maximal.
+
+Take arbitrarily late other factorizations of the same
+score starting after $ab$. Reading from the end of $a$
+to the end of the new first part carries $T$ bijectively
+to its new counterpart. Indeed the combined word
+starting with $a$ has rank at least $r$ and the new
+first part has rank $r$. After this bijection the
+sets of states recorded by the new second part are
+subsets of the old sets. Equality of scores forces
+equality of all these sets. Thus every recorded state
+for each start in $T$ is visited infinitely often on
+that continuation. Simulate the actual initial prefix
+through $a$ and use the corresponding set for the
+Muller test.
+\end{proof}
+
+\section{An insertion theorem}
+
+Take disjoint finite alphabets $A,B$ and a delimiter
+$\#$ outside both. A block is a word in $(A\cup B)^*$.
+Write $u\preceq v$ if $v$ can be obtained from $u$ by
+inserting letters of $B$ at arbitrary positions. This
+is allowed also before and after $u$. On strings of
+blocks use the order block by block, keeping the number
+of blocks fixed. Consider a computable sequence $v(k)$
+of finite blocks, and mandatory approximations
+\[
+          v_0(k)\preceq v_1(k)\preceq\cdots\preceq v(k)
+                      \qquad(k\in\N)
+\]
+eventually equal to $v(k)$ for each $k$. Here $v_0(k)$
+is the erasure of all $B$-letters. Each $v_d$ uses a
+computable finite list of possible blocks and as a word
+on this list has uniformly decidable monadic theory.
+We require the following three properties.
+
+\paragraph{Finite observations.}
+Every finite tuple of the words $v_d$ together with any
+fixed periodic clock is uniformly recurrent. We may
+include countably many auxiliary words on finite
+alphabets as long as every such finite tuple is
+uniformly recurrent. A local observation refers to a
+fixed finite list of these labels, with finitely many
+fixed nonnegative offsets. The output label is an
+arbitrary function of them. No decision algorithm for
+the auxiliary words is required.
+
+\paragraph{Insertion.}
+Every expansion, by $\preceq$, of every finite interval
+of actual blocks occurs exactly in the actual sequence
+at arbitrarily large starting positions. This includes
+the expansion making no changes. No retention of the
+auxiliary labels is requested.
+
+\paragraph{Bounded windows with finite memory.}
+Allow a finite group $G$ and a running product
+\[
+               g(k+1)=p(k)g(k),\qquad g(0)\in G ,
+\]
+with $p(k)$ a local observation. Fix a window of $l$
+blocks, a regular test on the window of delimited
+blocks, and a condition on a local observation and
+$g(k)$ at the start. Suppose that for every $d$ there
+is some $k$ satisfying the condition where an expansion
+of the window of $v_d$ passes the test. Then at
+arbitrarily large $k$ satisfying the condition an
+expansion of the window of $v$ passes the test.
+This implication asks for existence only. Both the
+window size and the group are fixed \emph{before}
+letting $d$ increase.
+
+\begin{theorem}\label{insert}
+Under these hypotheses the monadic theory of
+\[
+             v(0)\#\,v(1)\#\,v(2)\#\,\cdots
+\]
+is decidable, uniformly given computation of $v$ and
+the monadic procedures for the $v_d$.
+\end{theorem}
+
+The hypotheses concerning recurrence and insertion
+describe the tail on which this statement is applied.
+A computable finite prefix can always be handled
+separately. In applications the length of a single
+block need not be bounded, and successive occurrences
+of a prescribed finite word can be separated by
+arbitrarily many blocks.
+
+\subsection{What one should test}
+
+For a regular language in Lemma~\ref{indicator} replace
+it by the regular test on a nonempty string of whole
+delimited blocks that some substring belongs to the
+language. Arbitrarily late starts are preserved in
+both directions, since each block is finite. We claim
+that arbitrarily late starts are now equivalent to
+\[
+ \begin{gathered}
+   \text{for every }d\text{, some nonempty interval of }
+        v_d\text{ has an expansion}\\
+                   \text{passing the whole-block test}.       \tag{1}
+ \end{gathered}
+\]
+The forward direction is immediate. If the equivalence
+holds then a negative answer is certified by some $d$.
+Indeed the test allowing expansions is regular on the
+finite alphabet of $v_d$, since at each gap an automaton
+may take any sequence of $B$-transitions. Existence of
+a passing interval is decidable on that word. A positive
+answer is certified by a single passing interval in
+$v$, found by simulation and recurring by insertion.
+Run the two searches together. A negative certificate
+excludes all occurrences within this tail.
+
+
+\subsection{A cut that can be routed in every refinement}
+
+Fix a finite automaton with state set $Q$ for the
+whole-block test. Allow arbitrary initial and accepting
+subsets. We may use transition relations. Write $P(u)$
+for the relation given by reading an expansion of
+$u$, followed by the delimiter. These relations
+decrease under $\preceq$. For a word $a$ on $A$ define
+\[
+                    C(a)=\bigcap_{u\succeq a}P(u).
+\]
+This intersection is attained by a single $P(u_*)$.
+Indeed there are only finitely many relations and any
+finite list of expansions has a common expansion by
+concatenating their inserted strings in each gap.
+In particular a single fixed word can force all the
+constraints in this intersection.
+
+Make a layered graph with one copy of $Q$ at each
+integer boundary, using the edges $C(v_0(k))$ from
+$k$ to $k+1$. Over each nonempty finite interval
+consider the maximum number of vertex-disjoint paths
+between its first and last layers, with all endpoints
+allowed. Let $s$ be the least such maximum. Select
+an interval of length $m$ attaining it and a vertex
+cut of size $s$ in that interval, allowing the cut to
+include end vertices. This uses the finite vertex
+form of Menger's theorem, or unit capacities on split
+vertices. The vertices in the cut can belong to
+different layers. Give them fixed names $1,\ldots,s$,
+called ports.
+
+At the selected interval, expand the actual blocks
+to contain also, in each block, an expansion attaining
+the corresponding $C$. This is possible by the common
+expansion property. By insertion, the resulting blocks
+occur exactly somewhere. Choose a finite $d_0$ at which
+all of them are already mandatory there. At every
+occurrence of this same $v_{d_0}$ pattern we have,
+throughout the interval,
+\[
+              C(v_0(k))=P(v_{d_0}(k))=P(v_d(k))=P(v(k))
+                         \quad(d\ge d_0).                    \tag{2}
+\]
+Mark its starts, restricting to the residue of one
+occurrence modulo $m+1$. The marked intervals are
+disjoint, even in their boundary layers. By uniform
+recurrence the distances between starts are bounded.
+They carry identical named cuts.
+
+If $s=0$, any passing path for $d\ge d_0$ must have
+bounded length since it cannot traverse a marked
+interval. In this case (1) implies a passing expansion
+of an actual interval by the bounded-window hypothesis,
+using one length occurring for arbitrarily large $d$.
+The same argument applies for any $s$ if there are
+passing paths of bounded lengths for arbitrarily large
+$d$. Integer capacities and nested sets of expansions
+are important in these reductions.
+
+Suppose now $s>0$. Between two consecutive marked
+intervals we can route a permutation of the ports
+using just $C$. In fact from the first boundary of
+the first interval to the last boundary of the second
+there are at least $s$ disjoint paths in the graph
+of $C$. Each must pass through both cuts, and there
+are only $s$ vertices in either cut. Thus each path
+visits exactly one vertex of each, and these paths
+give the required permutation. Choose a permutation
+by a fixed rule depending just on the finite graph
+between these boundaries. This is a local observation
+at the first marked start because the gaps are bounded.
+Take $G=\Sym(s)$ and multiply by this permutation
+at each marked start and by the identity elsewhere.
+Starting with $g(0)=1$, at a marked start $k$ use
+$g(k)i$ for the physical port corresponding to name
+$i$ in the transported labelling. Then any transported
+name can be carried unchanged to every later marked
+interval, using available edges even for the actual
+blocks with expansions. No compatibility of different
+routes in one block is required for a single path.
+
+\subsection{Passing to the limit}
+
+To finish the converse in (1), consider paths passing
+for unbounded $d$ with their lengths tending to infinity.
+Apart from bounded lengths they traverse at least
+one full marked interval. Decompose a passing path
+by choosing a visited port in each marked interval
+it traverses in full. This is possible by (2).
+The prefix to the first such port and the suffix
+from the last have bounded lengths, including near
+the beginning of the word. Each part between
+consecutive chosen ports has bounded length too.
+Record the transported names visited. This gives
+a walk on $s$ names, with a starting and a finishing
+edge for the prefix and suffix. Keep witness data for
+each edge as follows.
+\begin{itemize}
+\item For an internal edge the data include consecutive
+marked starts, their distance, both physical ports
+and the transported names. Test the existence of a
+path from the first port to the second in the
+$P(v_d)$ relations.
+\item The prefix data give the offset to the marked
+start, the port and its name, with a path to that port
+from an initial state. The suffix data give a path
+from a port to an accepting state with the analogous
+length and label data.
+\end{itemize}
+All conditions for a single edge are bounded-window
+tests of the specified type. The window can include
+extra blocks to see the marked starts. The product
+at an internal offset follows from the starting product
+and a bounded number of local observations. A path
+of zero length just tests an endpoint. We may require
+the prefix to include the segment up to the chosen
+port within its marked interval and the suffix to
+include the remaining segment of its marked interval.
+
+There are only finitely many edge types. Delete loops
+in the walk on transported names, keeping prefix and
+suffix, and pass to a subsequence with the same finite
+list of edge types. Deletion here only selects types
+to be witnessed later. It does not shorten an interval
+of the given sequence. Each retained type is possible
+for every $d$, by monotonicity. By the bounded-window
+hypothesis each can be realized arbitrarily late on
+the actual word with expansions. Choose occurrences
+in order separated by at least one unused marked
+interval, joining identical transported names by the
+permutation routes just constructed. This yields a
+path through an expansion of a nonempty actual
+interval. Pieces meet at boundary vertices, so each
+block on the path needs only one expansion. Finally
+insertion realizes the expanded interval exactly
+at arbitrarily large starts. This proves (1) and
+Theorem~\ref{insert}. \qed
+
+
+\section{Keeping the state when a patch is very small}
+
+Here are two quantitative tools for the third hypothesis.
+The first concerns a running product on the countable
+tuple of all finite observations. Give the space of such
+label sequences the product topology and the left shift.
+Write $Y$ for the closure of the forward orbit of our
+sequence. Uniform recurrence of all finite observations
+implies minimality of $Y$. Indeed each cylinder that
+meets $Y$ is visited with bounded gaps on the original
+orbit, hence on every orbit in $Y$ by closedness of a
+finite union of its translates. Use one-sided cylinders.
+
+\begin{lemma}\label{lift}
+For a finite group and a local update as above, membership
+in the orbit closure of the lifted sequence at a specified
+group label is determined by a fixed finite observation
+of the base. The lifted sequence is uniformly recurrent
+on all finite observations.
+
+Suppose some extra binary observation $V$ is already among
+the auxiliary labels. Suppose the joint word $(p,V)$
+has the property that each occurring length-$n$ factor
+has a start in every interval of
+\[
+                  R_D(n)=\left\lceil
+                       \exp((D+\log(2+n))^C)\right\rceil      \tag{3}
+\]
+consecutive indices, $D\ge2$. If $(V(k),g(k))=(1,g_*)$
+occurs, its gaps, including the initial wait, are at
+most $\exp(D^{C'})$, with $C'$ depending only on $C$
+and the group size.
+\end{lemma}
+\begin{proof}
+On $Y\times G$ use the continuous map
+$(y,g)\mapsto(Ty,p(y)g)$, where $T$ is the shift.
+Take a minimal nonempty compact invariant subset, which
+exists by compactness and nested intersection. Its
+projection is all of $Y$. Right translates in the group
+cover $Y\times G$ and are minimal. Two that meet are
+equal. Thus the minimal components are clopen since
+there are only finitely many. The orbit closure of our
+lifted point is one of them, and compactness expresses
+it by finitely many cylinders. This proves the first part.
+
+For the quantitative assertion let $H_n(k)$ be the set
+of starting group labels at $k$ from which the target
+is seen within the $n$ positions beginning there.
+It depends only on the length-$n$ factor of $(p,V)$.
+Write $a_n=\max_k |H_n(k)|$. Set $m=n+R_D(n)$.
+Every $H_m(k)$ has size at least $a_n$, by transporting
+the labels back from a maximizing factor via a bijection.
+If $a_{m+1}=a_n$, then $H_m(k)=H_{m+1}(k)$ for every
+$k$ by inclusion and cardinality. The recursion
+\[
+            H_{j+1}(k)= H_1(k)\cup p(k)^{-1}H_j(k+1)
+\]
+shows stabilization forever, and equality of sizes
+gives $H_m(k)=p(k)^{-1}H_m(k+1)$. A single occurrence
+therefore forces a hit within $m$ from every actual
+starting point. Otherwise the maximum has strictly
+increased. Starting at $n=1$ and repeating $n\gets m+1$
+at most $|G|+1$ times proves the bound since the number
+of compositions of (3) is fixed.
+\end{proof}
+
+The second tool bounds how many very late times can
+interfere with an earlier scale, uniformly even at
+a phase chosen to cause interference. Use additive
+coordinates on $\T=\R/\Z$ when taking angles and
+multiplicative coordinates on $S^1$ for Laurent
+polynomials. In the remainder we use the following
+arithmetic results of the companion
+\href{synchronization.pdf}{\emph{When can several recurrence
+clocks be read together?}} (Synchronization) and
+\href{semisimple.pdf}{\emph{Semialgebraic reachability
+for commuting semisimple dynamics}} (Semisimple).
+\begin{itemize}
+\item On a fixed bounded box with bounded real exponential,
+sine and cosine arguments, use a fixed existential format
+with polynomial tests, fixed exponential-algebraic constants
+and rational parameters of at most $D$ bits. A positive
+polynomial output $y$ that cannot vary through an interval
+is at least $\exp(-D^C)$, enlarging $D\ge2$ by a fixed
+constant as needed. This is the one-variable case of
+the chamber lemma of Semisimple, Section 3. Here and below
+the no-interval condition concerns the entire set of
+possible outputs, and the variable $y$ is used only
+polynomially. Constants have branch and isolating data
+as there. In particular a nonzero reading of a fixed
+trigonometric polynomial at integer translates by
+fixed algebraic phases has absolute value at least
+$\exp(-(2+\log(2+H))^C)$ for shifts of magnitude
+at most $H$. The same holds for several different
+shifts in the same polynomial. Pin all reduced angles
+by linear equations with integers of $O(\log(2+H))$
+bits.
+\item A finite conjunction of strict inequalities of
+the bounded formats just described, if realized in an
+open cube, contains a box of side $\exp(-D^C)$ when
+all first derivatives are uniformly bounded. The number
+of inequalities is unrestricted. Include cube bounds,
+maximize the minimum, and use the zero convex combination
+of at most dimension plus one active gradients.
+The common value in the active equations cannot vary
+in an interval since differentiating a smooth section
+would give derivative one in all active equations.
+This is the proof of Synchronization, (8)--(9).
+The assertion applies also with first derivatives
+bounded by $\exp(D^{C_0})$, by increasing the exponent.
+\item Fixed rotations with exponential-algebraic angular
+coordinates generating a full torus have return bounds
+$\exp((2+\log(2+1/\delta))^C)$ to any box of side
+$\delta$, by Synchronization, (10) and the subsequent
+Fourier argument. The same holds on fixed progressions.
+\end{itemize}
+In the second item we only need analytic tests extending
+to the closed cube, with all derivatives used in the
+active equations still of the fixed bounded format.
+The arithmetic inputs to these results are OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{\emph{Schanuel's conjecture}},
+Theorem 1.1, and
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{\emph{Effective
+Zilber--Pink for mixed Shimura varieties}},
+Theorem 7.6 and Lemma 7.1. We use also Laurent's
+theorem on finitely generated subgroups of tori.
+
+\begin{lemma}\label{few}
+Let $a$ be an algebraic vector with dense powers in
+a torus and $P$ a nonzero Laurent polynomial. There
+is a constant $B$ such that for every fixed $L$, all
+sufficiently large $H$ and \emph{every} phase $z$,
+\[
+    \#\{0\le h\le H^L: |P(a^h z)|<e^{-H}\}\le B.             \tag{4}
+\]
+\end{lemma}
+\begin{proof}
+Take the distinct characters in $P$, with scalar
+values $\lambda_1,\ldots,\lambda_r$ at $a$. Any
+quotient for distinct characters has infinite order.
+The vector of coefficients including the character
+values at $z$ has fixed positive norm. For $r$ chosen
+rows $(\lambda_1^h,\ldots,\lambda_r^h)$ among these
+small readings the determinant has modulus $O(e^{-H})$
+by expansion after a unitary change of columns. If
+nonzero it has modulus at least $\exp(-(2+\log(2+H^L))^C)$
+by the first arithmetic item, a contradiction for
+large $H$. Thus all these rows lie in one proper
+linear subspace.
+
+For completeness a proper hyperplane contains at
+most boundedly many such rows uniformly in the
+hyperplane. One proof uses only the fixed algebraic
+$\lambda_j$. Embed them in a finite extension of
+$\Q_p$ at a prime where all are units. Pass to finitely
+many progressions $h=m t+b$ with every $\lambda_j^m$
+sufficiently close to one for the $p$-adic exponential
+to converge on a disk of radius greater than one
+in $t$. A complex linear dependence of the columns
+on any finite set of rows is witnessed already over
+the number field, by minors. On a progression normalize
+a nonzero vector of coefficients to maximum norm one
+after absorbing $\lambda_j^b$. The power series of
+$\sum c_j\exp(t\log(\lambda_j^m))$ has coefficients
+tending to zero uniformly over these vectors. The
+maximum norm of its first $r$ coefficients is bounded
+below by a positive constant, by invertibility of
+the Vandermonde matrix of the distinct logarithms,
+including the factorial scalings. Strassmann's
+theorem gives a common bound on the number of zeros
+in the unit disk. Sum over the progressions. This
+proves (4).
+\end{proof}
+
+
+\section{Recurrence systems}
+
+We now state the arithmetic result. Use a finite collection
+of groups indexed by $i$. Group $i$ has growth modulus
+$R_i>1$ per index, algebraic, and distinct groups have
+pairwise multiplicatively independent moduli. Within
+one group we have finitely many simple integer linear
+recurrence sequences $u_{ij}$ with this largest modulus.
+Use rational recurrence data and ignore finite initial
+segments from zero roots. Require the joint compact
+group of the phases of \emph{all} nonzero roots within
+each group to be connected. Thus after a monomial
+parametrization there are an algebraic rotation vector
+$a_i$ with dense powers in $(S^1)^{d_i}$ and nonzero
+real-valued Laurent polynomials $P_{ij}$ such that
+\[
+           u_{ij}(n)=R_i^n(P_{ij}(a_i^n)+O(\kappa^n)),
+                       \qquad 0<\kappa<1.                    \tag{5}
+\]
+The lower terms too are finite sums of the form
+$r^n Q(a_i^n)$ with $0<r<R_i$. Coefficients are
+algebraic. A trivial torus is allowed.
+
+Call a sequence regular if $P_{ij}>0$ everywhere.
+Call it oscillatory if zero is approached by positive
+values of $P_{ij}$, including when $P_{ij}\ge0$.
+We may omit sequences with $P_{ij}\le0$ as their
+nonnegative ranges are effectively finite, by
+Synchronization, Section 4. Require the following
+condition only for oscillatory sequences.
+\begin{quote}
+For each such $(i,j)$ there is a point
+$w$ in the zero set of $P_{ij}$ and the closure of
+its positive set for which
+\[
+     P_{ij'}(a_i^r w)\ne0
+       \quad\big((j',r)\ne(j,0),\quad r\in\Z\big)              \tag{6}
+\]
+for all other tests within this group, including
+nonzero shifts of the same test.
+\end{quote}
+Always omit discarded sequences from this condition.
+It asks for just one available zero. Other zeros
+can have arbitrary return patterns. We show below
+that (6) is decidable and the point can be chosen
+algebraic.
+
+\begin{theorem}\label{rec}
+Under these conditions the joint unary ranges in
+$(\N,<)$ have a decidable monadic second-order theory.
+The input can include all range predicates from
+any finite list of ultimately periodic restrictions
+of indices. For each group one can simultaneously
+keep a separate ordered index copy of $\N$ and the
+incidences
+\[
+              x=u_{ij}(n)\qquad(n\text{ in copy }i)
+\]
+for \emph{all regular} sequences in that group.
+Ultimately periodic predicates on indices and values
+are allowed. The algorithm is uniform.
+\end{theorem}
+
+For example, let $\alpha=3+4i$ with $i=\sqrt{-1}$
+in this example. One can take the joint ranges of
+\[
+       2\Re(\alpha^n),\qquad 2\cdot5^n+2\Re(\alpha^n),
+       \qquad 3\cdot5^n+2\Re(\alpha^n),\qquad
+       5^n,\quad 5^n+1,\quad 3^n .
+\]
+Indeed the first two leading functions have zeros at
+$\{\pm i\}$ and $\{-1\}$ respectively. Multiplication
+by a nonzero power of $\alpha/5$ cannot connect any
+two of these roots of unity. The third, fourth and
+fifth graphs can be kept with the same index, and
+the last with its own index. Keeping the first or
+second graph on \emph{any} ordered index copy already
+gives undecidability by Synchronization.
+
+The normalization is useful for unary ranges. One
+can split into progressions to remove torsion in
+phase groups, regroup equal roots, and split further
+to align multiplicatively dependent growth moduli
+by taking suitable integral powers. When several
+former groups are joined take a further common
+power killing the component group of the joint
+phases. Connectedness and density on connected
+components are preserved by further powering. Bounded
+progressions are effectively periodic. For a unary
+range the new index sorts can always be separate and
+the results joined by finite union. For an incidence
+question the identification of index positions has
+to be respected. The theorem is stated in its aligned
+form for this reason.
+
+The two pure regimes have different proofs. With only
+regular sequences the synchronization criterion in
+the companion suffices. With only oscillatory sequences,
+one per independent growth group, the companion
+\href{sorted.pdf}{\emph{Sorting oscillatory recurrences}}
+(Sorting) gives a stronger theorem allowing repeated
+roots and shared zeros of shifted tests. Its construction
+isolates a prescribed cluster on a short interval.
+In mixed problems a long prescribed regular pattern
+can force a long interval, so separation from the
+rest of the cluster is a new constraint. For background
+see Berth\'e et al.,
+\href{https://arxiv.org/abs/2405.07953}{\emph{On the
+Decidability of Monadic Theories of Arithmetic Predicates}},
+and Nieuwveld and Ouaknine,
+\href{https://arxiv.org/abs/2507.16581}{\emph{On
+Expansions of Monadic Second-Order Logic with Dynamical
+Predicates}}.
+
+\subsection{Deciding the zero condition}
+
+Fix $i,j$ and drop $i$. Partition
+$\{P_j=0\}\cap\cl\{P_j>0\}$ into finitely many connected
+real analytic semialgebraic cells over the real
+algebraic numbers. On one cell $Z$, consider the finite
+list of characters occurring in all $P_{j'}$. Compute
+a basis of the complex span of their simultaneous
+evaluation vectors on $Z$, using algebraic points.
+Indeed, the test for a vector outside the current
+span is real algebraic, with an algebraic witness
+when possible. For each $j'$ compute those shifts
+$r$ at which $P_{j'}(a^r z)$ vanishes on every basis
+point. These are exactly the shifts vanishing identically
+on $Z$. They are computable by the integer zero-set
+procedure in Synchronization, Section 3. Each list
+is finite by connectedness and nonvanishing of
+$P_{j'}$ as a polynomial function on the torus.
+Discard the shift $(j,0)$ from the test. If any
+remaining shift is identically zero, this cell
+cannot supply (6).
+
+Otherwise a point avoiding all the shifts exists
+by the Baire property, since a nonidentically zero
+analytic function has zero set of empty interior.
+Here are details ensuring an \emph{algebraic} point,
+where countable avoidance by itself would not suffice.
+The zero-dimensional case is immediate. On an open
+coordinate ball of the cell use an analytic semialgebraic
+chart defined over algebraic numbers, shrinking the
+ball as necessary. The span on any open patch is
+the full span above by analytic continuation.
+Choose a polynomial curve in the ball, on a closed
+parameter interval with rational ends, that passes
+through a spanning list of evaluations at interior
+algebraic parameters. To do this choose distinct
+rational interpolation times first, then choose
+the spanning points in a sufficiently small ball
+about an algebraic center. The Lagrange polynomials
+are bounded on the interval and their sum is one.
+This keeps the whole curve in the chart. The
+character functions on this arc are analytic and
+algebraic over $K(t)$ for a fixed number field
+$K$ containing the coefficients and coordinates
+of $a$. They lie in one finite extension.
+
+For any nonzero $K$-linear combination of these
+functions as germs, its multiplication matrix
+in a fixed basis of that extension has entries with
+common fixed denominator and numerators of bounded
+degree in $t$. Its determinant has nonzero numerator
+of uniformly bounded degree. At any parameter outside
+the fixed denominators, vanishing of the combination
+implies vanishing of that numerator by the characteristic
+polynomial identity and analytic continuation. Take
+a real algebraic parameter inside the interval of
+degree over $K$ larger than all these bounds. None
+of the shifted tests vanishes there, because the arc
+preserves the span. This proves the assertion. If
+a witness is wanted it can also be found by enumerating
+algebraic points and deciding the shift tests at each.
+
+
+\section{The order of the leading values}
+
+Use the leading readings
+\[
+             U_{ij}(n)=R_i^n P_{ij}(a_i^n).
+\]
+Two regular labels in the same group can be identical
+up to a shift in their leading readings. Combine
+such labels, after shifting the indices, into a single
+packet for every sufficiently large index. Inside
+a packet keep every actual $u_{ij}$, with the index
+shift recorded. There is at most one shift for a
+given pair, as is seen from the sup norms, and it
+is computable by bounding the possible shifts using
+these norms and testing Laurent polynomial identities.
+An oscillatory label cannot have a partner under
+this equivalence by (6). No regular and oscillatory
+pair can be equivalent. We now use one representative
+per packet for $U$.
+
+\begin{lemma}\label{order}
+Beyond effective initial segments, $U$ is nonzero,
+it gives the actual sign, and the order of its positive
+readings is strict and is the order of the corresponding
+packets of positive actual values. Gaps in actual value
+between distinct packets tend effectively to infinity.
+For each fixed nonnegative integer $H$, assignment of
+a positive reading to
+\[
+               [e^k,e^{k+1}),\quad k\in\N
+\]
+also agrees for actual values and their leading readings
+beyond a computable prefix. Within a regular packet
+all ordering, equality and gap tests through $H$ are
+given on a computable tail by finitely many signs of
+fixed Laurent polynomials on $a_i^n$, with nonidentically
+zero polynomials never zero at these late indices.
+\end{lemma}
+\begin{proof}
+The zeros of $P_{ij}(a_i^n)$ are effectively finite by
+the integer zero-set procedure and connectedness, as in
+the proof of (6). Outside them,
+\[
+                  |P_{ij}(a_i^n)|
+                       \ge\exp(-(2+\log(2+n))^C)              \tag{7}
+\]
+by the chamber estimate. This proves the sign assertion
+and the internal tests after grouping each difference,
+including a possible constant $H'$ between zero and $H$,
+in decreasing order of modulus. Always omit identically
+zero layers. If every layer vanishes use equality.
+
+For two leading readings the exact equality set in
+the integer pair $(n,m)$ is an effective finite union
+of affine lattice cosets, by Laurent and Semisimple
+as in Synchronization, Section 3. On an infinite
+one-dimensional progression on which both indices
+grow positively, say with increments $p,q>0$, (7)
+forces $R_i^p=R_{i'}^q$. Hence $i=i'$ and $p=q$.
+By density on that progression the equality is a
+shift identity, already combined. A coset with both
+indices unbounded together contains a progression
+of this kind, as is immediate in dimensions one and
+two. All remaining exceptional equalities are thus
+effectively excluded in a common tail, ignoring
+comparison of a packet to itself.
+
+Here are details concerning near equality. Put
+$\rho_i=\log R_i$, $N=2+n+m$. If
+$|n\rho_i-m\rho_{i'}|$ exceeds $(2+\log N)^{C_1}$
+for a sufficiently large fixed $C_1$, boundedness
+and (7) make the term of larger nominal size
+dominate by a factor at least two. Otherwise the
+indices are comparable for large $N$, and the signed
+difference divided by $R_i^n$ is
+\[
+ P_{ij}(a_i^n)-R_{i'}^h\exp(t)P_{i'j'}(a_{i'}^m),
+ \qquad h=m-\lfloor n\rho_i/\rho_{i'}\rfloor,\quad
+            t=(m-h)\rho_{i'}-n\rho_i .
+\]
+Here $t$ is bounded and $h$ has magnitude at most
+a power of $2+\log N$. Express $R_{i'}^h$ in a fixed
+number-field basis with rational coordinates of at
+most that many bits up to a fixed factor. Pin $t$
+and all reduced angles by linear equalities. The
+nonzero normalized difference is at least
+$\exp(-(2+\log N)^{C_2})$ in absolute value by
+the same chamber bound. In either case the lower
+layers of (5) do not affect the comparison on an
+effective tail and the gaps tend effectively to
+infinity. In the first case one can compare the
+lower layers to a small fixed fraction of each
+individual leading reading.
+
+For the block boundaries, $e^k$ for $k>0$ cannot
+equal an algebraic reading by Lindemann's theorem.
+Only $k$ within $(2+\log(2+n))^{C_3}$ of $n\rho_i$
+needs consideration. Express $e^{k-n\rho_i}$ as
+$e^h\exp(t)$ with $h$ integral of this size and
+$t$ bounded. Here $e^h$ is no longer algebraic.
+Instead, for a potentially close comparison it is
+$R_i^{\lfloor k/\rho_i\rfloor-n}$ times the exponential
+of the bounded $k-\rho_i\lfloor k/\rho_i\rfloor$.
+This uses again only polynomially many bits in
+$2+\log(2+n)$ in the fixed format and proves the
+boundary claim.
+\end{proof}
+
+\subsection{The block word and its finite stages}
+
+Fix a positive integer $b$ for index residues, and
+a threshold $H$ for internal packet gaps. Later they
+will depend on a given automaton. A regular packet
+has a letter of $A$ recording its group, labels,
+index residues and all its internal ordering and
+gap information through $H$. For each oscillatory
+label $(i,j)$ and each index residue use a separate
+letter of $B$. Sort all positive leading readings
+in the block $[e^k,e^{k+1})$, writing the resulting
+word $v(k)$ in this alphabet. Drop a computable
+prefix of blocks so that all assertions of
+Lemma~\ref{order} apply. All finite initial values
+can be accounted for by taking the start sufficiently
+large. The growth lower bound (7) makes the enumeration
+and the determination of this prefix effective.
+
+Use coordinates
+\[
+ \begin{split}
+ n_i&=\lfloor k/\rho_i\rfloor,\qquad f_i=\{k/\rho_i\},
+        \qquad z_i=a_i^{n_i},\\
+             U_{ij}(n_i+h)/e^k
+          &= R_i^{h-f_i}P_{ij}(a_i^h z_i).                   
+ \end{split}\tag{8}
+\]
+There is a constant lower bound for $h$ by boundedness
+of all the $P$. There is also a constant upper bound
+for regular labels. Keep all regular letters in
+$v_0(k)$, and for $v_d(k)$ with $d\ge1$ keep also
+each oscillatory letter with $h\le d$. These finite
+stages are uniformly computable, finite alphabet
+words with decidable monadic theory. Indeed every
+test is a comparison of exponential sums at rounded
+linear times or an index congruence, as in Theorem 3.1
+of Synchronization (the coding theorem). Alternatively
+use the analytic coding below and that theorem's
+quantitative proof. A fixed finite stage may have
+an initial part for which some of its candidates are
+outside the domain. We choose the common start so that
+even the constant lower bound for $h$ is in the domain.
+
+Write $a_{ij}=\exp(2\pi i\theta_{ij})$ for the phase
+coordinates of $a_i$ (here the second subscript is
+a coordinate). The base rotation at time $k$ is
+\[
+      \left(\frac{k}{b\rho_i},
+                   \frac{k\theta_{ij}}{\rho_i}\right)_{i,j}
+                              \pmod{1}.                        \tag{9}
+\]
+It is a full torus rotation, including on every fixed
+arithmetic progression. Indeed let $\tau=2\pi i$ and
+choose rational bases of the span of the $\rho_i$
+and of the span of the imaginary logarithms
+$\tau,\tau\theta_{ij}$, including $\tau$ in the
+latter basis. Their union is algebraically independent
+by Schanuel. A rational relation modulo one between
+the rates in (9) would give a polynomial identity
+on multiplying by $\tau\prod\rho_i$. The real linear
+forms $\rho_i$ are pairwise nonproportional. Reducing
+modulo each in turn kills every term but its own
+numerator times the product of the other forms.
+Independence of $1$ and the $\theta_{ij}$ within that
+group forces all coefficients there to vanish.
+The constant term then vanishes too. In particular
+(9) gives independent uniform limits for the
+$n_i\bmod b$, $f_i$ and $z_i$. Indeed the first
+coordinate gives the residue and fractional part,
+and for fixed $f_i$ the other coordinates are simply
+translated by $-\theta_{ij}f_i$ in turns to give $z_i$.
+
+On each open piece fixing the residue cuts, the
+quantities (8) are analytic functions of the torus
+coordinates with bounded exponential and trigonometric
+arguments. A coefficient $R_i^h$ or phase factor
+$a_i^h$ uses $O(1+|h|)$ bits in a fixed number field.
+The internal packet tests have the same form by
+Lemma~\ref{order}. Every comparison needed is strict
+at each actual orbit point after our common cutoff,
+omitting identities. It suffices to compare to the
+block boundaries and then compare only readings
+inside the block. The residue cuts are avoided since
+$k/\rho_i$ is irrational for $k>0$. Include as
+auxiliary observations all dyadic coordinate cuts
+in (9), also avoided at every such $k$. Thus every
+finite tuple of these words and a periodic clock
+is uniformly recurrent by the open sets fixed by
+the strict signs and minimality on progressions.
+This gives the first hypothesis of Theorem~\ref{insert}.
+
+
+\section{Long windows of scales without interference}
+
+We use upper natural density in $k$ on the positive
+integers. Fix a window length $l$ in blocks. A reading
+with shift $h$ based at the first position $k$ can
+enter this window only if
+\[
+             |P_{ij}(a_i^h z_i)|\le C_l R_i^{-h}.             \tag{10}
+\]
+The same estimate applies separately at each block,
+using its own $z_i$ and $h$. For any $D$ the upper
+density at which any $h>D$ enters is at most
+\[
+                              C_l' e^{-cD}.                   \tag{11}
+\]
+The constants may vary with the fixed data and window.
+
+To prove this, first note that Haar measure of
+$|P|\le\epsilon$ is $O(\epsilon^\nu)$ for some $\nu>0$
+for each nonzero polynomial on its connected torus.
+This follows from the semialgebraic {\L}ojasiewicz
+inequality and a power bound for volumes of neighborhoods
+of a proper semialgebraic set. Equivalently cover the
+torus by finitely many charts in each of which a fixed
+directional derivative of some order is bounded away
+from zero and apply the one-dimensional sublevel
+estimate on lines, using order zero off the zero set.
+By (7), for $X\le k\le2X$ the relevant $h$ are
+bounded above by $(2+\log X)^L$ for some fixed $L$.
+For $h\le n_i$ this follows by comparing $\rho_i h$
+to the logarithm of the loss in (7), and $h>n_i$
+is impossible for large $X$ by the same comparison.
+
+In averaging a single translated sublevel condition,
+the values $n_i=\lfloor k/\rho_i\rfloor$ repeat at most
+a fixed number of times, so one can bound the count by
+a constant times the count on a consecutive $n_i$
+interval of length comparable to $X$. For the rotation
+$a_i^{n_i}$, a Lipschitz test of norm at most
+$(2+\log X)^A$ has averaging error $O((2+\log X)^{-B})$
+for any fixed $A,B$, uniformly in its translate.
+Indeed convolve with product Fej\'er kernels of order
+$(2+\log X)^{L'}$ for large fixed $L'$. The error is
+$O((2+\log X)^{A-L'}\log(2+\log X))$ by the first
+moment. Each nonconstant mode in the remaining polynomial
+has average bounded in modulus by
+$\exp((2+\log\log X)^{C_{L'}})/X$ by the geometric
+sum and the chamber estimate on its nonzero distance
+to an integer. There are only polylogarithmically
+many modes. Use Lipschitz majorants with transition
+width $(2+\log X)^{-A'}$ in $|P|$ for large $A'$.
+The Haar sublevel estimate, summed over the
+polylogarithmically many $h$, gives (11) on these
+dyadic intervals up to $o(1)$, hence gives (11).
+The same proof works along fixed progressions of a
+single rotation or its inverse without taking floors.
+
+There is also a useful conditional form. Restrict (9)
+to a fixed product of residue choices, fractional part
+intervals and phase boxes $O_i$ of positive measure.
+For separate cutoffs $D_i$ the conditional upper density
+of interference is at most
+\[
+                  \sum_i C_l'e^{-cD_i}/\mu_i(O_i),            \tag{12}
+\]
+where $\mu_i$ is normalized Haar measure on the phase
+torus of group $i$. Indeed for a fixed finite range
+of shifts use equidistribution and independence in
+(9) to bound the conditional probability of (10).
+For all higher shifts use (11) divided by the fixed
+positive density of the product. Then let the finite
+range increase. This also proves (12) for finite
+unions of boxes in the individual coordinates.
+The mode estimates above are needed for (11) because
+a countable sum of limiting densities by itself
+would not bound the upper density of the union.
+
+\subsection{Proof of the bounded-window hypothesis}
+
+Assume the premise of that hypothesis for some fixed
+test, local data and group. Include all dyadic cuts
+of (9) in the countable base. By Lemma~\ref{lift},
+whether a specified group element belongs over a
+base point in the chosen minimal component is a
+fixed local observation. Include the finite data
+needed for that observation and the condition of
+the test among our fixed observations. This step is
+only for the proof of termination. No algorithm to
+recover the clopen component is being invoked.
+
+Here are uniform bounds to be used below. Consider
+preserving the $v_D$ data on the given $l$ blocks
+and all fixed observations, including any prescribed
+fixed periodic residue. At an actual time, intersect
+the strict pieces of these observations in the initial
+torus coordinates (9). One may additionally intersect
+a neighborhood of the given time's torus point by
+strict coordinate bounds with rational endpoints of
+$O(D)$ bits, for example a box of diameter at most
+$e^{-c_1D}$ about it for any fixed $c_1$. Use a
+slightly larger box with dyadic endpoints containing
+the point strictly, inside the coordinate charts
+where required by also retaining their strict cuts.
+The result contains a dyadic box $V$ of bit precision
+at most $D^{C_1}$ for large $D$. Indeed the number of
+formulas may grow, but each sign uses the same bounded
+format with $O(D)$-bit coefficients in (8), and the
+active-gradient estimate of Section 3 applies. Terms
+containing $R_i^h$ give derivatives at most $\exp(O(D))$.
+The constant $C_1$ is independent of the position of
+the window. The periodic residue is maintained as a
+separate condition on time.
+
+If this box with its residue permits the chosen group
+element in the component, the actual orbit hits it
+with that element, by density in the component. The
+lower density of these joint hits is at least
+$\exp(-D^{C_2})$ for a fixed $C_2$. To see this, apply
+Lemma~\ref{lift} to the indicator of the box and
+residue, jointly with $p$. For a pattern of length
+$n$ of these two labels all tests are translates of
+fixed analytic tests or the box cuts. On each selected
+lift to a cube the coefficients have
+$O(D^{C_1}+\log(2+n))$ bits. The carry integers at
+offsets through $n$ have $O(\log(2+n))$ bits. The
+arguments after subtraction of these carries are
+uniformly bounded on the entire initial cube. Strict
+cuts and signs hold at every actual point. The same
+active-gradient estimate and the box return estimate
+of Section 3 give (3) with parameter $D$ after increasing
+its constant exponent. The countable list of other
+auxiliary labels plays no role in this bound.
+
+Now choose a large integer $J>C_2+2$. Fix a large
+integer $H_0$. For any time $k$ inspect all phases
+in the $l$ positions separately. By (4) the
+total number of distinct shifts $h$ in
+$[0,H_0^{L}]$ at which \emph{any} oscillatory test
+there has absolute unscaled reading below $e^{-H_0}$
+is bounded by a number $B_0$ independent of $L$,
+provided $H_0$ is sufficiently large depending on $L$.
+Take $L$ fixed large enough for the following $B_0+1$
+disjoint bands
+\[
+                [D,D^J],\qquad
+         D=H_0^{(J+1)^a},\quad 1\le a\le B_0+1.
+\]
+Choose $k$ satisfying the premise at stage $H_0^L$.
+It satisfies the premise at every candidate $D$ by
+monotonicity. Select a band containing no such shift
+at this $k$, which exists by the count just given.
+
+Apply the box construction preserving stage $D$,
+the required local data and membership of $g(k)$,
+and staying within $e^{-2D}$ of the initial torus
+point. Preserve also the fixed cuts determining the
+$f_i$ and phases in each of the $l$ blocks. Translation
+of a phase is an isometry and the coordinate changes
+have bounded derivatives on the chosen pieces. Thus
+throughout the box every indicated reading in the
+empty band has modulus at least $e^{-H_0}/2$. By
+(10) no shift from that band can enter. Later shifts
+have upper density at most $C_l'e^{-cD^J}$ by (11),
+using a union over the $l$ blocks if needed. This
+is smaller than the joint-hit lower density just
+proved. There are therefore arbitrarily large times
+in the box with the correct group label and no
+interference after $D$. The expansion possible at
+stage $D$ now works on the actual blocks. This is
+the bounded-window hypothesis.
+
+
+\section{Realizing the insertions}
+
+Fix any actual interval of $l$ blocks beginning at $k$.
+All shifts here are based at that one $k$. Work with
+the normalized window $[1,e^l)$ and its internal
+boundaries $e^j$. The finitely many normalized leading
+readings in it are distinct and avoid the boundaries.
+For a given expansion reserve disjoint open intervals
+for its extra letters, between the appropriate readings
+and boundaries and in the prescribed order. Reserve
+also small disjoint intervals for the old readings,
+with closures in the same order.
+
+Initially fix the actual residues and fractional parts
+in (8). For each group choose a large cutoff $D_i$
+and an open phase box $O_i$ about the actual $z_i$
+so that the following hold.
+\begin{enumerate}
+\item For shifts up to $D_i$, every old reading stays
+in its interval, all other readings stay out of
+$[1,e^l]$, and the internal regular packet data are
+unchanged. Only a fixed lower bound for shifts is
+needed in the window.
+\item With constants large enough for (12) and the
+exclusions below,
+\[
+                    C e^{-cD_i}<\mu_i(O_i)/(10q),             \tag{13}
+\]
+where $q$ is the number of groups, taken positive.
+\end{enumerate}
+To justify the simultaneous choices, keep in mind
+that $k$ is now fixed. For large $h$ the central
+phase satisfies
+$|P_{ij}(a_i^h z_i)|\ge\exp(-(2+\log(2+n_i+h))^C)$
+by (7). This dominates $C_l R_i^{-h}$. By uniform
+Lipschitz bounds before multiplying by $R_i^h$, all
+large shifts through $D_i$ are therefore protected
+by a box of side $\exp(-(2+\log D_i)^{C'})$ for
+sufficiently large $D_i$. The remaining finite list
+uses just strict inequalities at the center, which
+are protected by a fixed box. This gives (13).
+For a trivial torus use measure one.
+
+We show how to insert one requested oscillatory
+letter in its reserved interval while keeping (13).
+Suppress its group subscript, write $P_j$ for its
+polynomial, and take the algebraic $w$ in (6).
+Fix an interior point $y$ of the reserved interval.
+For large $s$ choose $w_s$ with
+\[
+            R^{s-f}P_j(w_s)=y,\qquad
+                      |w_s-w|\le e^{-c_0s}.                   \tag{14}
+\]
+Indeed follow a semialgebraic arc in $P_j>0$ tending
+to $w$. Both the distance and the polynomial value
+vanish to finite positive orders along the arc by
+Puiseux expansion. Prescribe $s$ modulo $b$ to give
+the desired residue of $n_i+s$. The proposed new
+central phase is $a^{-s}w_s$.
+
+For every pair $(j',r)\ne(j,0)$ in this group,
+condition (6) and the arithmetic bound applied with
+fixed $w$ give
+\[
+               |P_{j'}(a^r w)|
+                       \ge\exp(-(2+\log(2+|r|))^{C_3}).       \tag{15}
+\]
+In particular for $(2+\log s)^{C_4}\le h\le s^2$,
+with $C_4$ sufficiently large, every reading at the
+proposed center except $(j,s)$ has absolute normalized
+value greater than $e^l+1$. Use (15) with $r=h-s$,
+subtract the Lipschitz error $O(e^{-c_0s})$ in (14)
+and only then multiply by $R^{h-f}$. This estimate
+is stable on a box of radius $e^{-C_5s}$ for any
+sufficiently large fixed $C_5$. The requested reading
+itself remains inside its interval there by (14)
+and $C_5>\log R$.
+
+For $s\in[X,2X]$ in the chosen residue, require
+$a^{-s}w$ to belong to a compact subbox of $O$ of
+measure greater than $\mu(O)/2$. Exclude
+\[
+              |P_{j'}(a^{h-s}w)|\le C_6 R^{-h}
+           \qquad(D<h\le (2+\log(2X))^{C_4})
+\]
+for all labels of the group, with
+$C_6>2R(e^l+1)$. The same Fourier estimate and
+sublevel sum used in (11), now along this progression
+of the inverse rotation, bound the excluded proportion
+by $C e^{-cD}+o(1)$. Choose the constants in (13)
+accordingly. Thus suitable $s$ exist arbitrarily far
+out. The displacement in (14) and the radius of
+the new box are smaller than the required margins
+in this last range. The new box lies inside $O$,
+so all earlier protected information persists.
+Set $D'=s^2$ and take the new open box with closure
+inside these strict tests. Its measure is at least
+$e^{-C_7s}$, so it still satisfies (13). This proves
+the insertion step.
+
+Iterate for all new letters, changing just one group
+at a time. The old readings of every group were
+confined to disjoint reserved intervals throughout.
+Take slightly smaller closed boxes, losing less than
+half the measure. The final strict inequalities also
+hold when each fractional part varies in a sufficiently
+small open interval about its fixed value, by compactness.
+Use (9) to visit this product with the prescribed
+residues, and (12)--(13) to exclude every later
+interference simultaneously at a positive proportion
+of visits. The exact expanded string of blocks
+therefore occurs arbitrarily late. This proves the
+insertion hypothesis. It uses the full interval
+between the outermost boundaries, which is why the
+single available zero in (6) is useful.
+
+\section{Returning to the ordered structures}
+
+\begin{proof}[Proof of Theorem~\ref{rec}]
+We give the translation explicitly to account for
+empty gaps, coincident regular values, and index order.
+Every retained regular sequence is eventually positive
+and has size between fixed positive multiples of
+$R_i^n$ for its own group. In each group having
+regular sequences pick one such sequence to represent
+the index positions by its incidences. An initial
+finite index segment is handled separately. Groups
+without a regular sequence may omit the index copy
+or add an independent ordered copy with ultimately
+periodic predicates. Such a disjoint copy can, for
+example, be interleaved one site per value position,
+with no cross relations.
+
+Use first a finite-tagged representation with one
+position per distinct occupied value and every other
+value represented by a blank. A tag records the list
+of incident sequences, index residues and requested
+filters, and the beginning of a block is marked by a
+delimiter as appropriate, equivalently putting a
+delimiter after each block. Repeated incidences within
+one packet are recorded individually. We place all
+blanks between two successive occupied values just
+before the second one, after any intervening block
+delimiters. Each occupied value keeps its actual block
+number relative to the delimiters. Every order on the
+values is preserved. If there are no unbounded ranges,
+only the ordinary ultimately periodic case remains.
+Otherwise the unbounded ranges give infinitely many
+occupied values.
+
+For indices in one group, any two regular incidences
+in blocks $k,k'$ obey
+\[
+             |k-\rho_i n|\le C,\qquad
+             |k'-\rho_i n'|\le C
+\]
+for an effective common $C$. When $|k-k'|>2C$ their
+index order is the block order. Otherwise their
+difference $n-n'$ is bounded by $4C/\rho_i$, so
+the signed difference including zero follows from
+residues modulo any suitably large common $b$.
+All these tests use finite tags and bounded counts
+of delimiters. Thus the index order on the chosen
+representatives and all other regular incidences in
+the group are interpretable. Use multiple fixed copies
+of a tagged position if necessary, for example for
+a value and its index representative. Monadic sets
+on a bounded list of copies are represented by one
+monadic set per copy. The omitted finite incidences
+and finite initial index positions are definable
+directly from the orders. More precisely fix, before constructing any
+automaton, an index cutoff in each group after which
+all its regular values are positive and obey the
+comparison estimates. Tag \emph{every} such incidence,
+even those in the finite value prefix to be computed
+later. For this prefix use the actual blocks given
+by $\lfloor\log x\rfloor$ for $x\ge1$ and put zero
+at the beginning. Its finite lists of tags are
+computable and bounded in length independently of
+the choice of prefix by the comparison estimate.
+Use a finite list of additional index positions for
+indices below the fixed cutoff. Their incidences
+involve only finitely many fixed positions of the
+value sort. Ordinary ultimately periodic
+predicates on each copy are monadically definable.
+
+This gives an automaton on the tagged representation,
+with a residue modulus chosen for the comparisons
+and filters but with \emph{no} gap threshold yet.
+In its deterministic Muller form compute a threshold
+$H$ and a period $M$ such that the action of a
+homogeneous blank run and the set of states visited
+from each start are determined by the length through
+$H$ and the residue modulo $M$ above $H$. This uses
+powers in a finite monoid. Enlarge the index modulus
+$b$ in the arithmetic block word to include the
+eventual periods of all readings modulo $M$, keeping
+the earlier comparison modulus as a divisor. The
+automaton still receives only the original tags.
+The periods are effective for integer-valued rational
+recurrences by the invariant lattice proof at the
+end of Synchronization, Section 4.
+
+After an effective prefix, gaps between different
+packets have more than $H$ blanks by Lemma~\ref{order}.
+Within a packet the recorded information distinguishes
+all smaller gaps, increasing the threshold for internal
+differences by one. In either case the residues of
+the occupied values give the residue of the intervening
+blank count. A finite transducer can thus replace
+each run by a finite representative with the same
+effect, remembering the previous value residue across
+delimiters. It emits all occupied tags, merging
+exact ties, and preserves the delimiter sequence.
+The prefix can be read directly and the first gap
+processed separately. Known finite changes at the
+prefix of any index or value predicate can equivalently
+be restored by defining fixed individual positions
+in its order. Thus no threshold or modulus depends
+circularly on the new automaton.
+
+The transducer and Muller test on its output give a
+monadic test on the delimited arithmetic block word.
+All three hypotheses of Theorem~\ref{insert} have
+been proved for any fixed internal threshold and
+modulus. This proves the decision assertion.
+\end{proof}
+
+\paragraph{Remaining obstruction.}
+A product such as $P(z)=|1-z|^2|1-az|^2$ may force
+a second return at a comparable scale at \emph{every}
+available zero. The insertion theorem does not
+allow one to assume a single freely placeable letter
+in this case. Sorting treats such clusters in short
+windows. A general joint decision for all simple
+unary ranges would require controlling correlated
+insertions across prescribed longer windows or a
+different reduction.
+
+\end{document}

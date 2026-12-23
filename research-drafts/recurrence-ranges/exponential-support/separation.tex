@@ -1,0 +1,499 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Separating isolated exponential zeros from arbitrary components}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive a radius-free separation and polynomial-value bound for
+complex exponential systems in fixed dimension, using a
+finite-precision period comparison input. At each finite projection
+the first surviving coefficient of a norm discards sheets on which
+the equations vanish identically. To control its order we unfold it
+into perturbed systems in boundedly many extra variables. This treats
+a nearby positive-dimensional zero set as well as a collision of
+isolated solutions.
+\end{abstract}
+\section{Statement}
+Put $\theta=2\pi i$, $G(z,w)=(z,\exp z,w,\theta)$ with $n$ exponential
+arguments and $m$ additional complex variables. Fix $n,m$.
+Use the maximum norm. Size $B\ge2$ means integer polynomials of
+degree at most $B$ and coefficient absolute values at most $e^B$,
+with $B$ integral. Let $F$ be any list of such polynomials.
+\begin{theorem}\label{main}
+Using the gap input below, for some integer $C=C(n,m)$,
+if $a$ is any isolated complex zero of $F\circ G$ with
+$\|a\|\le B$, then
+\begin{enumerate}
+\item every other zero, isolated or otherwise, has distance
+greater than $\exp(-B^C)$ from $a$,
+\item for every polynomial $P$ of size $B$ with $P(G(a))\ne0$,
+one has $|P(G(a))|>\exp(-B^C)$.
+\end{enumerate}
+No separation promise, simplicity or square presentation is required.
+\end{theorem}
+\paragraph{Comparison input.}
+We use the lifting assertion of OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{\emph{Effective Zilber--Pink for mixed Shimura varieties}},
+Theorem 7.6(ii), December 11 preprint, in the Kummer application
+of the companion \texttt{measure.md}, Section 1. We record the exact consequence used here.
+In an ultrapower at any infinite scale $u$, call nonnegative sizes
+at most $u^{o(1)}$ small (bounded by every standard positive power).
+A complex number is moderate if its positive log modulus is small,
+and negligible if zero or its inverse is not moderate. Products of
+a small number of uniformly moderate factors stay moderate.
+Bounds for internal finite lists can be checked at a maximizing index.
+
+When $B$ is small and $\|a\|\le B$, there is a $q$ with
+$G(q)-G(a)$ negligible and with the following gap property:
+every integer polynomial of small degree and small log coefficient
+bound evaluated at $G(q)$ either vanishes or has moderate inverse.
+Indeed take precision exponent zero in the cited input, using the
+path logarithm plus an integer multiple of $\theta$ on each sector.
+The integers have size $O(1+B)$, so this substitution preserves
+the low polynomial bounds. The free coordinates are allowed in
+the comparison graph. In particular if $a$ solves the system, so
+does $q$. An ambient lifting without the graph constraint would
+not suffice.
+
+\section{Finite projections and their orders}
+We work first in ordinary complex analysis. Translate a center to
+zero in $d=n+m$ variables. Leaf functions are polynomials of degree
+$\le B$ in affine coordinates and exponentials of affine forms,
+with a fixed bound on the number of forms. Coefficients are
+unrestricted for the order argument.
+
+\paragraph{Counting fact.}
+A square system of leaf functions in fixed dimension has at most
+$(2+B)^{O(1)}$ isolated roots counted with multiplicity in a
+sufficiently small box on which all imaginary linear parts after
+recentering have modulus below one. Indeed perturb the right sides
+to regular values, preserving multiplicities on small disjoint
+neighborhoods of any finite selection of isolated roots by local
+holomorphic degree. Each exponential uses the real Pfaffian chain
+$\exp(\Re L)$, $\tan(\Im L/2)$ after removing the center constant.
+Clearing positive denominators $1+\tan^2(\Im L/2)$ gives equations
+of degree $O(B)$. To use the global bound, parametrize each open
+real box interval by a scaled translate of $t/\sqrt{1+t^2}$.
+Include $(1+t^2)^{-1/2}$ first in the chain, with derivative
+$-t(1+t^2)^{-3/2}$. All chain degrees remain bounded.
+A regular complex zero is nondegenerate in the doubled real system.
+Apply Khovanskii's theorem on nondegenerate zeros of Pfaffian systems
+(A.~G.~Khovanskii, \emph{Fewnomials}, AMS, 1991).
+
+\paragraph{Towers.}
+Suppose $h_i(x_i,\ldots,x_d)$, $1\le i\le j$, vanish at zero
+and have finite positive orders $r_i$ on their first coordinate
+axes. Work on nested polydiscs about zero with all $r_i$ roots
+inside and none on the corresponding boundary circle for every
+choice of later variables. The simultaneous zero space defines
+a finite free cover over $b=(x_{j+1},\ldots,x_d)$ of rank
+$R=\prod r_i$ by successive Weierstrass division. Include the
+empty tower of rank one. For a leaf function $f$ define
+\[
+       H(b,t)=\operatorname{Norm}(t+f)
+             =\prod_{x\text{ over }b}(t+f(x)),
+\]
+counting local lengths, equivalently the determinant of multiplication
+in the finite free algebra. A new function is the first coefficient
+$h(b)=[t^k]H$ in ascending order which is not identically zero.
+We allow invertible linear changes of the remaining base coordinates.
+
+\begin{lemma}[Unfolding]\label{order}
+For towers of bounded length built by this rule, the order of a
+new function at zero is at most $(2+B)^{O(1)}$, with constants
+depending only on the fixed dimensions, number of forms and depth.
+\end{lemma}
+\begin{proof}
+Restrict to a line realizing the order. We bound the multiplicity
+of an isolated solution of a square system using the new functions
+composed with linear maps and leaf equations, initially one equation
+on the line. Replace one latest-stage occurrence by
+$\epsilon^{-k}H(b,\epsilon)$ for arbitrarily small nonzero
+$\epsilon$. Local uniform convergence preserves the total multiplicity
+in an isolating ball with zero-free boundary. The new zeros inside
+are finite since they form a compact analytic set in the ball.
+
+Lift each root by adjoining fresh variables for the tower
+$h_i=0$ over the indicated base and one equation $f+\epsilon=0$
+in place of the norm. This adds $j$ variables and a net $j$
+equations. The sum of isolated multiplicities is preserved.
+Indeed quotient by the other equations in the local analytic ring
+to get a one-dimensional complete intersection $A$ (the full
+system has isolated zero). Multiplication by $f+\epsilon$ on
+the finite free tower over $A$ has determinant a parameter up to
+a unit. Its cokernel has length equal to the length of $A$ modulo
+that determinant. To see this take a generic Noether parameter $s$
+so $A$ is finite free over $\C\{s\}$ by Cohen--Macaulayness.
+Both lengths equal the valuation of the norm of the determinant
+by Smith form and determinant transitivity (over the algebraic
+closure of the fraction field filter the finite algebra by simple
+factors). The cokernel splits locally over the finitely many
+lifted points, giving the assertion even for nonreduced covers.
+
+Repeat on occurrences in descending creation order. A replacement
+introduces only earlier stages and leaf equations, so the final
+number of variables and forms is bounded solely in terms of the
+initial format and depth. Keep selected isolated points together
+and use one common sufficiently small perturbation for all current
+disjoint neighborhoods at each replacement. All final points can
+be kept inside a common box of the counting fact. Indeed only
+finitely many linear substitutions occur, and each distinguished
+tower fiber over zero is supported at zero. Prescribe small
+neighborhoods backwards through the finite list of lifts by
+continuity of finite fibers, then take perturbations in forward
+order. Apply the counting fact to the one resulting system.
+\end{proof}
+
+\section{A local transfer for constants}
+Return to an infinite scale and a point $q$ with gap as above.
+Call a scalar controlled if it is a quotient of two evaluations
+of integer polynomials at $G(q)$ of small degree and small logarithmic
+coefficient bound, with nonzero denominator. It and, if nonzero,
+its inverse are moderate. We allow polynomials with controlled
+coefficients of uniformly small description bounds. Clearing
+denominators preserves these bounds for a small number of coefficients.
+All analytic arguments below are internal transfers of finite
+statements. The number of projection stages is standard.
+
+\begin{lemma}[Jets]\label{jet}
+Translate $q$ to zero. For towers with small integral coordinate
+changes of moderate inverse having controlled entries, formed from
+leaf polynomials in $G$ with controlled coefficients and small
+degrees, require each chosen first axis to realize the order at that
+stage. Then the Taylor coefficients through every small order of the
+new function are controlled. At each stage the defining polydiscs
+can be taken with moderate inverse radii and moderate sup bounds.
+\end{lemma}
+\begin{proof}
+At leaves this follows by expanding exponentials, since factorials
+of small orders have small log and the number of variables is fixed.
+By Lemma~\ref{order} all distinguished orders and ranks are small,
+provided each first axis realizes the order. We always require this,
+and can arrange it: a nonzero leading form of degree $r$ cannot
+vanish on the whole grid $\{0,\ldots,r\}^{d-j}$.
+Complete a chosen direction by coordinate vectors. These changes
+and their inverses have the required bounds.
+
+For a tower norm use the power sums through rank $R$, that is,
+the traces of $f^l$ for $1\le l\le R$, and Newton identities.
+A trace over a single coordinate $v$ with later parameters $b$
+is the contour integral divided by $2\pi i$ of
+\[
+                  A(v,b)\frac{\partial_v h_i(v,b)}{h_i(v,b)}\,dv
+\]
+by the argument principle with multiplicity. Iterate from the
+first coordinate. To compute through base degree $L$ write
+$h_i(v,0)=v^r U(v)$ and expand the reciprocal modulo $(b)^{L+1}$:
+\[
+  \sum_{s=0}^L(-1)^s(h_i(v,b)-h_i(v,0))^s
+                         v^{-r(s+1)}U(v)^{-s-1}.
+\]
+Only the residue is needed. Thus input jets through
+$r(L+2)+L+1$ suffice, including the shift defining $U$.
+Expand the negative powers around $U(0)\ne0$ to this same order.
+After taking a common denominator for the input jets, every term
+uses only polynomially many factors in $L+r+2$ and powers of
+$U(0)^{-1}$ of polynomial order. The logarithm of the number of
+terms is polynomially bounded as well, by expanding products of
+truncated series in fixed dimension. Newton identities have the
+same property by the partition formula: for $\sum i a_i=l$
+the term uses $\prod (\operatorname{Tr} f^i)^{a_i}$ with denominator
+$\prod i^{a_i}a_i!$ dividing $l!$. These bounds preserve controlled
+jets after the fixed number of stages.
+
+Initially one has moderate sup bounds on a polydisc of moderate
+inverse radius by substitution. For a new function the product
+formula bounds its coefficients by $2^R(1+\sup|f|)^R$ on the
+current base. For any vanishing function with first nonzero
+axis coefficient $c$ of order $r$, Cauchy's estimate on a disc
+of radius $s\le1$ and sup bound $M\ge1$ bounds its axis tail at
+radius $\rho<s/2$ by $2M(\rho/s)^{r+1}$. Choose $\rho$ of
+moderate inverse making this less than $|c|\rho^r/4$, possible
+since $r$ is small and $c^{-1}$ moderate. Shrink the later
+radii with moderate inverses so the variation on that circle
+is less than another $|c|\rho^r/4$ by Cauchy estimates.
+Rouch\'e gives the next finite cover with only zero in its central
+fiber. Linear base changes merely require further shrinking by
+moderate factors. This proves the induction.
+\end{proof}
+
+\begin{theorem}[Local constancy transfer]\label{local}
+Let $p$ be negligibly close to $q$ and solve a system of small
+degree with controlled coefficients in $G$. Let $J$ be another
+such polynomial reading, constant on the complex solution germ
+at $p$. Then $J(G(p))=J(G(q))$.
+\end{theorem}
+\begin{proof}
+Use translated coordinates. The original equations hold at zero
+by gap and continuity with moderate derivative bounds. Reduce the
+list to a small one by taking a basis of its polynomial span.
+Build a tower through $p$, initially empty. All chosen domains
+contain $p$ by Lemma~\ref{jet}. At the projected point $b_p$,
+the finite algebra of germs splits into local summands indexed
+by fiber points. The summand at $p$ is finite free of positive
+rank over the local base (a direct summand), and each of its
+irreducible components dominates the base by flatness.
+
+If any such component satisfies all equations identically, the
+norm of $J\circ G-J(G(p))$ vanishes on a neighborhood in the
+base, by constancy on that component. It vanishes identically
+on the connected base by analytic continuation. Over zero the
+whole fiber is supported at zero, proving the assertion. This
+case includes a zero-dimensional base.
+
+Otherwise choose an integral linear combination $f$ of the equations
+which vanishes identically on none of these components. There
+are at most $R$ components by passing to the generic fiber. Avoid
+their proper coefficient subspaces by the grid of side $R+1$
+(apply the grid argument to a product of linear forms).
+In the $p$ summand the norm of $t+f$ has nonzero constant term
+as a germ, since $f$ is a unit in its generic fiber. At $b_p$
+it specializes to a positive power of $t$. The other summands
+cannot decrease their $t$-order under specialization. Thus the
+lowest generically nonzero coefficient of the full norm vanishes
+at $b_p$; the generic order is the same as at the origin as
+a germ by connectedness. This coefficient also vanishes at zero:
+its value there is negligible by the sup and radius bounds and
+controlled by the trace calculation. It is not identically zero.
+Use Lemmas~\ref{order} and \ref{jet} to choose the next axis and
+adjoin this function. Each step lowers the base dimension, so
+the first case must occur.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If either assertion fails for all exponents, take counterexamples
+for exponents $j\to\infty$ and scale $u=B^j$ in an ultrapower.
+Then $B$ is small. Lift the isolated root $a$ to a gap representative
+$q$ as above. Every coordinate is constant on the germ at $a$,
+so Theorem~\ref{local} forces $a=q$. This rules out a negligible
+nonzero polynomial value there. For separation, the tower construction for $p=a$ stops only with
+a component contained in the isolated germ, hence at base
+dimension zero. To exclude a second root $b$ one must also
+show that it stays on this tower. At any stage a component of the
+finite cover at $b$ satisfying all equations identically would
+give a germ on which every equation vanishes, but need not
+contain $a$ by mere projection. We therefore choose each
+combination simultaneously at both points, as justified next.
+
+If there is a positive-dimensional such component at $b$, it
+dominates the current base. Its image in the finite cover extends
+to an irreducible component over the connected base: the cover
+is pure of base dimension, so an irreducible component containing
+the local branch has the branch as a local component. The equations
+vanish on that global component by the identity principle.
+Its image is closed by finiteness and has full dimension, hence
+is the entire base by the proper mapping theorem. It contains
+the central point $a=q$, contradicting isolation. Thus while the
+base has positive dimension we may avoid the bad subspaces for
+both points at once using a grid of side $2R+1$. The same
+specialization argument keeps both on the tower. The final
+fiber is supported at zero, impossible for distinct points.
+\end{proof}
+
+
+\section{A bit-complexity consequence for real decisions}
+
+Here are two applications to first-order sentences. The variables
+range over closed rational intervals in $[-B,B]$ with endpoints of
+bit length at most $B$. Atoms compare integer polynomials of size
+$B$ in the variables and their real exponentials to zero. There
+are at most $B$ symbols for the Boolean structure and atom
+occurrences. The number of real variables is fixed; exponents in
+polynomials are charged by degree and the range bound by magnitude.
+Thus polynomial time below is in $B$ and the ordinary input length,
+not in the bit length of a binary range bound.
+
+\begin{theorem}\label{decide}
+Subject to the same gap input, deterministic polynomial-time
+algorithms exist for
+\begin{enumerate}
+\item arbitrary existential Boolean formulas, including strict tests,
+and dually universal formulas,
+\item any fixed prenex quantifier prefix with a positive Boolean combination
+of weak inequalities, and dually positive combinations of strict
+inequalities.
+\end{enumerate}
+These are existence statements about algorithms for each fixed
+dimension. No numerical exponents have been extracted.
+\end{theorem}
+
+We give details because taking closures of strict constraints or
+interchanging extrema can give false answers.
+
+\subsection{Weak alternating games}
+Express equality as two weak inequalities. Use minimum for conjunction and universal quantification and maximum
+for disjunction and existential quantification, with payoff the
+polynomial readings (use $f\ge0$). This gives a continuous value
+function at each level by compactness, and truth means root value
+$\ge0$. We show that any nonzero root value has magnitude
+$>\exp(-B^C)$ for some fixed $C$.
+
+Here is a finite critical system for the value. At a leaf use
+its gradient. At a Boolean node allow convex combinations of
+gradients from active children. At a quantified node with parameter
+$x$ and choice $y$, use optimizing choices. For an interior choice
+require an allowed child gradient with $y$ component zero, and
+keep the $x$ component. For an endpoint choice impose no condition
+on the $y$ component and again keep the $x$ component. Take the
+convex hull of these possibilities.
+
+We justify this rule without differentiating a selected optimizer.
+At every node the indicated sets are nonempty compact convex,
+locally bounded with closed graph, and for increments $tv$,
+$t\downarrow0$, even with starting points approaching the given
+point and directions approaching $v$, all limiting difference
+quotients lie between the extreme pairings with $v$.
+Work on a neighborhood in the remaining free coordinates.
+At leaves this is ordinary differentiation. For finite maxima
+use an active child at the displaced point for the upper bound
+and an active child at the original point for the lower bound.
+For a maximum over an interval, every interior optimizer has a
+child gradient with zero vertical component by the two vertical
+directions and convexity. Endpoint choices are always allowed.
+Closed graph and compactness follow by passing to limits of
+optimizers and gradients and using Carath\'eodory's theorem
+(the endpoint rule also includes the interior limit).
+For the upper difference quotient choose a displaced optimizer
+$y_t$ tending along a subsequence to $y$. If $y$ is interior,
+compare to the original point with choice $y_t-tw$ for any fixed
+real $w$. The upper bound is then
+\[
+                 \inf_{w\in\mathbb R}\ \max_{(a,b)\in K}
+                                   (a\cdot v+bw)
+                 =\max_{(a,0)\in K}a\cdot v,
+\]
+where $K$ is the allowed child set at the limiting point. The
+equality follows by separating the compact convex image
+$(b,a\cdot v)$ from the vertical ray at zero starting strictly
+above its zero slice. For endpoint limits take $w=0$.
+The reverse bound uses original optimizers and comparison at
+$y_t+tw$, or reverses the increments. Minima follow by negation.
+Local Lipschitz bounds throughout follow from the leaf bounds
+on compact neighborhoods. This proves the rule.
+
+At the root select a witness tree for one allowed gradient.
+Flatten the Boolean formula if necessary as follows. At fixed
+real inputs, active Boolean choices lead to a subset of the leaves
+with the same value; their gradient convex hull suffices, since
+convex hull commutes with taking convex hulls of the parts.
+At every convex combination retain at most dimension plus one
+terms by Carath\'eodory. Thus the tree has bounded size for a
+fixed number of quantified variables. Use variables for its
+choices and convex weights, all bounded by $B+1$. In the critical
+equations impose sum of weights one, equality of child values
+at each branching, endpoint equalities where selected, and
+vanishing vertical gradient where required. Use a selected
+descendant leaf for each value and the recursively weighted
+gradient expressions for each gradient. No value or gradient has
+to be an extra, possibly exponentially large, variable. After
+clearing denominators these are polynomial-exponential equations
+of polynomial size. No inequality or optimality requirement is
+needed in the equations.
+
+On the whole complex solution germ the differential of each
+value along smooth pieces equals its assigned gradient paired
+with the differentials of the remaining parameters. Indeed the
+child value differentials agree, so take their weighted sum,
+and the eliminated term vanishes by the vertical equation or
+fixed endpoint. At the root the differential is zero. Thus the
+root value is constant on the germ: on the smooth locus of each
+irreducible component it is locally constant and extends by
+continuity to the common point. This argument uses the complex
+analytic equations, even for real optimizers.
+
+If a nonzero value were smaller than the claimed scale for all
+powers along a sequence, take the ultrapower as before and apply
+gap lifting to the tree variables, keeping all its equations.
+Theorem~\ref{local} preserves the root value, contradicting gap.
+This proves the bound.
+
+\subsection{Strict tests in existential formulas}
+Push negations to atoms. Introduce a common margin $t\in[0,1]$
+and replace $f>0$ by $f\ge t$ while retaining weak atoms.
+The original answer is yes exactly when some feasible $t$ is
+positive. A positive maximum is attained by compactness and is
+at least $\exp(-B^{C'})$ for a fixed $C'$, as we now prove.
+
+Take a maximizing point. Keep as equalities all atomic comparisons
+at equality and all active box faces. Nearby real points satisfying
+these equations preserve all truth values at that fixed tuple
+of atomic signs. We construct through the point a smooth real
+analytic manifold given by independent polynomial-exponential
+equations of polynomial size on which all the retained equalities
+vanish locally. Start with the full space. If a retained function
+does not vanish identically on the current manifold germ, its
+order of vanishing there is polynomially bounded: cut by generic
+linear slices to a smooth curve realizing the order, and apply
+the counting fact to the isolated intersection on that curve
+using the current independent equations. To realize the order,
+choose a tangent direction off the leading form and cut by linear
+forms independent on a complement. This works also in the
+complexification.
+
+A basis of tangent vector fields is obtained by using a nonzero
+Jacobian minor and multiplying implicit coordinate derivatives
+by that minor, via Cramer's rule. Apply a word of length one
+less than the order in these fields to the retained function,
+choosing it so the result has nonzero tangential differential.
+Such a word exists by the leading homogeneous term in local
+coordinates. It gives a new vanishing equation with independent
+differential. Differentiation in the exponential graph uses
+$\partial_{x_i}+Y_i\partial_{Y_i}$. The fields are fixed during
+this word, so degree grows at most additively per step and log
+coefficient norm by at most the log norm of the field plus
+$O(\log(2+\text{current degree}))$ per step in fixed dimension.
+Thus the new size is polynomial. Repeat at most the ambient
+dimension times. A zero-dimensional manifold already suffices.
+
+The restricted coordinate $t$ is critical on this smooth manifold.
+Impose its defining equations and the augmented Jacobian minors
+for criticality. On their complex germ $t$ is constant by the
+same differential argument, since the defining minor remains
+nonzero locally. Apply the gap and local transfer argument to this
+bounded tuple, proving the positive margin bound. Fixing a smaller
+positive dyadic margin of polynomial bit length now reduces the
+problem to weak existential feasibility.
+
+\subsection{Decision}
+Approximate $\exp x$ on $[-B,B]$ by its Taylor polynomial to
+uniform error $\exp(-B^D)$ for a sufficiently large fixed $D$.
+Degree polynomial in $B$ suffices by the factorial remainder,
+with polynomial bit length. On this range the polynomial readings
+have Lipschitz constants at most $\exp(\operatorname{poly}(B))$
+in the exponential inputs by direct differentiation. Every max
+and min is nonexpanding in uniform error, including across
+alternations. Thus the approximate value differs by less than
+one quarter of a positive dyadic lower bound for the nonzero
+magnitude. Test it against minus half that dyadic bound, using
+fixed-dimensional real closed field decision on the polynomial
+formula with all leaf thresholds shifted by that amount
+(J.~Renegar, \emph{On the computational complexity and geometry
+of the first-order theory of the reals}, 1992). Expansion costs
+polynomial time in fixed dimension. This test includes exact zero
+on the correct side. Dualization gives the other cases.
+This proves Theorem~\ref{decide}.
+
+\paragraph{Scope.}
+The companion \texttt{alternation.tex} extends the result to
+arbitrary prenex Boolean tests using additional geometric inputs.
+The argument for mixed strict and weak tests is existential.
+For alternations one cannot put a positive common margin after a
+universal choice and then assume it uniform in that choice.
+The compact continuous game proof avoids this problem for weak
+formulas. The input here uses explicit exponential coordinates.
+Unbounded quantification and uncharged nested exponentials have
+no such complexity assertion. These deductions use the announced
+lifting input, without assuming the effectiveness of the proof
+search in setting R. A supplied recursive version of that input's
+finite-theory framework as in the companion would permit a
+search for sufficient exponents by the same contradiction in
+saturated models, with the uniform classical lemmas included
+as true sentences. We have not carried out such a search.
+\end{document}

@@ -1,0 +1,845 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathcal E}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\MSO}{\mathrm{MSO}}
+\newcommand{\WMSO}{\mathrm{WMSO}}
+\title{When can several recurrence clocks be read together?\\
+\large A monadic decision dichotomy with both indices and values visible}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Take finitely many ordered copies of the natural numbers,
+some used as indices, others as values. Connect any
+index copy to any value copy by graphs of simple integer
+linear recurrences. We give a complete effective dichotomy
+for the monadic second-order theory. Two obstructions
+suffice. If a leading oscillation comes arbitrarily
+close to zero from above, the graph realizes every
+finite permutation. If the logarithmic growth rates
+are inconsistent around a cycle, comparisons define
+a dilation and hence arbitrarily large computation
+grids. Either makes even weak monadic logic undecidable.
+In every other case a single scale assembles the
+observations and controls their relative order,
+including exact collisions, bounded differences and
+arithmetic residues. The positive theorem also decides
+joint unary range predicates of arbitrary eventually
+increasing simple recurrences, with no independence
+conditions. A quantitative coding theorem for signs
+of exponential sums along rounded linear times is
+proved along the way.
+\end{abstract}
+
+\section{The two obstructions}
+Take two disjoint finite sets of vertices $I,J$ and
+a finite list of directed edges from $I$ to $J$.
+Parallel edges are allowed. Each vertex is a distinct
+copy of $(\N,<)$ with $\N=\{0,1,\ldots\}$. For each
+edge $e:i\to j$ give an integer-valued linear recurrence
+sequence $u_e(n)$ by rational recurrence data. Use
+the binary relation
+\[
+            R_e(n,x)\quad\Longleftrightarrow\quad
+                    x=u_e(n),\qquad n\in I_i,\quad x\in J_j .  \tag{1}
+\]
+Negative values give no incidence. There is no comparison
+across different copies except through the displayed
+relations. In particular there is no implicit matching
+of the $n$-th positions of two different copies.
+The sequences are \emph{simple}: after removing a finite
+prefix, their minimal power sums have distinct nonzero
+roots and constant coefficients. An eventually zero
+sequence is allowed.
+
+We specify a finite test. Split each edge into finitely
+many arithmetic progressions, using a common positive
+period $b$ such that the joint vector of phases of
+its nonzero roots raised to $b$ generates a connected
+compact group. For a root $\lambda$ its phase is
+$\lambda/|\lambda|$. This operation and the monomial
+parametrizations below are effective by computing
+multiplicative relations and applying Smith normal
+form. On $n=b l+r$, $0\le r<b$, group equal roots
+and delete terms with zero total coefficient.
+For each unbounded-growth progression, let $R>1$
+be the largest remaining modulus per step in $l$.
+Then
+\[
+         u_e(b l+r)=R^l(P(a^l)+O(\kappa^l)),\qquad 0<\kappa<1,
+                                                               \tag{2}
+\]
+where $a$ has dense powers in a torus and $P$ is a
+nonzero real-valued Laurent polynomial there. One may
+use the trivial torus. This follows by taking monomial
+coordinates in the connected phase group. The powers
+of the joint phase vector are Zariski dense in its
+complexified torus, or equivalently distinct characters
+are independent there, so the leading sum after
+grouping cannot vanish identically.
+
+\begin{enumerate}
+\item If on any such progression $0$ is in the closure
+of the \emph{positive} values of $P$, report the first
+obstruction.
+\item Otherwise discard bounded progressions and those
+with $P\le0$ everywhere from the following graph test.
+Retain a separate edge for every remaining progression
+with label $\rho_e=(\log R)/b>0$, measured per unit of
+the original index. Seek positive real numbers $A_i,B_j$
+satisfying
+\[
+                        A_i=B_j\rho_e
+                        \qquad\text{on each retained edge}.    \tag{3}
+\]
+Failure is the second obstruction.
+\end{enumerate}
+
+The first test uses real algebraic geometry. In its absence
+the retained functions $P$ are strictly positive by
+connectedness. The second test just propagates ratios
+from one vertex in each component. Consistency means
+that the product of successive ratios on every cycle
+is one. These are exact comparisons between products
+of logarithms of positive algebraic numbers. They are
+decidable by the arithmetic inputs specified below.
+
+\begin{theorem}\label{main}
+For (1) the following are equivalent.
+\begin{enumerate}
+\item Neither obstruction occurs.
+\item The full monadic second-order theory is decidable.
+\item The weak monadic second-order theory, in which
+set variables range over finite sets, is decidable.
+\end{enumerate}
+The positive decision procedure is uniform in the
+recurrences and sentences. In each negative case
+the halting problem reduces to the weak monadic
+theory of the fixed structure. The tests are unchanged
+if one adds arbitrary fixed ultimately periodic unary
+predicates on any of the copies.
+\end{theorem}
+
+A simple example distinguishes two presentations
+of the same numerical data. The value sets of $2^n$
+and $3^n$, with their two independent ordered index
+sets and both incidence relations, have decidable
+monadic theory. Identifying their index sets makes
+the theory undecidable. In the first presentation
+(3) can be solved with $B=1$, $A_1=\log2$,
+$A_2=\log3$. In the second it would force
+$\log 2=\log 3$.
+
+\begin{corollary}\label{range}
+On a single copy of $(\N,<)$, jointly adjoining the
+unary ranges of any finite list of simple integer
+recurrences avoiding the first obstruction gives
+a decidable monadic theory. The same holds with
+ultimately periodic restrictions on indices, with
+separate predicates for those restrictions. This
+includes all eventually nondecreasing simple integer
+recurrences.
+\end{corollary}
+\begin{proof}
+Use a distinct index copy for each progression of
+each sequence, reindexing the progression by its
+own variable. Incidence projected to the value sort
+gives each desired predicate by finite unions and
+index filtering. Each retained progression now has
+only one rate on its own index copy. To see the final
+assertion, an unbounded nondecreasing progression has
+$P\ge0$ by density. Also $R P(az)\ge P(z)$ on the
+whole torus by (2). A zero forces zeros on the entire
+backwards orbit, hence everywhere by density, which
+is impossible.
+\end{proof}
+
+For related unary results and the role of ordering
+predicates see Berth\'e et al.,
+\href{https://arxiv.org/abs/2405.07953}{\emph{On the
+Decidability of Monadic Theories of Arithmetic Predicates}},
+and Nieuwveld and Ouaknine,
+\href{https://arxiv.org/abs/2507.16581}{\emph{On
+Expansions of Monadic Second-Order Logic with Dynamical
+Predicates}}. The first obstruction concerns \emph{incidence}.
+For example the companion \href{sorted.pdf}{\emph{Sorting
+oscillatory recurrences}} gives a positive unary result
+in a regime where keeping the incidence already gives
+the first obstruction. The number of real witnesses
+and the freedom to compare distinct ordered copies
+matter here.
+
+
+\section{The two negative proofs}
+
+We use finite computational grids. If arbitrarily large
+finite rectangular grids, of both dimensions simultaneously
+unbounded, can be selected by weak monadic formulas
+with every selection satisfying the tests actually a
+rectangle, then the halting problem reduces to the
+theory. Indeed choose a finite partition of the grid
+into tape symbols and head-state symbols of a given
+machine. Impose the initial row for the blank tape,
+one head per row, the transition rule between successive
+rows on each three-cell neighborhood, and acceptance
+in the last row. Use a one-sided tape and forbid moving
+off the chosen right boundary, allowing the final
+accepting state to idle. The finitely many local
+conditions use only the two orders or the row and
+column successors and the boundary predicates. A
+finite accepting run fits in sufficiently large dimensions,
+and every satisfying labelling is a genuine accepting
+run. We will in fact obtain rectangles of every sufficiently
+large prescribed size.
+
+\begin{lemma}[Every finite permutation]\label{perm}
+Under the first obstruction, among positions on that
+progression with positive values the order by index
+and the order by value realize every finite permutation
+on a subset, arbitrarily far out.
+\end{lemma}
+\begin{proof}
+Prescribe nonempty bounded open intervals $J_1,\ldots,J_s$
+of positive numbers with pairwise disjoint closures
+in the desired relative order. Begin with the whole
+phase torus as an open patch $U$. At step $j$ choose
+an integer $h_j$ larger than all previous choices
+and shrink $U$ to a nonempty open subpatch on which
+\[
+                         R^{h_j}P(a^{h_j}z)\in J_j .
+\]
+To justify the step, take a zero $z_*$ approached by
+positive values. The open set $U$ contains a ball.
+For arbitrarily large $h$ its rotation by $a^h$
+contains a fixed smaller ball about $z_*$, by density.
+Within that smaller connected ball $P$ takes all
+sufficiently small positive values, by continuity.
+Take $h$ large enough and use openness of the condition.
+After the finite construction take a still smaller
+patch with compact closure in the last patch. For
+arbitrarily large $l$ with $a^l$ in this patch, the
+values $u_e(b(l+h_j)+r)/R^l$ belong to their assigned
+intervals by (2), uniformly over the fixed choices.
+This proves the lemma.
+\end{proof}
+
+Select finitely many incident indices with distinct
+values. The two orders on the selected set are definable
+by (1). Choose row starts in the first order and
+column starts in the second, including the respective
+first elements. Require exactly one element of each
+intersection of a row and a column. These are weak
+monadic tests, since the pieces are consecutive
+intervals ending just before the next start. The
+result is always a rectangle. Ordering any abstract
+rectangle first by rows and then by columns, and
+vice versa for the other order, is a finite permutation.
+Lemma~\ref{perm} supplies it. This proves the first
+undecidability assertion.
+
+\begin{lemma}[A dilation]\label{dilation}
+If a structure on an ordered copy of $\N$ defines,
+in weak monadic logic, a function $g$ on a tail with
+$g(n)=c n+O(1)$ for some $c>1$, its weak monadic
+theory is undecidable.
+\end{lemma}
+\begin{proof}
+Each fixed arithmetic progression is weakly monadically
+definable by labelling the finite prefix up to a tested
+point cyclically. Restrict the argument to multiples
+of a sufficiently large integer $D$ and round the
+output down to a multiple of $D$. On this progression
+beyond a fixed start the new map $f$ is strictly
+increasing. Indeed if the error is at most $C$, choose
+$(c-1)D>2C$. Also $f(n)>n$ there and the number of
+progression points in $[n,f(n))$ tends to infinity.
+
+Select a finite sequence of row boundaries beginning
+at a large $a$ with each following boundary the image
+of the previous one under $f$. The rows are the
+intervals between these successive boundaries, excluding
+the upper endpoint. Choose a nonempty finite set of
+sites in each row. Require the sites of each next row
+to be precisely the $f$-images of those in its predecessor.
+Use $f$ vertically and the order of selected sites in
+each row horizontally. These tests give rectangles
+because $f$ is strictly increasing. Any width can be
+chosen in the first row by taking $a$ large. Every
+iterate maps the current interval into its successor,
+so arbitrary heights are possible.
+\end{proof}
+
+Suppose now there is no first obstruction. An edge
+retained in (3), with its progression understood,
+has on that progression
+\[
+                        \log u_e(n)=\rho_e n+O(1).             \tag{4}
+\]
+For two such edges $e:i\to j$, $e':i'\to j$, define
+a map from the first index sort to the second.
+Move $n$ up to its next position on the indicated
+progression for $e$ (including $n$ itself if eligible),
+read the value $x$ there, and take the largest position
+on the progression for $e'$ with a value at most $x$.
+For all large $n$ this is defined and equals
+\[
+                          (\rho_e/\rho_{e'})n+O(1).
+\]
+The upper bound follows from (4) and the lower by
+taking a progression point a sufficiently large constant
+below the predicted position. No monotonicity of the
+recurrences is required. Composition along a closed
+walk multiplies the ratios, retaining bounded additive
+error. Inconsistency of (3) gives a cycle with product
+different from one. Reverse direction if necessary.
+Lemma~\ref{dilation} now proves the second negative
+assertion.
+
+Both constructions are effective when the obstructions
+are present. For the first, arbitrarily large finite
+permutations suffice without any recurrence rate.
+For the second the constants in (4) can be bounded
+from (2) and compact positivity. The finite prefixes
+and progressions used are definable. More explicitly,
+the unbounded-growth and bounded cases in (2) are
+separated by comparison of algebraic moduli.
+
+
+\section{Rounding several times on a single orbit}
+
+We use the following arithmetic and analytic inputs.
+Let $\E$ be the complex field obtained from the
+algebraic numbers by finite iterations of adjoining
+isolated complex solutions of polynomial systems
+in $z,\exp z$ and ordinary coordinates, and algebraic
+operations with root choices. Use exact encodings by
+systems and rational isolating boxes. Write
+$\calF=\E\cap\R$. This field contains the real constants
+needed here, including real logarithms of positive
+algebraic numbers and $\pi$. We use the exact operations
+and rational relation tests in the companions
+\href{../exponential-support/support.pdf}{\emph{The
+minimum implicit exponential system behind a number}},
+\href{mixed.pdf}{\emph{Intersections of mixed exponential
+groups}}, and the following two results of
+\href{semisimple.pdf}{\emph{Semialgebraic reachability
+for commuting semisimple dynamics}} (Semisimple).
+\begin{itemize}
+\item Its Theorem 1.1 decides existential Boolean tests
+on complex exponentials of affine forms over $\E$ in
+integer and real variables, with polynomial conditions
+on the exponential values and ordinary affine restrictions
+on the variables.
+\item Its chamber lemma in Section 3, used with one
+small positive variable $y$, gives the following.
+In a fixed bounded box consider a fixed format of
+existential sign tests with polynomials, real exponentials
+and bounded sines and cosines, including $y$ only
+polynomially. Allow fixed constants in $\calF$ and
+rational parameters of bit length $\le D$ in polynomial
+expressions with them. Arguments of the analytic functions
+can be designated as additional bounded coordinates.
+If a positive $y<\exp(-D^C)$ occurs, all sufficiently
+small positive $y$ occur, with a computable $C$ depending
+on the fixed format. Enlarge $D\ge2$ by fixed constants
+as necessary.
+\end{itemize}
+These use OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{\emph{Schanuel's conjecture}},
+Theorem 1.1 and
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{\emph{Effective
+Zilber--Pink for mixed Shimura varieties}}, Theorem 7.6
+and the recursive transfer in Lemma 7.1, as specified
+in those manuscripts. For the zero sets of ordinary
+power sums we also use Laurent's theorem on finitely
+generated subgroups of tori in characteristic zero.
+
+Fix a real vector $\beta\in\calF^d$ and put
+\[
+             z(k)=(k,\lfloor\beta_1 k\rfloor,\dots,
+                         \lfloor\beta_d k\rfloor),\quad k\in\N .
+\]
+An observation is any finite Boolean combination of
+the following tests on $z=z(k)$:
+\begin{itemize}
+\item integer linear congruences or real affine
+comparisons over $\calF$,
+\item signs, including equality, of real-valued sums
+$\sum_j c_j\exp(L_j(z))$ with $c_j\in\E$ and complex
+affine $L_j$ over $\E$.
+\end{itemize}
+Allow also any prescribed finite list of such observations
+at finitely many fixed nonnegative offsets of $k$.
+The finite output alphabet can record all the answers.
+Complex tests can be taken in real and imaginary parts
+by adjoining conjugates.
+
+\begin{theorem}[Coding rounded linear times]\label{code}
+The resulting word has a computable tail which is
+uniformly recurrent, with decidable finite factor
+language. The monadic theory of the whole word is
+decidable. In fact for fixed observation data every
+factor of the tail of length $l$ recurs within gaps
+at most
+\[
+                            \exp((2+\log(2+l))^C).             \tag{5}
+\]
+With the same data fixed, occurrence in the tail of
+a set of prescribed symbols at any finite list of
+binary offsets is decidable in polynomial bit time
+in that list.
+\end{theorem}
+
+\begin{proof}[Proof of the qualitative assertions]
+Real affine comparisons can alternatively be encoded
+using real exponentials. For a sign test let $g$ range
+over the real parts of the linear parts of $L_j$
+on $(1,\beta)$, and group the terms to write the sum
+as
+\[
+              \sum_g e^{g k} F_g(z(k)).                        \tag{6}
+\]
+Each $F_g$ is still a power sum on integer tuples,
+with $gk$ subtracted in its exponents. We group
+conjugates, so each layer is real on integer tuples.
+All real parts of the normalized exponents remain
+bounded on $z(k)$, and the imaginary parts can be
+reduced modulo $2\pi$ using integers of size $O(1+k)$.
+The chamber assertion gives effectively
+\[
+ F_g(z(k))=0\quad\hbox{or}\quad
+       |F_g(z(k))|\ge \exp(-(2+\log(2+k))^{C_1}).             \tag{7}
+\]
+Indeed fix the integer readings $k,\lfloor\beta_i k\rfloor$
+and the angular periods as rational parameters of bit
+length $O(\log(2+k))$. Use bounded variables for the
+resulting real and imaginary arguments, imposed by
+linear equalities. A positive $y=|F_g|$ is the only
+possible positive value for these parameters, so
+cannot occur in the small chamber. The finitely many
+distinct $g$ have a computable minimum positive gap
+if there is more than one. Hence beyond a computable
+threshold the sign in (6) is that of the first nonzero
+layer in descending order, or zero if all vanish.
+
+The zero set of $F_g$ on the entire integer tuple
+space is a finite union of translates of subgroups
+by Laurent's theorem, taking the preimage under the
+homomorphism given by the exponential monomials.
+This list is effective here. Enumerate candidate
+finite lists and check equality to the zero set by
+Semisimple applied to a disagreement. A lattice coset
+is given by integer linear equations and congruences
+by Smith reduction. Arbitrary Boolean combinations
+of these are allowed, since congruences use a period
+exponential or auxiliary integer variables. The
+enumeration terminates. In particular a zero on a
+rounded orbit can be distinguished from a near return
+to a zero hypersurface.
+
+We describe the actual coding as a rotation on finitely
+many copies of a torus. Put into a frequency list all
+$\beta_i$ and the imaginary linear rates
+$\operatorname{Im} L_j^{\rm lin}(1,\beta)/(2\pi)$
+appearing in the tests. Express the list in the
+rational span of $1,\omega_1,\ldots,\omega_a$, where
+these latter numbers are independent over $\Q$.
+Choose $D$ clearing the rational denominators and
+let $M$ be a common modulus for the congruences,
+including those in the coset lists. Write
+$k=D M l+r$, $0\le r<DM$. For each $r$ use
+the full phase torus of $x=l\omega\bmod1$.
+For example if $D\beta_i=c_0+c\cdot\omega$ with
+integral $c_0,c$, then $\beta_i k$ modulo $M$ is
+\[
+                         M c\cdot x+\beta_i r\bmod M.
+\]
+Thus both its fractional part and its floor modulo
+$M$ are read by partitioning a unit cube by finitely
+many affine cuts. If $c=0$ the value is fixed.
+Otherwise a cut is attained at most once along this
+orbit for the given coordinate and residue, by
+independence. The actual indices at a cut are effectively
+bounded by rational basis expansion. The same applies
+to boundaries of the cube, using zero dimensions
+without cuts. The angular rates are read by the same
+formula modulo one and need no discontinuities inside
+a cube. These phases and the fractional parts determine
+every $F_g$ by (6).
+
+For an integer affine equation $a\cdot z(k)=b_0$
+in a coset test, nonzero slope $a\cdot(1,\beta)$
+makes it false beyond an effective bound. With slope
+zero the left side is a continuous affine function
+of the fractional parts on every open piece. It is
+integer-valued on the dense orbit and thus locally
+constant throughout the piece. Congruences are already
+constant there. It follows that on each such open
+piece a given layer is either identically zero on
+the orbit or never zero there after the cutoff.
+In the first case it vanishes throughout the piece
+by continuity and density of the tail. In the other
+case its sign is locally constant at each late orbit
+point, though it may vanish at other points of the torus.
+
+Taking one common effective threshold $K$, this gives
+a finite coding by open patches for every orbit point
+at $k\ge K$. On each patch the label is specified by
+strict inequalities in bounded real analytic functions
+and linear forms. Only coverage of the late orbit
+is needed. An observation at a fixed offset uses a
+translate of the same patches, advancing the residue
+and rotating the phase by the appropriate number
+of carries. Intersections of finitely many patches
+are open. Every nonempty intersection in a residue
+is visited with bounded gaps, by minimality of the
+rotation and compactness. Thus the entire tail word
+is uniformly recurrent. Its finite factors are
+decidable directly by Semisimple, using an integer
+starting time $\ge K$ and explicit linear restrictions
+for all the requested floors. This avoids any test
+of approximate equality between patch boundaries.
+
+The automata decision for a computable uniformly
+recurrent word with decidable factor set is Sem\"enov's
+criterion in Berth\'e et al., Theorem 3.1 and Corollary
+3.2. One may first process the finite prefix in a
+deterministic Muller automaton. This proves the
+monadic assertion.
+\end{proof}
+
+
+\subsection{Quantitative part of Theorem~\ref{code}}
+For fixed data, consider prescriptions at offsets in
+$[0,H]$, and set $D=2+\lceil\log_2(2+H)\rceil$ in this
+subsection. Fix the starting residue in the finite
+rotation presentation and, for a realized prescription,
+fix the open patches used at all offsets. Their pullbacks
+to the base cube are conjunctions of strict analytic
+inequalities. For an offset $h$ the new phase is
+$x+l_h\omega$ modulo one, where $l_h$ is the number
+of carries, of size $O(1+H)$. Choose its lift to the
+unit cube by subtracting a vector of integers of this
+size. Choose strict cube bounds, including for the
+initial point. There are only boundedly many possible
+lifts for each coordinate at an offset as $x$ ranges
+over the cube. These lifts can be found by approximating
+$l_h\omega$ within one and retaining a bounded number
+of extra neighboring integers. Thus each bound is
+of fixed analytic format, with the fixed constants
+and rational data of bit length $O(D)$, and all
+arguments and first derivatives on the initial closed
+cube are uniformly bounded using the selected lift.
+The normalized layer on a patch uses the fractional
+parts \emph{as affine functions on that patch}.
+Use that analytic formula, extended to the closed
+cube even where the patch conditions fail. Only within
+the patch will its value be used.
+
+For the conjunction $\{f_j(x)>0\}$ so obtained,
+maximize $\min_j f_j(x)$ on the closed cube. Its
+maximum $u$ is positive and occurs in the interior
+because strict cube inequalities are included. In
+positive dimension $a$ the zero vector lies in the
+convex hull of the gradients of the active functions,
+else a direction would increase all of them. Thus
+for some list of at most $a+1$ functions,
+\[
+          f_j(x)=u,\qquad
+          \sum_j c_j\nabla f_j(x)=0,\qquad
+          c_j\ge0,\qquad \sum_j c_j=1 .                       \tag{8}
+\]
+Only these functions need appear in the next test.
+For that fixed list (8) has no interval of possible
+values $u$. Otherwise there would be a differentiable
+choice $x(u),c(u)$ on a smaller interval by definable
+choice and piecewise smoothness for restricted analytic
+sets. Differentiation of each equality would give
+$\nabla f_j\cdot x'(u)=1$, contradicting the convex
+combination. All expressions, including derivatives,
+use only the fixed bounded format of the chamber
+lemma. Applying it with $y=u$ therefore gives
+\[
+                              u\ge e^{-D^{C_2}} .              \tag{9}
+\]
+For a zero-dimensional torus the assertion about a
+positive minimum follows directly by applying the lemma
+to each positive value. Uniform first derivative bounds
+now give a box of side at least $e^{-D^{C_3}}$ in
+every realized pattern of positive dimension.
+This argument adapts the active-gradient method of
+the companion \href{../logarithmic-torsion/sign-words.pdf}
+{\emph{Sign words}}. Taking only boundedly many active
+conditions is important because neither the number
+nor the spacing of the offsets is bounded.
+
+The same small-chamber argument applied to the absolute
+value of $v\cdot\omega-j$ for its nearest integer $j$
+gives
+\[
+          \|v\cdot\omega\|_{\R/\Z}
+              \ge \exp(-(2+\log(2+\|v\|))^{C_4})
+                         \qquad(0\ne v\in\Z^a).               \tag{10}
+\]
+A box of side $\delta$ is hit by every block of
+$\exp((2+\log(2+1/\delta))^{C_5})$ successive iterates.
+Indeed take a product of periodic triangular tents
+of base $\delta$ and height one supported in the box.
+Its integral is $(\delta/2)^a$. Its absolute Fourier
+coefficients sum to one and their tail past sup
+frequency $M$ is $O_a(1/(M\delta))$, by the squared
+sinc formula. Take $M$ polynomial in $1/\delta$ to
+make the tail smaller than one quarter of the integral.
+Every remaining nonconstant mode has block average
+in modulus at most $1/(2L\|v\cdot\omega\|_{\R/\Z})$
+for a block of length $L$, by the geometric sum.
+Use (10) and increase $L$ to make their total error
+smaller than half the integral. The constant number
+of residue classes only changes the bound by a fixed
+factor. This proves (5) and the analogous bound
+with $l$ replaced by $H+1$ for sparse offsets.
+
+Finally, for each starting residue write the requirement
+as a Boolean combination of strict inequalities, using
+the union of the admissible patches and boundedly many
+lifts at each offset, without distributing conjunctions
+over disjunctions. If realizable then some choice of
+pieces has all margins bounded below by (9).
+Use a common dyadic lower bound $\eta$ of this size,
+decreasing it by at most a fixed factor or raising
+the fixed exponent. Approximate each analytic inequality
+by a rational polynomial uniformly within $\eta/8$
+on the closed cube and require that polynomial to
+exceed $\eta/2$. Every true witness with the margins
+survives. Every witness of the polynomial formula gives
+strict signs for its selected pieces. In making the
+formula, use only positive Boolean operations on
+strict inequalities by listing patches with the
+requested output. Fixed components, zero tests and
+cuts were resolved before this step.
+
+These polynomials have degrees and coefficient bit
+lengths polynomial in $D$. Indeed Taylor truncation
+on a fixed bounded range to this precision takes
+polynomial degree, and the fixed constants can be
+approximated to polynomially many bits in polynomial
+time. For the latter fact one may precompute for each
+isolated branch a nonsingular local system by deflation
+and an initial Newton neighborhood. Explicitly, on a
+smooth germ already cut by full-rank equations, if it
+still has positive dimension some original equation
+does not vanish identically there by isolation. Differentiate
+along analytic tangent fields from the Jacobian minors
+until obtaining a function vanishing at the point with
+a nonzero tangential derivative. Such a function exists
+by the finite order of a nonzero analytic germ and the
+tangent fields span by the nonzero minor. Adjoin this
+equation and continue. All these operations remain
+polynomial expressions in the coordinates and their
+exponentials with the original constants, so finite
+iteration and ordinary high precision Newton evaluation
+suffice. For large rational multipliers allow $O(D)$
+additional guard bits in forming the bounded arguments.
+Rational polynomial feasibility with a fixed number
+of variables, arbitrary Boolean operations and explicitly
+given polynomials takes polynomial time by real algebraic
+decision in fixed dimension. The number of inequalities
+is linear in the number of prescribed offsets up to
+a fixed factor. This proves the last assertion of
+Theorem~\ref{code}. The polynomial-time statement fixes
+the observation system in advance, including its
+arithmetic constants.
+\qed
+
+
+\section{Assembling the ordered copies}
+
+\begin{proof}[Proof of the positive assertion in Theorem~\ref{main}]
+Suppose neither obstruction occurs. The values on a
+progression of largest modulus at most one are bounded,
+since we have simple roots. A bounded integer recurrence
+is eventually periodic. A state of consecutive values
+of length the order has only finitely many possibilities
+and determines the next state. Iterate until repetition,
+using for example the recurrence of the corresponding
+power of the companion matrix. The zero case is immediate.
+
+On a progression of growth $R>1$ with $P\le0$, the
+leading layer is eventually strictly negative. Indeed
+its zeros form a finite union of cosets in $\Z$ with
+an effective list as in the proof of Theorem~\ref{code}.
+Any infinite coset would force vanishing on the entire
+torus by connectedness, since powers in any infinite
+progression are dense there. Now (7) in the single
+variable $l$ makes the leading layer dominate every
+lower one beyond an effective cutoff. Thus such an
+edge contributes only finitely many incidences.
+
+We can consequently leave out all discarded progressions
+and any desired finite initial parts of the others.
+Their relations are definable in the separate orders
+with monadic quantification. Singletons are definable
+by counting a fixed number of predecessors, and
+ultimately periodic sets by finite cyclic labels on
+prefixes. We use only positive values of retained
+progressions, throwing out finite initial parts so
+that (4) holds everywhere used. Choose a solution of
+(3) in $\calF$ by starting each component with one
+scale equal to one.
+
+We describe an infinite word interpreting the remaining
+structure. Its blocks have numbers $k=0,1,\ldots$ and
+each begins with a special marker. Use separate alphabet
+tags for the different sorts. In block $k$ put all
+index positions $n$ of sort $i$ such that
+\[
+                         k\le A_i n<k+1.
+\]
+Use a fixed order of sorts and natural order within
+each sort. Label the positions of each sort in its
+block by slots in a bounded list. Call a value
+\emph{marked} if it is incident to some retained
+index under the remaining relations. In each value
+sort with at least one such progression place every
+marked value $x$ in the block
+\[
+                         k=\lfloor B_j\log x\rfloor .
+\]
+Use the value sorts after the index sorts in a fixed
+order, with marked values of each sort in increasing
+order. Immediately \emph{before} each marked value
+put \emph{all} unmarked members of its sort since
+the previous marked value, beginning at zero for
+the first run. Do this even when the run extends
+back into earlier logarithmic intervals. Marked
+values are unbounded in this sort, so the prescription
+lists every member exactly once, in order within its
+sort. For a value sort with no such progression put
+a single position $x=k$ in block $k$.
+
+By (3) and (4) a retained incidence joins blocks at
+distance at most an effective fixed $L$. In the tag
+of each marked value list the triples consisting of
+the incident edge, the signed displacement to the
+index block and the slot of its incident index. This
+is a finite alphabet. An incidence can be read by
+a first-order formula using the tags and counting
+at most $L+1$ block markers. The order on a sort is
+the restriction of the word order. Consequently we
+can translate any input sentence to a monadic sentence
+on this word by restricting variables to the appropriate
+sorts, with the omitted relations restored as above.
+
+Translate the resulting sentence to a deterministic
+Muller automaton. It suffices to determine, for each
+block, the action on every starting state together
+with the set of states visited during the block from
+each starting state. These tables compose by applying
+the two actions in order and taking the union of the
+corresponding visited sets. They belong to a finite
+monoid. The original acceptance test is effective
+on the infinite word of block tables, since a state
+is visited infinitely often precisely when it is
+recorded on the actual run in infinitely many blocks.
+Equivalently, one can keep the most recent visited
+set along with the current state in a new Muller
+automaton. Every homogeneous run of unmarked positions
+of one sort therefore needs only its length below a
+fixed threshold and its length modulo a fixed integer
+above that threshold. Both are computable by repetition
+of powers in the finite monoid.
+
+We show that the word of tables after a computable
+prefix is a coding of Theorem~\ref{code}. For each
+index sort, positions belonging to blocks within a
+fixed distance of $k$ come from a fixed finite list
+\[
+                         n=\lfloor k/A_i\rfloor+h
+\]
+with bounded integral $h$. Affine comparisons and
+congruences determine the slot, block and active
+progressions of every candidate. To test membership
+of a potential mark in block $k+d$ use
+\[
+        \exp((k+d)/B_j)\le u_e(n)<\exp((k+d+1)/B_j).
+\]
+These are allowable sign tests. For example a fixed
+logarithm of a nonzero algebraic root belongs to $\E$.
+All marks in any fixed window about $k$ can thus
+be obtained with their incident triples by enlarging
+the index window by $L$, sorting by pairwise sign
+comparisons and merging ties.
+
+For each value sort with marks there is an effective
+constant $W$ such that every sufficiently late interval
+of $W$ consecutive blocks contains a mark of that sort.
+Use just one retained progression for this sort.
+Its index blocks are unbounded with bounded steps,
+and its output blocks are within $L$ of them. More
+explicitly, take the first progression index whose
+block is at least the start of the interval plus $L$.
+The overshoot is at most $\lceil bA_i\rceil$, which
+gives the bound after adding another $L$.
+Thus the preceding marked value $x'$ of every late
+mark $x$ in block $k$ is found within a bounded window.
+Its preceding unmarked run has length $x-x'-1$.
+Comparisons with fixed integers are again allowable
+sign tests, and residues follow from those of the two
+recurrences. Assigning whole runs to the next mark
+has eliminated any requirement to know residues of
+rounded exponential block boundaries.
+
+For clarity, residues of an integer-valued rational
+recurrence modulo any fixed $M$ are effectively
+ultimately periodic. In the integral state space
+$\Z^s$ of consecutive readings take the subgroup
+spanned by successive states, stopping at the first
+state in the span of its predecessors. Membership
+is effective and termination follows from the ascending
+chain condition. The rational shift now maps the
+generated lattice into itself. Iteration modulo $M$
+times this lattice takes place in a finite group
+by a fixed endomorphism and determines all coordinate
+residues modulo $M$. After the computable prefix,
+checking them thus needs only congruences on $n$.
+
+This proves the claimed coding of the tables, using
+only the rounded times $k/A_i$ together with $k$.
+All initial tables can be evaluated directly from
+their finite candidate lists and earlier marked values.
+The monadic decision of Theorem~\ref{code} gives
+the desired Muller test. Weak monadic theory is a
+fragment since finiteness of a subset of a sort is
+equivalent to boundedness there. This finishes the
+proof of the dichotomy.
+\end{proof}
+
+\section{Limits of the criterion}
+There is no assumption here on independence between
+different frequencies, including in comparisons of
+equal exponential rate. A progression can have any
+number of competing leading phases. But a polynomial
+factor in the leading term changes the problem.
+For instance $n2^n$ on the same index and value
+copies as $2^n$ has the same exponential rate and
+no oscillation. Its comparison correspondence with
+$2^n$ has an unbounded additive drift. Even within
+a single rate, a difference of leading terms can now
+leave a power-sized perturbation at the boundary of
+a sign region. The small-chamber estimate (7) alone
+does not justify throwing away such a perturbation.
+
+\end{document}

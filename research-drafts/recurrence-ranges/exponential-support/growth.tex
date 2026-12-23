@@ -1,0 +1,493 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Integer normals at infinity and the size of real exponential witnesses}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A thin projection of a bounded set described by real exponential
+polynomials has short integer normals in logarithmic coordinates.
+The main geometric argument counts conjugate complex branches
+to bound the primitive normal to a cone, then projects using a
+smallest monomial gap to treat cones of arbitrary codimension.
+We use the Kummer comparison input of the companion papers to
+control the additive tolerance. This gives a finite height bound
+for isolated real exponential zeros and a witness on every
+connected component of an unbounded sign condition, with tower
+height governed by the number of exponential coordinates.
+\end{abstract}
+
+\section{Two kinds of uniformity}
+Throughout the number of real variables is fixed. A bounded
+presentation consists of a Boolean combination of signs of
+polynomials in $x$ and the coordinate exponentials $e^{x_i}$
+inside a bounded box, possibly followed by coordinate projection.
+One may omit exponentials. The geometric budget $B\ge2$ bounds
+degrees and formula length. Real coefficients and box endpoints
+are unrestricted for the geometric claims. For the arithmetic
+claims coefficients and endpoints are rational with bit size
+at most $B$, and the absolute values of the coordinates used
+as exponential arguments throughout the box are at most $B$.
+Polynomial costs below mean $(2+B)^{O(1)}$ with constants
+depending on dimension. Clearing denominators does not affect
+this convention. Additional bounded variables can be used to
+present rational functions, with denominators required nonzero.
+Write $x^a=\prod x_i^{a_i}$ for positive coordinates and
+integral $a$, including negative entries.
+
+Call $X\subset (0,1]^m$ thin if $\dim X<m$ in the real
+subanalytic sense. A direction of $X$ will mean the vector
+of orders of its coordinates on a real subanalytic arc in $X$
+approaching the boundary, or a positive multiple of that vector.
+We allow zero entries. For arcs tending to an interior point
+the zero vector causes no problem. Orders are rational before
+scaling by the one-variable Puiseux theorem.
+
+\begin{theorem}[Short normals]\label{normal}
+For every thin bounded presentation there is a polynomial
+bound $H=H(B)$, independent of coefficients and box size, such
+that every direction $v$ satisfies
+\[
+                   a\cdot v=0,\qquad 0<\|a\|_\infty\le H,
+                   \qquad a\in\Z^m
+\]
+for some $a$. One may take an effective bound.
+\end{theorem}
+
+\begin{theorem}[Finite tolerance]\label{balance}
+For arithmetic presentations, using the Kummer gap input of
+\texttt{separation.tex}, there is a polynomial $R=R(B)$
+such that every point $x$ of such a thin $X$ satisfies
+\[
+      |a\cdot\log x|\le R\quad
+      \text{for some } a\in\Z^m,\quad 0<\|a\|_\infty\le H .
+\]
+The exponents in this second estimate are not extracted numerically.
+\end{theorem}
+
+The first result uses neither a height bound nor a frontier
+arithmetic theorem. For the second the exact external input
+is the lifting assertion of OpenAI, \emph{Effective Zilber--Pink
+for mixed Shimura varieties}, December 11, 2026,
+Theorem 7.6(ii), as applied to the Kummer systems in
+\texttt{measure.md}. The exponent depends on the fixed format.
+We separate the results because degrees and coefficient heights
+play very different roles in the proof.
+
+\section{Geometric preparations}
+
+We use the following operations on bounded presentations.
+Their polynomial cost in the arithmetic case is explained in
+\texttt{alternation.tex}, Section 1. In the geometric case only
+the resulting degrees, number of tests and dimension are relevant.
+We recall the reasons for uniformity.
+\begin{itemize}
+\item Replace Boolean combinations by polynomially many basic
+sets (equalities and strict inequalities), using sign patterns in
+the lifted polynomial variables. Weak stratification gives
+smooth basic pieces with independent equations defining their
+germs, including along fibers. This uses the fixed Pfaffian
+chain and the multiplicity bounds of Gabrielov and Vorobjov,
+\emph{Complexity of Computations with Pfaffian and Noetherian
+Functions}, Sections 4--6 (GV). Their closure construction
+using Taylor polynomials and real algebraic elimination gives
+ordinary closure and frontier within the same bounds. In the
+coordinate-exponential case differentiation preserves polynomial
+format because $\partial_i$ on the graph is
+$\partial_{x_i}+Y_i\partial_{Y_i}$.
+\item Cut each projection to finite fibers inside the source.
+On each smooth basic fiber piece take the product of the strict
+positive tests. On each connected component where it varies,
+its positive maximum occurs in the piece (the missing boundary
+has product zero), and its critical set has lower dimension.
+If constant, that component is compact and some coordinate
+varies unless the dimension was zero. Include all these critical
+sets and retain lower-dimensional fiber strata, repeating down
+the dimensions. Rank stratification then gives immersions into
+the retained coordinates by constant rank and finite fibers.
+The cut preserves every image point.
+\item For a projection to $s$ coordinates its topological boundary
+in $\R^s$ is contained in a union of thin bounded presentations
+of polynomial cost. In fact the previous step yields immersed
+pieces. Lower ranks already give thin images. The rank $s$ pieces
+project openly and their missing limits come from their frontiers
+by compactness of the ambient box. Frontiers have smaller
+dimension, and projection does not increase it.
+\end{itemize}
+Polynomially many sets may always be treated as a single union
+after padding witness coordinates. Real analytic stratification
+here needs no connected-component oracle.
+
+We also use the following qualitative fact about a bounded
+semianalytic set presented by functions analytic on a neighborhood
+of the closed box. It admits finitely many analytic parametrizations
+on open positive cubes with analytic extensions past the closed
+cubes, covering the set, in which any designated list of
+strictly positive coordinate functions is of the form
+\[
+                x_i=t^{A_i} U_i(t),\qquad A_i\in\N^s,\qquad
+                        0<c\le U_i\le C.              \tag{1}
+\]
+Different charts can have different numbers $s$ of parameters.
+Indeed apply real analytic embedded resolution (normal crossings
+for the product of the nontrivial defining functions, coordinate
+functions and box boundaries), over a neighborhood of the compact
+box. Cover the compact inverse image by finitely many small
+coordinate boxes where the divisors are coordinate planes and
+the units do not vanish on the closed boxes. Split into sign
+quadrants and coordinate faces and rescale. On each face all
+conditions are constant in truth value, including identically
+zero factors. This yields (1). We need no estimate for resolution
+complexity, the powers in (1), or the sizes of these boxes.
+
+For any such chart let $A$ be its matrix of exponents. Its rank
+cannot exceed the dimension of the image in the $x$ coordinates:
+the matrix of logarithmic derivatives
+$t_j\partial_{t_j}\log x_i$ tends to $A$ when all $t_j$ tend to
+zero. Every direction of the union lies in the union of the
+closed cones $A\R_{\ge0}^s$. Indeed choose chart lifts along
+a subsequence, divide negative logarithms by the logarithmic
+arc scale, and use the bounded unit terms and closedness of a
+finitely generated cone. We shall also use this argument directly
+on sequences and on linear images of the cones.
+
+\section{Counting the denominator by complex continuation}
+Take the immersed smooth basic pieces above $X$ before resolution,
+and apply (1) on each. All their dimensions are at most $m-1$.
+\begin{lemma}\label{codim}
+For any chart of rank $m-1$ the primitive integral normal to
+the columns of $A$ has sup norm at most $(2+B)^{O(1)}$.
+\end{lemma}
+\begin{proof}
+The case $m=1$ is immediate. Let $a$ be the primitive normal.
+Choose $i$ with $a_i\ne0$ and retain $m-1$ parameters whose
+columns form an invertible matrix $M$ after deleting row $i$.
+Freeze the other parameters at positive interior constants.
+After this operation the new exponent matrix still has normal
+$a$. Take any integral $w$ in the open cone $M\R_{>0}^{m-1}$.
+By a real analytic substitution in (1) we can prescribe
+$x_{-i}=c\,\tau^w$ exactly for $0<\tau\ll1$, with constant
+positive entries $c_j$. In detail put $h=M^{-1}w$, write the
+remaining parameters as $t_j=\tau^{h_j}b_j$, and take $c$
+equal to the corresponding units at zero. Then $b=\mathbf1$ at
+zero solves the divided equations with invertible Jacobian,
+since their logarithmic derivative matrix there is $M$.
+The implicit function theorem after clearing denominators of
+$h$ gives convergent Puiseux series and
+\[
+                x_i\sim c_i'\tau^\beta,\qquad
+                \beta=-\frac{\sum_{j\ne i}a_jw_j}{a_i}.
+\]
+All source coordinates have convergent Puiseux series with
+finite limits.
+
+The source piece has dimension $m-1$ and admits independent
+polynomial-exponential equations defining it locally. Along this
+arc the projection to $x_{-i}$ has full derivative rank by the
+same logarithmic minor. Thus adjoining the prescribed coordinates
+to the independent equations gives a nonsingular square system
+in the source variables. The equations continue holomorphically
+in the Puiseux parameter, and the nonzero Jacobian stays nonzero
+on a sufficiently small punctured disc by analyticity at zero.
+One circuit in $\tau$ fixes all prescribed coordinates. Repeating
+it gives at least the denominator of $\beta$ distinct nonsingular
+solutions for the very same system, distinguished by leading
+terms in $x_i$. Inequalities defining the real piece need not
+survive continuation.
+
+These solutions lie in a common box around a real limit with
+imaginary parts less than one. Their number is polynomial in
+$B$ by Khovanskii's Pfaffian zero bound applied to the real and
+imaginary equations. Explicitly $\exp(u+iv)$ uses $e^u$ and
+$\tan(v/2)$ with positive denominators $1+\tan^2(v/2)$.
+The fixed number of chains and fixed chain degrees suffice
+after clearing denominators. For a global version parametrize
+each real interval by a translated scaled copy of
+$t/\sqrt{1+t^2}$, first adjoining $(1+t^2)^{-1/2}$ to the
+chain. The degree cost is polynomial, independent of all
+constants, in particular of $w$ and of the chosen small $\tau$.
+
+Since $a$ is primitive some residue vector $w$ gives numerator
+coprime to $a_i$ by B\'ezout. Every residue class modulo $|a_i|$
+meets the open cone by translating far along an interior integral
+ray. Hence $|a_i|$ itself satisfies the bound. Repeat for every
+nonzero entry.
+\end{proof}
+
+\section{Seeing lower-dimensional cones}
+\begin{proof}[Proof of Theorem~\ref{normal}]
+Induct on $m$. A zero-dimensional bounded presentation is finite,
+so the case $m=1$ holds. Let $H_0\ge1$ be a polynomial integer
+bound from Lemma~\ref{codim}. Suppose a direction $v$ avoids
+all relations up to a larger polynomial $H$ specified below.
+In particular $v$ has positive entries. Orient each nonzero
+integer row $\lambda$ of norm at most $H_0$ to have
+$\lambda v>0$. Choose $\lambda_0$ minimizing this positive
+quantity. Form $A_0$ with first row $\lambda_0$ and $m-2$
+other coordinate rows completing it to rank $m-1$.
+
+Take the image $S$ of $X$ under $x\mapsto x^{A_0}$, restricted
+to the sector
+\[
+               x^{\lambda_0}\le1,\qquad
+               x^\lambda\le x^{\lambda_0}
+                 \quad\text{for all oriented rows}.
+\]
+This may miss the given arc because of ties in the minimizing
+row. To avoid that issue use instead the relaxed sector
+$x^\lambda\le x^{\lambda_0/2}$, clearing denominators by
+squaring. The original arc eventually lies in it. The target
+is in $(0,1]^{m-1}$ and the presentation uses polynomial cost,
+independent of the oriented choices. Enclose its boundary in the
+positive box by the thin projections of Section 2. Their directions
+satisfy the induction hypothesis with a common polynomial bound
+$H_1$. Choose $H\ge\max(H_0,(m-1)H_0H_1)$. This is noncircular:
+the cost entering $H_1$ depends on $H_0$, not $H$.
+Thus $A_0v$ avoids all the boundary relations by rank of $A_0$.
+
+Here are details ensuring an open family of escaping rays.
+On any bounded subanalytic set in a positive cube, if a fixed
+list of strictly oriented monomial ratios can simultaneously
+tend to zero, there is an arc making them tend to zero with
+strictly positive orders. Indeed take the graph of these ratios
+where all are at most one, and apply real analytic curve
+selection at a limiting point with all ratio coordinates zero.
+This applies to negative exponents by clearing denominators
+away from the coordinate hyperplanes. Consequently in the
+chamber of $A_0v$ oriented by all integer rows of norm at most
+$H_1$ (including the coordinate rows), the boundary is absent
+once every oriented pairing with the negative logarithm exceeds
+a sufficiently large common constant. Otherwise the preceding
+selection gives a forbidden direction of one of the finitely
+many thin sets. This truncated chamber is connected by convexity
+in log coordinates. It meets $S$ along the projected arc and
+therefore lies in $S$.
+
+This is impossible. Along any interior ray escaping in this
+chamber the first negative logarithm grows to infinity. Any
+lift thus has all oriented pairings at least half as large.
+No rank $m-1$ chart from Section 3 can give such lifts arbitrarily
+far out: its bounded normal kills the exponent matrix, leaving
+bounded logarithms of units. Every remaining chart maps in log
+coordinates within a bounded distance of a linear space of
+dimension at most $m-2$, even after applying $A_0$. Finitely
+many such tubes miss a sufficiently distant point of any ray
+outside those spaces. This contradiction proves the induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{balance}]
+For every list of orientations of all rows of norm at most $H$
+(omit zero), consider the infimum of $r\in(0,1]$ subject to
+$x\in X$ and $x^\lambda\le r$ for those orientations. Ignore
+empty feasible sets. The infimum is positive, since otherwise
+curve selection as above violates Theorem~\ref{normal}.
+The list length and cleared degrees are polynomial, irrespective
+of how many choices of lists exist. Take the closure of the
+bounded witness set before projecting to $r$. It is compact,
+its description costs polynomial size by GV, and the minimum
+is attained. Any free variable of magnitude exceeding the
+polynomial budget can first be rescaled by a rational power
+of two of polynomial bit size, since its exponential is absent.
+On the smooth basic stratum through a minimizing point $r$
+is critical. Append the critical minors to its defining independent
+equations. The coordinate $r$ is constant on this complex
+solution germ: its differential vanishes on the smooth parts
+of all components by the rank test, and continuity fixes the
+common value. The local constancy transfer of
+\texttt{separation.tex} therefore bounds it below by
+$\exp(-B^{O(1)})$ uniformly. Explicitly, if smaller than every
+such bound along a sequence, take scale $u=B^j$ for the $j$th
+counterexample. All arithmetic and degree costs are subpower.
+The minimum would transfer unchanged to the nearby gap point,
+contradicting its negligible nonzero value there. This is
+uniform over all orientations. Orienting according to the given
+$x$ proves the result.
+\end{proof}
+
+\section{Eliminating a gap in growth}
+Consider a system of $n$ polynomial-exponential equations in
+$n$ real variables, with rational coefficient bit lengths and
+degrees bounded by $B$. Use the first $r\le n$ coordinates
+as the only exponential arguments, with no restriction on
+the values of any variables. Let $E_0(t)=t$ and
+$E_{j+1}(t)=\exp(E_j(t))$.
+\begin{theorem}\label{isolated}
+With the arithmetic input of Theorem~\ref{balance}, every
+nonsingular zero $z$ satisfies
+\[
+      \max_{i\le r}|z_i|\le E_r(B^C),\qquad
+             \|z\|_\infty\le E_{r+1}(B^C)
+\]
+for $C$ depending only on $n$. The same bounds hold for
+isolated real zeros of arbitrary lists of polynomial budget.
+\end{theorem}
+\begin{proof}
+We first prove the exponential-argument bound when $r>0$.
+Suppose, in an ultrapower along counterexamples with $C\to\infty$,
+that the largest argument $M$ exceeds $E_r(B^C)$ for every
+standard $C$. Select an infinite $U$ with $B=U^{o(1)}$ and
+$E_r(U)<M$, for instance using half the successive exponents.
+Use scales $u_j=E_j(U)$, $0\le j\le r$.
+
+At scale $u$, call a nonnegative magnitude small when it is
+at most $u^{o(1)}$, and moderate when its positive logarithm
+is small. The small rationals form the field of internal fractions
+with both numerator and denominator small in absolute value.
+Throughout, rational linear combinations at this scale use
+that field. Consider rows acting on the vector of the $r$
+exponential arguments. At some $u=u_j$, $j<r$, every row
+with moderate absolute value on the arguments has small absolute
+value there. Indeed the space of rows with small value increases
+in dimension at the next scale if any row has moderate but
+nonsmall value. Prior independent rows stay independent by a
+minor, and their span at the next scale still has small value.
+A row outside the old small-value space cannot belong to that
+extended span, since solving by the old minor would give old
+small rational coefficients. After $r$ strict increases all
+arguments would be small at $u_r$, contrary to $M>u_r$.
+
+At this scale choose a basis of small-value rows, and extend it
+to a basis. Among values outside this first space choose a
+nonzero value $w_1$ of least magnitude up to small factors, and
+use its row as the first complementary vector. Here magnitudes
+are equivalent if their ratio and reciprocal are small. There
+are only finitely many classes: representatives in distinct
+classes are linearly independent over the small rationals by
+dominance of the largest term. Every complementary nonzero
+combination has magnitude at least $|w_1|$ divided by a small
+factor. Change signs and divide rows by common small integer
+denominators as necessary so that the complementary values
+$w_1,\ldots,w_l$ are positive and the original arguments are
+\emph{integral} combinations of the new values $(s,w)$ with
+small coefficients. Indeed the inverse matrix has small
+rational entries and dividing all new values by a common
+denominator of that matrix suffices. We have $l\ge1$ and
+$w_1$ exceeds every moderate number.
+
+Leave the exponentials of $s$ in place but replace the other
+exponentials using $l$ independent positive variables
+$y_j=e^{-w_j}$ and Laurent monomials. Clear denominators.
+The resulting $n$ equations in $n+l$ variables have rank $n$
+at the point: restricting back to $y=e^{-w}$ gives the original
+nonsingular system up to invertible changes and nonzero factors.
+Restrict to the locus of that rank. Compactify all ordinary
+unbounded variables by signed reciprocal charts outside the
+unit interval, retaining $v=1/w_1$ as a coordinate. Such charts
+are smooth invertible changes near the specified point, with
+inequalities or overlapping charts at endpoints. Bound $s$ by
+a small positive integer cube containing its value in the interior.
+The resulting bounded presentation uses only small degrees,
+coefficient bit sizes and box bounds. Restrict $y$ and $v$
+to $(0,1]$ and project to
+\[
+                         (y_1,\ldots,y_l,v).
+\]
+It is thin since the full rank locus has dimension $l$.
+Theorem~\ref{balance} supplies a nonzero integer tuple $(a,b)$
+of small norm with
+\[
+                 |a\cdot w+b\log w_1|\ \text{small}.
+\]
+If $a\ne0$, the first term dominates by minimality of $w_1$:
+$w_1/\log w_1$ exceeds every small factor. If $a=0$,
+$\log w_1$ is not small. Both are impossible.
+
+For the remaining variables, keep all exponentials and only
+compactify ordinary free variables by reciprocals. The first
+bound gives an integer box size for the arguments at most
+$E_r(B^{C'})$ (with a harmless increase of the constant).
+The nonsingular set is zero-dimensional and hence finite.
+Apply Theorem~\ref{balance} to each positive absolute reciprocal
+of a large free coordinate, in dimension one. This gives the
+second estimate, also when $r=0$.
+
+For an isolated real zero, weak stratification at the point
+gives a zero-dimensional smooth piece with independent equations.
+All differentiations in that construction have polynomial
+cost and introduce no exponential arguments. The construction
+is local and uniform on all of $\R^n$: one may use the tangent
+derivative procedure in Section 1 of \texttt{alternation.tex}
+with no box constraints, since the isolated multiplicity bound
+on a small box has no center dependence. Apply the nonsingular
+case to those equations.
+\end{proof}
+
+
+\section{A witness on every component}
+\begin{theorem}\label{witness}
+For a nonempty Boolean combination of polynomial-exponential
+sign conditions of arithmetic budget $B$ in unbounded real
+space, every connected component contains a point obeying the
+bounds of Theorem~\ref{isolated}, with a possibly larger $C$.
+This holds with any number $r\le n$ of designated coordinates
+exponentiated, in fixed dimension. The two tower heights cannot
+in general be lowered for the designated coordinates and for
+arbitrary additional coordinates, respectively.
+\end{theorem}
+\begin{proof}
+Use sign stratification as before. On a smooth basic piece
+of positive dimension with strict tests $g_i>0$ consider
+\[
+                 f(x)=\frac1{1+\|x\|_2^2}
+                              \prod_i\frac{g_i}{1+g_i^2}.
+\]
+It is positive, tends to zero on the missing frontier and
+at infinity, and its critical equations after clearing positive
+denominators cost polynomial size. The visible dependence on
+all coordinates is important: a product of the tests alone may
+escape to infinity with no maximum. On each connected component
+it attains a positive maximum. If it is nonconstant there,
+the critical locus has smaller dimension by analyticity. If
+it is constant the component is compact and some coordinate
+is nonconstant there and attains a maximum. Take strata of
+smaller dimension in the critical sets of $f$ and all coordinates.
+This hits each component since a full-dimensional stratum in
+the relevant critical locus would give an open subset of the
+component. Repeat this construction down the dimensions. All
+points retained stay in the original set, and at dimension
+zero we have the independent equations needed to apply
+Theorem~\ref{isolated}. This proves the bound. The same
+argument varying only fiber coordinates gives finite fiber
+cutting without boundedness assumptions.
+
+For sharpness impose $z_1=2^B$ and $z_{i+1}=\exp z_i$
+for $1\le i\le r$. The last coordinate $z_{r+1}$ is free
+of exponentiation. This uses $O(B)$ bits for fixed $r$,
+and grows at the asserted heights. For $r=0$ take just
+$z_1=2^B$.
+\end{proof}
+
+\begin{corollary}
+In fixed dimension the unbounded existential decision problem
+in this presentation can be solved in deterministic time at
+most $E_r(B^{O(1)})$ for $r>0$, and polynomial time for $r=0$.
+\end{corollary}
+\begin{proof}
+Use a computable power-of-two tower majorizing the first bound
+and restrict only the exponential arguments to that interval.
+Compactify each other variable by sign and reciprocal charts,
+clearing positive denominators. Apply the bounded existential
+algorithm in \texttt{separation.tex}. The arithmetic cost there
+is polynomial in the resulting argument bound. The $r=0$ case
+is ordinary fixed-dimensional real algebraic decision.
+\end{proof}
+
+For clarity about effectivity, these time bounds assert existence
+of a Turing algorithm in each fixed dimension. The fixed integers
+in the gap argument can be built into such a machine. This
+distinguishes the geometric bound, whose constants can be obtained
+directly from effective format estimates, from the arithmetic
+one. No numerical arithmetic cutoff is supplied here.
+\end{document}
